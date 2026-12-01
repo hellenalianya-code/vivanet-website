@@ -58,6 +58,15 @@ python send_report.py --to someone@example.com
 
 `--to` takes one or more addresses (spaces or commas), `--file` attaches a different file, and `--subject` and `--body` change the message.
 
+## Website (`website/`)
+
+A static, multi-page site for Vivanet Solutions (no build step): `index.html`, one page per service (`av.html`, `uc.html`, `cctv.html`, `events.html`, `software.html`, `care.html`) and `contact.html`, sharing `styles.css` and `site.js`.
+
+- **Light / Dark switch** in the header; the choice is remembered across pages.
+- **Contact form** opens the visitor's email app addressed to info@vivanetsolutions.com. For direct submissions, connect a form service (e.g. Formspree or Netlify Forms) later.
+- **Placeholders to replace before launch:** every `[Photo: …]` box, `[Client name]` / project lines, and the bracketed Vivanet Care details (visits per year, response time, loan equipment).
+- To publish: GitHub Pages (Settings → Pages, folder `/website` is not selectable, so either move the files to `/docs` or use Netlify/Cloudflare Pages pointing at `website/`).
+
 ## Note
 
 Deadlines in the report come from public notices and should be confirmed with the buyer or funder before applying.
