@@ -20,7 +20,7 @@ export const COMPANY = {
   platforms: 'Microsoft Teams · Zoom · Google Meet · Webex',
   /** Google Maps: Vivanet's own business listing (Third Floor, Madonna House, Westlands Rd). */
   map: {
-    embed: 'https://www.google.com/maps?q=-1.2750455,36.8131083&z=16&output=embed', // plain pin (no rating card)
+    embed: 'https://maps.google.com/maps?q=Vivanet+Solutions+Ltd,+Madonna+House,+Westlands+Rd,+Nairobi&t=&z=16&ie=UTF8&iwloc=&output=embed',
     directions:
       'https://www.google.com/maps/dir/?api=1&destination=Vivanet+Solutions+Ltd,+Madonna+House,+Westlands+Rd,+Nairobi&destination_place_id=ChIJ9RwWqO8XLxgRCgWpS0j7NR4',
     open: 'https://www.google.com/maps/search/?api=1&query=Vivanet+Solutions+Ltd&query_place_id=ChIJ9RwWqO8XLxgRCgWpS0j7NR4',

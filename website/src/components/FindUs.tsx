@@ -11,6 +11,16 @@ export function MapFrame({ height = 380 }: { height?: number }) {
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen
       />
+      {/* Our own label over the map's top-left corner (where Google shows its listing card). */}
+      <div className="map-card">
+        <strong>{COMPANY.name}</strong>
+        <span>
+          {COMPANY.address[0]}, {COMPANY.address[1]}
+        </span>
+        <a href={COMPANY.map.directions} target="_blank" rel="noopener noreferrer">
+          Directions →
+        </a>
+      </div>
       <a className="map-open" href={COMPANY.map.open} target="_blank" rel="noopener noreferrer">
         Open in Google Maps ↗
       </a>
