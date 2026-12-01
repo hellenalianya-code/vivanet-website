@@ -208,3 +208,17 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 @keyframes vt-in-back{from{opacity:0;transform:translateX(-48px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media (max-width:760px){.svc-page .svc-hero{padding-top:28px}}
+/* Find us / map */
+.find-us{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:stretch}
+.find-card{display:flex;flex-direction:column;justify-content:center}
+.find-card dl{margin:26px 0 0;display:grid;gap:18px}
+.find-card dt{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--faint);text-transform:uppercase}
+.find-card dd{margin:4px 0 0;font-size:17px}
+.find-card dd a{color:inherit;text-decoration:none}
+.map-frame{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--border);background:var(--photo)}
+.map-frame iframe{display:block;width:100%;height:100%;border:0}
+[data-theme=dark] .map-frame iframe{filter:invert(.9) hue-rotate(180deg) saturate(.8) contrast(.95)}
+.map-open{position:absolute;right:12px;bottom:12px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.map-open:hover{color:var(--accent)}
+.map-dir{display:inline-block;margin-top:12px;font-weight:600;color:var(--accent);text-decoration:none}
+@media (max-width:860px){.find-us{grid-template-columns:1fr;gap:24px}.find-us .map-frame{height:300px!important}}

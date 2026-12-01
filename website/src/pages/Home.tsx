@@ -2,6 +2,7 @@ import { Link } from '../router';
 import { SERVICES } from '../content';
 import Showcase from '../components/Showcase';
 import { CtaBand, Photo } from '../components/Blocks';
+import FindUs from '../components/FindUs';
 
 const PROJECT_TAGS = ['AV & video conferencing', 'CCTV & surveillance', 'Event AV'];
 
@@ -88,6 +89,7 @@ export default function Home() {
       </section>
 
       <CtaBand id="get-in-touch" title="Planning a room, a system or an event?" body="Book a free site survey or call us. We reply Mon–Fri, 8am–5pm." />
+      <FindUs />
     </>
   );
 }

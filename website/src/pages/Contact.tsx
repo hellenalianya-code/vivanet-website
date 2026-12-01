@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { COMPANY, SERVICES } from '../content';
-import { Photo } from '../components/Blocks';
+import { MapFrame } from '../components/FindUs';
 
 /**
  * Site-survey request form. With no backend yet, sending opens the visitor's email app
@@ -46,7 +46,12 @@ export default function Contact() {
             </a>
           </div>
         </div>
-        <Photo label="Map: Madonna House, Westlands" style={{ marginTop: 14, minHeight: 220, alignItems: 'center', justifyContent: 'center' }} />
+        <div style={{ marginTop: 14 }}>
+          <MapFrame height={260} />
+          <a className="map-dir" href={COMPANY.map.directions} target="_blank" rel="noopener noreferrer">
+            Get directions →
+          </a>
+        </div>
       </div>
 
       <form className="form" aria-label="Site survey request" onSubmit={send}>
