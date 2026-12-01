@@ -1,4 +1,4 @@
--- Vivanet admin database
+-- Vivanet admin database (full setup for a new project; existing projects: run supabase/migrations/*.sql)
 -- Paste this whole file into Supabase → SQL Editor → New query → Run. Safe to run again.
 --
 -- Who can do what (Row Level Security):
@@ -35,6 +35,7 @@ create table if not exists public.leads (
   status text not null default 'new' check (status in ('new', 'contacted', 'site_visit', 'quoted', 'won', 'lost')),
   value_kes numeric check (value_kes >= 0),
   next_follow_up date,
+  next_step text check (char_length(next_step) <= 300),
   notes text
 );
 create index if not exists leads_created_idx on public.leads (created_at desc);
@@ -44,7 +45,7 @@ create table if not exists public.lead_activity (
   id uuid primary key default gen_random_uuid(),
   lead_id uuid not null references public.leads (id) on delete cascade,
   created_at timestamptz not null default now(),
-  kind text not null default 'note' check (kind in ('note', 'status', 'call', 'email', 'whatsapp', 'meeting')),
+  kind text not null default 'note' check (kind in ('note', 'status', 'call', 'email', 'whatsapp', 'meeting', 'done')),
   body text not null check (char_length(body) <= 4000)
 );
 create index if not exists lead_activity_lead_idx on public.lead_activity (lead_id, created_at desc);
@@ -65,6 +66,8 @@ create table if not exists public.tenders (
   first_seen date not null default current_date,
   last_seen date not null default current_date,
   status text not null default 'new' check (status in ('new', 'reviewing', 'applying', 'submitted', 'won', 'lost', 'skipped')),
+  next_step text check (char_length(next_step) <= 300),
+  next_step_on date,
   notes text,
   updated_at timestamptz not null default now()
 );
@@ -135,7 +138,7 @@ create policy admin_read on public.admins for select to authenticated using (pub
 -- the public website may only add a brand-new lead from the survey form
 drop policy if exists site_insert on public.leads;
 create policy site_insert on public.leads for insert to anon
-  with check (status = 'new' and source = 'form' and value_kes is null and next_follow_up is null and notes is null);
+  with check (status = 'new' and source = 'form' and value_kes is null and next_follow_up is null and notes is null and next_step is null);
 
 -- …and anonymous visit / click events
 drop policy if exists site_insert on public.events;

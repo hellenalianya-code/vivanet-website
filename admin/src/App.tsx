@@ -4,7 +4,7 @@ import Login from './pages/Login';
 import Overview from './pages/Overview';
 import Leads from './pages/Leads';
 import Tenders from './pages/Tenders';
-import Tasks from './pages/Tasks';
+import FollowUps from './pages/FollowUps';
 import Visitors from './pages/Visitors';
 import type { PageId } from './components/Shell';
 
@@ -50,11 +50,12 @@ export default function App() {
   if (admin === false) return <NotAdmin />;
   switch (page) {
     case 'leads':
-      return <Leads openId={id} />;
+      return <Leads openId={id} startNew={query.get('new') === '1'} />;
     case 'tenders':
       return <Tenders openId={id} tab={query.get('tab')} />;
+    case 'followups':
     case 'tasks':
-      return <Tasks />;
+      return <FollowUps />;
     case 'visitors':
       return <Visitors />;
     default:

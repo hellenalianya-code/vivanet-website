@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import Shell from '../components/Shell';
 import { Drawer, Empty, ErrorNote, Field, Loading, StatusPill, intlPhone } from '../components/ui';
-import { db } from '../lib/api';
+import NextStep from '../components/NextStep';
 import { addDays, dayOf, daysBetween, fmt, fmtTime, relative, today } from '../lib/dates';
 import { useTable } from '../lib/useData';
 import { LEAD_STATUS, SERVICES, SOURCE_LABEL, type Activity, type ActivityKind, type Lead, type LeadSource, type LeadStatus } from '../lib/types';
@@ -10,24 +10,31 @@ const statusLabel = (s: LeadStatus) => LEAD_STATUS.find((x) => x.id === s)?.labe
 const OPEN: LeadStatus[] = ['new', 'contacted', 'site_visit', 'quoted'];
 
 /** Follow-up date chip: red when overdue, amber when today. */
-export function FollowUp({ date, status }: { date: string | null; status: LeadStatus }) {
-  if (!date || !OPEN.includes(status)) return <span className="faint">—</span>;
+export function FollowUp({ date, status, step }: { date: string | null; status: LeadStatus; step?: string | null }) {
+  if (!OPEN.includes(status) || (!date && !step)) return <span className="faint">—</span>;
   const t = today();
-  const tone = date < t ? 'overdue' : date === t ? 'due' : '';
+  const tone = !date ? '' : date < t ? 'overdue' : date === t ? 'due' : '';
   return (
-    <span className={`fu ${tone}`}>
-      {fmt(date)} <small>{date < t ? `${daysBetween(date, t)} ${daysBetween(date, t) === 1 ? 'day' : 'days'} late` : relative(date)}</small>
+    <span className="fu-cell">
+      {step && <span className="fu-step">{step}</span>}
+      {date ? (
+        <span className={`fu ${tone}`}>
+          {fmt(date)} <small>{date < t ? `${daysBetween(date, t)} ${daysBetween(date, t) === 1 ? 'day' : 'days'} late` : relative(date)}</small>
+        </span>
+      ) : (
+        <span className="fu faint">no date</span>
+      )}
     </span>
   );
 }
 
 type Filter = 'all' | 'due' | LeadStatus;
 
-export default function Leads({ openId }: { openId: string | null }) {
+export default function Leads({ openId, startNew = false }: { openId: string | null; startNew?: boolean }) {
   const leads = useTable('leads', { order: 'created_at.desc' });
   const [filter, setFilter] = useState<Filter>('all');
   const [q, setQ] = useState('');
-  const [creating, setCreating] = useState(false);
+  const [creating, setCreating] = useState(startNew);
   const t = today();
 
   const counts = useMemo(() => {
@@ -64,7 +71,7 @@ export default function Leads({ openId }: { openId: string | null }) {
     >
       <div className="toolbar">
         <div className="tabs" role="tablist" aria-label="Filter leads">
-          {([['all', 'All'], ['due', 'Follow-up due'], ...LEAD_STATUS.map((s) => [s.id, s.label])] as [Filter, string][]).map(([id, label]) => (
+          {([['all', 'All'], ['due', 'Due / overdue'], ...LEAD_STATUS.map((s) => [s.id, s.label])] as [Filter, string][]).map(([id, label]) => (
             <button key={id} role="tab" aria-selected={filter === id} className={id === 'due' && counts.due ? 'has-alert' : undefined} onClick={() => setFilter(id)}>
               {label} <span className="count">{counts[id] ?? 0}</span>
             </button>
@@ -89,7 +96,7 @@ export default function Leads({ openId }: { openId: string | null }) {
                 <th>Service</th>
                 <th>Source</th>
                 <th>Status</th>
-                <th>Follow-up</th>
+                <th>Next step</th>
                 <th>Received</th>
               </tr>
             </thead>
@@ -107,8 +114,8 @@ export default function Leads({ openId }: { openId: string | null }) {
                   <td data-label="Status">
                     <StatusPill status={l.status} label={statusLabel(l.status)} />
                   </td>
-                  <td data-label="Follow-up">
-                    <FollowUp date={l.next_follow_up} status={l.status} />
+                  <td data-label="Next step">
+                    <FollowUp date={l.next_follow_up} status={l.status} step={l.next_step} />
                   </td>
                   <td data-label="Received" className="faint">
                     {fmtTime(l.created_at)}
@@ -135,7 +142,7 @@ export default function Leads({ openId }: { openId: string | null }) {
         )}
       </Drawer>
 
-      <Drawer open={creating} onClose={() => setCreating(false)} title="New lead">
+      <Drawer open={creating} onClose={() => { setCreating(false); if (startNew) location.hash = '#/leads'; }} title="New lead">
         <NewLead
           onSave={async (row) => {
             const saved = await leads.add(row);
@@ -154,9 +161,6 @@ function LeadDetail({ lead, patch, onDelete }: { lead: Lead; patch: (c: Partial<
   const [value, setValue] = useState(lead.value_kes?.toString() ?? '');
   const [kind, setKind] = useState<ActivityKind>('note');
   const [entry, setEntry] = useState('');
-  const [task, setTask] = useState('');
-  const [taskDue, setTaskDue] = useState(addDays(today(), 1));
-  const [taskMsg, setTaskMsg] = useState<string | null>(null);
   const phone = intlPhone(lead.phone);
   const t = today();
 
@@ -176,12 +180,11 @@ function LeadDetail({ lead, patch, onDelete }: { lead: Lead; patch: (c: Partial<
     if (lead.status === 'new' && kind !== 'note') setStatus('contacted');
   };
 
-  const addTask = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!task.trim()) return;
-    await db.insert('tasks', { title: task.trim(), due: taskDue || null, lead_id: lead.id });
-    setTask('');
-    setTaskMsg('Task added. It is on the Tasks page.');
+  const finish = async ({ outcome, nextStep, nextDate }: { outcome: string; nextStep: string | null; nextDate: string | null }) => {
+    const did = lead.next_step || 'Follow-up';
+    await log('done', outcome ? `${did}: ${outcome}` : did);
+    await patch({ next_step: nextStep, next_follow_up: nextDate });
+    if (lead.status === 'new') setStatus('contacted');
   };
 
   return (
@@ -234,35 +237,17 @@ function LeadDetail({ lead, patch, onDelete }: { lead: Lead; patch: (c: Partial<
         </Field>
       </div>
 
-      <Field label="Next follow-up">
-        <div className="fu-row">
-          <input type="date" value={lead.next_follow_up ?? ''} onChange={(e) => patch({ next_follow_up: e.target.value || null })} />
-          {[['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7]].map(([l, n]) => (
-            <button type="button" key={l} className="chip-btn" onClick={() => patch({ next_follow_up: addDays(t, n as number) })}>
-              {l}
-            </button>
-          ))}
-          {lead.next_follow_up && (
-            <button type="button" className="link small" onClick={() => patch({ next_follow_up: null })}>
-              Clear
-            </button>
-          )}
-        </div>
-      </Field>
+      <NextStep
+        step={lead.next_step}
+        date={lead.next_follow_up}
+        placeholder={`e.g. Send quote to ${lead.name.split(' ')[0]}, site visit, call back`}
+        onSave={({ step, date }) => patch({ ...(step !== undefined ? { next_step: step } : {}), ...(date !== undefined ? { next_follow_up: date } : {}) })}
+        onDone={finish}
+      />
 
       <Field label="Notes">
         <textarea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== (lead.notes ?? '') && patch({ notes: notes || null })} placeholder="Anything to remember: decision maker, budget, rooms…" />
       </Field>
-
-      <section className="sub-section">
-        <h3>Add a task</h3>
-        <form className="inline-form" onSubmit={addTask}>
-          <input value={task} onChange={(e) => setTask(e.target.value)} placeholder={`e.g. Send quote to ${lead.name.split(' ')[0]}`} aria-label="Task" />
-          <input type="date" value={taskDue} onChange={(e) => setTaskDue(e.target.value)} aria-label="Due date" />
-          <button className="btn btn-soft btn-sm">Add</button>
-        </form>
-        {taskMsg && <p className="ok-note small">{taskMsg}</p>}
-      </section>
 
       <section className="sub-section">
         <h3>History</h3>
@@ -280,7 +265,7 @@ function LeadDetail({ lead, patch, onDelete }: { lead: Lead; patch: (c: Partial<
         <ul className="timeline">
           {activity.rows.map((a) => (
             <li key={a.id}>
-              <span className={`tl-kind k-${a.kind}`}>{a.kind}</span>
+              <span className={`tl-kind k-${a.kind}`}>{a.kind === 'done' ? '✓ done' : a.kind}</span>
               <div>
                 <p>{a.body}</p>
                 <small className="faint">{fmtTime(a.created_at)}</small>
@@ -326,6 +311,7 @@ function NewLead({ onSave }: { onSave: (row: Partial<Lead>) => Promise<void> }) 
         message: v('message'),
         value_kes: v('value') ? Number(v('value')) : null,
         next_follow_up: v('follow'),
+        next_step: v('step'),
         status: 'new',
       });
     } catch (err) {
@@ -371,11 +357,14 @@ function NewLead({ onSave }: { onSave: (row: Partial<Lead>) => Promise<void> }) 
       <Field label="What do they need?">
         <textarea name="message" rows={3} />
       </Field>
+      <Field label="Next step">
+        <input name="step" placeholder="e.g. Call back with prices, book a site visit" />
+      </Field>
       <div className="grid-2">
         <Field label="Estimated value (KES)">
           <input name="value" inputMode="numeric" />
         </Field>
-        <Field label="Follow up on">
+        <Field label="Next step on">
           <input name="follow" type="date" defaultValue={addDays(today(), 1)} />
         </Field>
       </div>

@@ -1,7 +1,7 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Shell from '../components/Shell';
 import { Badge, Drawer, Empty, ErrorNote, Field, Loading, StatusPill } from '../components/ui';
-import { db } from '../lib/api';
+import NextStep from '../components/NextStep';
 import { addDays, daysBetween, fmt, today } from '../lib/dates';
 import { useTable } from '../lib/useData';
 import { TENDER_STATUS, type Tender, type TenderStatus } from '../lib/types';
@@ -140,7 +140,12 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
                     </option>
                   ))}
                 </select>
-                {r.notes && <span className="faint small clamp">{r.notes}</span>}
+                {r.next_step && (
+                  <span className={`small fu-step${r.next_step_on && r.next_step_on < today() ? ' overdue-text' : ''}`}>
+                    Next: {r.next_step}
+                    {r.next_step_on && ` · ${fmt(r.next_step_on)}`}
+                  </span>
+                )}
               </div>
             </li>
           ))}
@@ -156,17 +161,39 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
 
 function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => Promise<void> }) {
   const [notes, setNotes] = useState(t.notes ?? '');
-  const [task, setTask] = useState('');
-  const [due, setDue] = useState(t.closes_on ? addDays(t.closes_on, -3) < today() ? today() : addDays(t.closes_on, -3) : addDays(today(), 2));
-  const [msg, setMsg] = useState<string | null>(null);
+  const [drafting, setDrafting] = useState(false);
+  const [draftError, setDraftError] = useState<string | null>(null);
+  useEffect(() => setNotes(t.notes ?? ''), [t.notes]);
 
-  const addTask = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!task.trim()) return;
-    await db.insert('tasks', { title: task.trim(), due: due || null, tender_id: t.id, priority: 'high' });
-    setTask('');
-    setMsg('Task added. It is on the Tasks page.');
-    if (t.status === 'new') patch({ status: 'reviewing' });
+  // Word proposal draft, built in the browser (the generator only loads when first used)
+  const draft = async () => {
+    setDrafting(true);
+    setDraftError(null);
+    try {
+      const { buildProposal, proposalFileName } = await import('../lib/proposal');
+      const blob = await buildProposal(t);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = proposalFileName(t);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      const line = `Proposal draft created ${fmt(today())}`;
+      if (!(t.notes ?? '').includes(line)) await patch({ notes: [t.notes?.trim(), line].filter(Boolean).join('\n') });
+    } catch (e) {
+      setDraftError(`Could not create the draft: ${(e as Error).message}`);
+    } finally {
+      setDrafting(false);
+    }
+  };
+
+  // finishing a step adds a dated line to the notes, then sets the following step
+  const finish = async ({ outcome, nextStep, nextDate }: { outcome: string; nextStep: string | null; nextDate: string | null }) => {
+    const line = `✓ ${fmt(today())}: ${t.next_step || 'Step done'}${outcome ? `: ${outcome}` : ''}`;
+    const merged = [t.notes?.trim(), line].filter(Boolean).join('\n');
+    await patch({ notes: merged, next_step: nextStep, next_step_on: nextDate, ...(t.status === 'new' ? { status: 'reviewing' as TenderStatus } : {}) });
   };
 
   return (
@@ -211,11 +238,17 @@ function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => 
         </div>
       )}
       {t.section && <p className="faint small">Report section: {t.section}</p>}
-      {t.link && (
-        <a className="btn btn-soft btn-sm" href={t.link} target="_blank" rel="noopener noreferrer">
-          Open the tender page ↗
-        </a>
-      )}
+      <div className="contact-btns">
+        <button className="btn btn-primary btn-sm" onClick={draft} disabled={drafting}>
+          {drafting ? 'Preparing…' : '📄 Draft proposal (Word)'}
+        </button>
+        {t.link && (
+          <a className="btn btn-soft btn-sm" href={t.link} target="_blank" rel="noopener noreferrer">
+            Open the tender page ↗
+          </a>
+        )}
+      </div>
+      {draftError && <p className="error-note">{draftError}</p>}
 
       <Field label="Status">
         <select value={t.status} onChange={(e) => patch({ status: e.target.value as TenderStatus })}>
@@ -226,19 +259,17 @@ function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => 
           ))}
         </select>
       </Field>
+      <NextStep
+        step={t.next_step}
+        date={t.next_step_on}
+        placeholder="e.g. Pay fee and upload documents on TenderSure"
+        onSave={({ step, date }) => patch({ ...(step !== undefined ? { next_step: step } : {}), ...(date !== undefined ? { next_step_on: date } : {}), ...(t.status === 'new' && step ? { status: 'reviewing' as TenderStatus } : {}) })}
+        onDone={finish}
+      />
       <Field label="Notes">
         <textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== (t.notes ?? '') && patch({ notes: notes || null })} placeholder="Documents needed, contact person, bid bond, decision…" />
       </Field>
 
-      <section className="sub-section">
-        <h3>Add a task for this tender</h3>
-        <form className="inline-form" onSubmit={addTask}>
-          <input value={task} onChange={(e) => setTask(e.target.value)} placeholder="e.g. Get tax compliance certificate" aria-label="Task" />
-          <input type="date" value={due} onChange={(e) => setDue(e.target.value)} aria-label="Due date" />
-          <button className="btn btn-soft btn-sm">Add</button>
-        </form>
-        {msg && <p className="ok-note small">{msg}</p>}
-      </section>
     </div>
   );
 }

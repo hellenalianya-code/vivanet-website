@@ -5,15 +5,16 @@ import { db } from '../lib/api';
 import { addDays, dayOf, fmt, fmtTime, today, weekStart } from '../lib/dates';
 import { useTable } from '../lib/useData';
 import { LEAD_STATUS, SOURCE_LABEL, type SiteEvent } from '../lib/types';
-import { FollowUp } from './Leads';
 import { DaysLeft, filterTenders } from './Tenders';
+import { buildItems } from './FollowUps';
+import { Badge } from '../components/ui';
 
 const OPEN = ['new', 'contacted', 'site_visit', 'quoted'];
 
 export default function Overview() {
   const leads = useTable('leads', { order: 'created_at.desc' });
   const tenders = useTable('tenders', { order: 'closes_on.asc' });
-  const tasks = useTable('tasks', { order: 'due.asc' });
+  const done = useTable('lead_activity', { filter: { kind: 'eq.done' }, order: 'created_at.desc', limit: 200 });
   const [visits, setVisits] = useState<{ now: number; before: number } | null>(null);
   const t = today();
   const mon = weekStart(t);
@@ -38,17 +39,18 @@ export default function Overview() {
     const L = leads.rows;
     const newThis = L.filter((l) => dayOf(l.created_at) >= mon).length;
     const newLast = L.filter((l) => dayOf(l.created_at) >= lastMon && dayOf(l.created_at) < mon).length;
-    const due = L.filter((l) => OPEN.includes(l.status) && l.next_follow_up && l.next_follow_up <= t).sort((a, b) => a.next_follow_up!.localeCompare(b.next_follow_up!));
-    const overdue = due.filter((l) => l.next_follow_up! < t).length;
+    const items = buildItems(L, tenders.rows);
+    const due = items.filter((i) => i.date && i.date <= t);
+    const overdue = due.filter((i) => i.date! < t && i.type !== 'deadline').length;
     const pipeline = L.filter((l) => OPEN.includes(l.status)).reduce((sum, l) => sum + (l.value_kes ?? 0), 0);
     const wonThisMonth = L.filter((l) => l.status === 'won' && l.updated_at.slice(0, 7) === t.slice(0, 7)).reduce((sum, l) => sum + (l.value_kes ?? 0), 0);
     const closing = filterTenders(tenders.rows, 'closing');
-    const weekTasks = tasks.rows.filter((x) => x.due && x.due >= mon && x.due <= addDays(mon, 6));
-    const todayTasks = tasks.rows.filter((x) => !x.done && x.due && x.due <= t);
-    return { newThis, newLast, due, overdue, pipeline, wonThisMonth, closing, weekTasks, todayTasks };
-  }, [leads.rows, tenders.rows, tasks.rows, mon, lastMon, t]);
+    const weekDue = items.filter((i) => i.date && i.date > t && i.date <= addDays(mon, 6)).length;
+    const doneWeek = done.rows.filter((a) => dayOf(a.created_at) >= mon).length;
+    return { newThis, newLast, due, overdue, pipeline, wonThisMonth, closing, weekDue, doneWeek };
+  }, [leads.rows, tenders.rows, done.rows, mon, lastMon, t]);
 
-  const loading = leads.loading || tenders.loading || tasks.loading;
+  const loading = leads.loading || tenders.loading;
   const statusLabel = (st: string) => LEAD_STATUS.find((x) => x.id === st)?.label ?? st;
   const hour = new Date().getHours();
 
@@ -57,17 +59,17 @@ export default function Overview() {
       <p className="hint">
         Week of {fmt(mon)} – {fmt(addDays(mon, 6))}
       </p>
-      <ErrorNote error={leads.error || tenders.error || tasks.error} onRetry={() => { leads.reload(); tenders.reload(); tasks.reload(); }} />
+      <ErrorNote error={leads.error || tenders.error} onRetry={() => { leads.reload(); tenders.reload(); }} />
       {loading && !leads.rows.length && !tenders.rows.length ? (
         <Loading />
       ) : (
         <>
           <div className="stats">
             <Stat label="New leads this week" value={s.newThis} sub={`${s.newLast} in all of last week`} onClick={() => (location.hash = '#/leads')} />
-            <Stat label="Follow-ups due" value={s.due.length} sub={s.overdue ? `${s.overdue} overdue` : 'all on time'} tone={s.overdue ? 'alert' : undefined} onClick={() => (location.hash = '#/leads')} />
+            <Stat label="Follow-ups due today" value={s.due.length} sub={s.overdue ? `${s.overdue} overdue` : 'all on time'} tone={s.overdue ? 'alert' : undefined} onClick={() => (location.hash = '#/followups')} />
             <Stat label="Open pipeline" value={kesShort(s.pipeline)} sub={s.wonThisMonth ? `${kesShort(s.wonThisMonth)} won this month` : 'estimated value of open leads'} />
             <Stat label="Tenders closing in 14 days" value={s.closing.length} sub="not yet decided" tone={s.closing.some((x) => x.closes_on! <= addDays(t, 7)) ? 'alert' : undefined} onClick={() => (location.hash = '#/tenders?tab=closing')} />
-            <Stat label="Tasks this week" value={`${s.weekTasks.filter((x) => x.done).length} / ${s.weekTasks.length}`} sub="done" onClick={() => (location.hash = '#/tasks')} />
+            <Stat label="Follow-ups this week" value={`${s.doneWeek} done`} sub={`${s.weekDue} more planned`} onClick={() => (location.hash = '#/followups')} />
             <Stat label="Website visits this week" value={visits ? visits.now : '—'} sub={visits ? `${visits.before} by this day last week` : ''} onClick={() => (location.hash = '#/visitors')} />
           </div>
 
@@ -75,19 +77,22 @@ export default function Overview() {
             <section className="panel">
               <div className="panel-head">
                 <h2>Follow up today</h2>
-                <a className="link small" href="#/leads">All leads →</a>
+                <a className="link small" href="#/followups">This week →</a>
               </div>
               {!s.due.length ? (
-                <Empty title="No follow-ups due">You're up to date.</Empty>
+                <Empty title="Nothing due today">You're up to date.</Empty>
               ) : (
                 <ul className="mini">
-                  {s.due.slice(0, 6).map((l) => (
-                    <li key={l.id}>
-                      <a href={`#/leads/${l.id}`}>
-                        <strong>{l.name}</strong>
-                        <span className="faint">{l.organisation ?? l.service}</span>
+                  {s.due.slice(0, 7).map((i) => (
+                    <li key={i.key}>
+                      <a href={i.href}>
+                        <strong>{i.who}</strong>
+                        <span className="faint">{i.step ?? i.what}</span>
                       </a>
-                      <FollowUp date={l.next_follow_up} status={l.status} />
+                      <span className="mini-side">
+                        <Badge tone={i.type === 'lead' ? 'blue' : i.type === 'deadline' ? 'amber' : 'violet'}>{i.type === 'lead' ? 'Lead' : i.type === 'deadline' ? 'Deadline' : 'Tender'}</Badge>
+                        <span className={`fu small${i.date! < t ? ' overdue' : ' due'}`}>{i.date! < t ? fmt(i.date) : 'today'}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -110,28 +115,6 @@ export default function Overview() {
                         <span className="faint clamp">{x.title}</span>
                       </a>
                       <DaysLeft t={x} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-
-            <section className="panel">
-              <div className="panel-head">
-                <h2>Tasks due</h2>
-                <a className="link small" href="#/tasks">This week →</a>
-              </div>
-              {!s.todayTasks.length ? (
-                <Empty title="Nothing due today" />
-              ) : (
-                <ul className="task-list">
-                  {s.todayTasks.slice(0, 7).map((x) => (
-                    <li key={x.id}>
-                      <label className="check">
-                        <input type="checkbox" checked={x.done} onChange={() => tasks.patch(x.id, { done: true, done_at: new Date().toISOString() })} />
-                        <span>{x.title}</span>
-                      </label>
-                      <span className={`fu${x.due! < t ? ' overdue' : ' due'}`}>{x.due! < t ? `due ${fmt(x.due)}` : 'today'}</span>
                     </li>
                   ))}
                 </ul>

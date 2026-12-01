@@ -16,10 +16,11 @@ export interface Lead {
   status: LeadStatus;
   value_kes: number | null;
   next_follow_up: string | null; // yyyy-mm-dd
+  next_step: string | null; // what to do on next_follow_up, e.g. "Send quote"
   notes: string | null;
 }
 
-export type ActivityKind = 'note' | 'status' | 'call' | 'email' | 'whatsapp' | 'meeting';
+export type ActivityKind = 'note' | 'status' | 'call' | 'email' | 'whatsapp' | 'meeting' | 'done';
 export interface Activity {
   id: string;
   lead_id: string;
@@ -44,6 +45,8 @@ export interface Tender {
   first_seen: string;
   last_seen: string;
   status: TenderStatus;
+  next_step: string | null;
+  next_step_on: string | null;
   notes: string | null;
   updated_at: string;
 }

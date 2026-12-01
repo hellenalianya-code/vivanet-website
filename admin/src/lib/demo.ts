@@ -9,7 +9,7 @@ import { addDays, iso, today } from './dates';
 import report from './demo-tenders.json';
 
 type Store = { [K in TableName]: TableMap[K][] };
-const KEY = 'vivanet-admin-demo-v1';
+const KEY = 'vivanet-admin-demo-v2';
 
 const ts = (day: string, h = 10, m = 0) => new Date(`${day}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00`).toISOString();
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
@@ -29,17 +29,17 @@ function seed(): Store {
     return {
       id: uid(), created_at: created, updated_at: created, organisation: null, email: null, phone: null,
       service: null, message: null, source: 'form', page: '/contact', status: 'new', value_kes: null,
-      next_follow_up: null, notes: null, name: '', ...l,
+      next_follow_up: null, next_step: null, notes: null, name: '', ...l,
     };
   };
   const leads: Lead[] = [
     lead(0, 9, { name: 'Grace Wanjiru', organisation: 'Acacia Health Clinics', email: 'grace@example.com', phone: '0712 000 111', service: 'CCTV & surveillance', message: 'We need cameras at 3 clinic branches, about 8 per site, with remote viewing on phones.', source: 'form', page: '/cctv-surveillance' }),
-    lead(-1, 15, { name: 'Brian Otieno', organisation: 'Lakeview Sacco', phone: '0722 000 222', service: 'AV & video conferencing', message: 'Boardroom for 14 people, Teams Rooms. Budget around KES 1.5M.', source: 'whatsapp', page: '/av-video-conferencing', status: 'contacted', next_follow_up: addDays(t, 1), value_kes: 1500000 }),
-    lead(-2, 11, { name: 'Amina Hassan', organisation: 'Coastline Events Ltd', email: 'amina@example.com', service: 'Event AV & rental', message: 'Conference for 300 guests on 20 Dec at KICC. Need screens, sound and live streaming.', source: 'form', status: 'quoted', value_kes: 680000, next_follow_up: addDays(t, -1) }),
-    lead(-4, 10, { name: 'Peter Kamau', organisation: 'Highlands Law Advocates', phone: '0733 000 333', service: 'Unified communications', source: 'call', page: '/', status: 'site_visit', next_follow_up: t, value_kes: 900000 }),
-    lead(-6, 14, { name: 'Lucy Njeri', organisation: 'Mto Kiwi Primary School', email: 'lucy@example.com', service: 'AV & video conferencing', message: 'Smart boards for 6 classrooms.', source: 'form', status: 'contacted', next_follow_up: addDays(t, 3) }),
+    lead(-1, 15, { name: 'Brian Otieno', organisation: 'Lakeview Sacco', phone: '0722 000 222', service: 'AV & video conferencing', message: 'Boardroom for 14 people, Teams Rooms. Budget around KES 1.5M.', source: 'whatsapp', page: '/av-video-conferencing', status: 'contacted', next_follow_up: addDays(t, 1), next_step: 'Send boardroom options and prices', value_kes: 1500000 }),
+    lead(-2, 11, { name: 'Amina Hassan', organisation: 'Coastline Events Ltd', email: 'amina@example.com', service: 'Event AV & rental', message: 'Conference for 300 guests on 20 Dec at KICC. Need screens, sound and live streaming.', source: 'form', status: 'quoted', value_kes: 680000, next_follow_up: addDays(t, -1), next_step: 'Call about the KICC quote' }),
+    lead(-4, 10, { name: 'Peter Kamau', organisation: 'Highlands Law Advocates', phone: '0733 000 333', service: 'Unified communications', source: 'call', page: '/', status: 'site_visit', next_follow_up: t, next_step: 'Site visit at their office, 11am', value_kes: 900000 }),
+    lead(-6, 14, { name: 'Lucy Njeri', organisation: 'Mto Kiwi Primary School', email: 'lucy@example.com', service: 'AV & video conferencing', message: 'Smart boards for 6 classrooms.', source: 'form', status: 'contacted', next_follow_up: addDays(t, 3), next_step: 'Share smart-board demo video' }),
     lead(-9, 16, { name: 'Daniel Mwangi', organisation: 'Savanna Logistics', phone: '0745 000 444', service: 'CCTV & surveillance', source: 'whatsapp', status: 'won', value_kes: 1250000 }),
-    lead(-12, 12, { name: 'Faith Achieng', organisation: 'Riverside Hotel', email: 'faith@example.com', service: 'Vivanet Care', message: 'Support contract for our conference rooms.', source: 'form', status: 'quoted', value_kes: 360000, next_follow_up: addDays(t, 5) }),
+    lead(-12, 12, { name: 'Faith Achieng', organisation: 'Riverside Hotel', email: 'faith@example.com', service: 'Vivanet Care', message: 'Support contract for our conference rooms.', source: 'form', status: 'quoted', value_kes: 360000, next_follow_up: addDays(t, 5), next_step: 'Check if the Care contract was approved' }),
     lead(-15, 9, { name: 'Samuel Kiprop', organisation: 'Rift Agro Co-op', service: 'Software & digital', source: 'referral', page: null, status: 'lost', notes: 'Went with an in-house developer.' }),
     lead(-18, 13, { name: 'Esther Mutua', organisation: 'Bluegate Insurance', email: 'esther@example.com', service: 'AV & video conferencing', source: 'form', status: 'won', value_kes: 2100000 }),
   ];
@@ -47,9 +47,12 @@ function seed(): Store {
     { id: uid(), lead_id: leads[1].id, created_at: ts(addDays(t, -1), 16, 2), kind: 'whatsapp', body: 'Replied on WhatsApp, asked for room size and photos.' },
     { id: uid(), lead_id: leads[2].id, created_at: ts(addDays(t, -2), 15), kind: 'email', body: 'Sent quote Q-2026-114 for KES 680,000.' },
     { id: uid(), lead_id: leads[3].id, created_at: ts(addDays(t, -3), 11), kind: 'call', body: 'Called back. Site visit booked.' },
+    { id: uid(), lead_id: leads[5].id, created_at: ts(addDays(t, -6), 16), kind: 'done', body: 'Send final invoice: paid in full' },
+    { id: uid(), lead_id: leads[2].id, created_at: ts(addDays(t, -4), 12), kind: 'done', body: 'Send KICC quote: sent KES 680,000' },
+    { id: uid(), lead_id: leads[8].id, created_at: ts(addDays(t, -8), 10), kind: 'done', body: 'Handover and training: signed off' },
   ];
   const tenders: Tender[] = (report.items as Partial<Tender>[]).map((it, i) => ({
-    status: 'new', notes: null, first_seen: i % 3 === 0 ? addDays(t, -8) : addDays(t, -1),
+    status: 'new', notes: null, next_step: null, next_step_on: null, first_seen: i % 3 === 0 ? addDays(t, -8) : addDays(t, -1),
     // a few items only appeared in last week's report (still open): shows the "Last week" tab
     updated_at: ts(t), ...it, last_seen: addDays(t, -1),
   })) as Tender[];
@@ -60,24 +63,12 @@ function seed(): Store {
   };
   setStatus('Jhpiego', 'submitted', 'Submitted for NAI-A13 and NAI-A8.');
   setStatus('Diamond Trust', 'applying', 'Prequalification documents being gathered.');
+  const dtbRow = tenders.find((x) => x.buyer.includes('Diamond Trust'));
+  if (dtbRow) Object.assign(dtbRow, { next_step: 'Pay KES 2,000 per category and upload documents on TenderSure', next_step_on: addDays(t, 3) });
   setStatus('Kenya Power', 'reviewing');
   setStatus('Smart Academy', 'reviewing');
-  const dtb = tenders.find((x) => x.buyer.includes('Diamond Trust'));
 
-  const task = (title: string, due: string | null, extra: Partial<Task> = {}): Task => ({
-    id: uid(), created_at: ts(addDays(t, -7)), title, due, priority: 'normal', done: false, done_at: null,
-    lead_id: null, tender_id: null, ...extra,
-  });
-  const tasks: Task[] = [
-    task('Call Amina about the KICC quote', addDays(t, -1), { lead_id: leads[2].id, priority: 'high' }),
-    task('Site visit: Highlands Law Advocates', t, { lead_id: leads[3].id }),
-    task('Send boardroom options to Lakeview Sacco', addDays(t, 1), { lead_id: leads[1].id }),
-    task('DTB prequalification: tax compliance + CR12', addDays(t, 4), { tender_id: dtb?.id ?? null, priority: 'high' }),
-    task('Update company profile PDF', addDays(t, 9)),
-    task('Jhpiego tender: submit documents', addDays(t, -5), { done: true, done_at: ts(addDays(t, -6), 16) }),
-    task('Invoice Savanna Logistics', addDays(t, -4), { lead_id: leads[5].id, done: true, done_at: ts(addDays(t, -4), 12) }),
-    task('Order 12 cameras for Savanna', addDays(t, -3), { done: true, done_at: ts(addDays(t, -3), 9) }),
-  ];
+  const tasks: Task[] = [];
 
   // ~30 days of anonymous website traffic
   const r = rng(42);
