@@ -18,7 +18,9 @@ function useHash() {
   }, []);
   const [path, query = ''] = hash.replace(/^#\/?/, '').split('?');
   const [page, id] = path.split('/');
-  return { page: (page || 'overview') as PageId, id: id ? decodeURIComponent(id) : null, query: new URLSearchParams(query) };
+  // old #/tasks links land on Follow-ups
+  const pg = page === 'tasks' ? 'followups' : page;
+  return { page: (pg || 'overview') as PageId, id: id ? decodeURIComponent(id) : null, query: new URLSearchParams(query) };
 }
 
 function NotAdmin() {
@@ -54,7 +56,6 @@ export default function App() {
     case 'tenders':
       return <Tenders openId={id} tab={query.get('tab')} />;
     case 'followups':
-    case 'tasks':
       return <FollowUps />;
     case 'visitors':
       return <Visitors />;
