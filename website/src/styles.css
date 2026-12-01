@@ -222,6 +222,6 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .map-open:hover{color:var(--accent)}
 .map-dir{display:inline-block;margin-top:12px;font-weight:600;color:var(--accent);text-decoration:none}
 @media (max-width:860px){.find-us{grid-template-columns:1fr;gap:24px}.find-us .map-frame{height:300px!important}}
-.map-card{position:absolute;top:0;left:0;width:262px;min-height:118px;padding:14px 16px;background:var(--bg);border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-bottom-right-radius:16px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.map-card{position:absolute;top:0;left:0;width:270px;min-height:142px;justify-content:center;padding:14px 16px;background:var(--bg);border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-bottom-right-radius:16px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .map-card strong{font-family:var(--head);font-size:15px;color:var(--text)}
 .map-card a{margin-top:4px;font-weight:600;color:var(--accent);text-decoration:none}
