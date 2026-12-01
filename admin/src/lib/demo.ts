@@ -168,7 +168,7 @@ export const demoStore = {
     if (table === 'leads') Object.assign(base, { updated_at: now, status: 'new', source: 'manual' });
     if (table === 'tasks') Object.assign(base, { done: false, done_at: null, priority: 'normal', lead_id: null, tender_id: null, due: null });
     if (table === 'lead_activity') Object.assign(base, { kind: 'note' });
-    const full = { ...base, ...row } as TableMap[T];
+    const full = { ...base, ...row } as unknown as TableMap[T];
     (load()[table] as TableMap[T][]).unshift(full);
     save();
     return delay(structuredClone(full));
