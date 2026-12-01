@@ -1,7 +1,37 @@
-import type { ReactNode } from 'react';
-import { Link } from '../router';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { Link, usePath } from '../router';
 import { COMPANY, SERVICES } from '../content';
 import ThemeSwitch from './ThemeSwitch';
+import useActiveSection from './useActiveSection';
+
+/** Homepage sections shown in the header; the one on screen is highlighted while scrolling. */
+export const HOME_SECTIONS = [
+  { id: 'what-we-do', label: 'What we do' },
+  { id: 'services', label: 'Services' },
+  { id: 'work', label: 'Our work' },
+  { id: 'care', label: 'Vivanet Care' },
+  { id: 'get-in-touch', label: 'Get in touch' },
+];
+
+function SectionNav() {
+  const active = useActiveSection(HOME_SECTIONS.map((s) => s.id));
+  const nav = useRef<HTMLElement>(null);
+  // keep the highlighted link visible when the nav scrolls sideways on phones
+  useEffect(() => {
+    const el = nav.current?.querySelector<HTMLElement>('a.active');
+    const n = nav.current;
+    if (el && n && n.scrollWidth > n.clientWidth) n.scrollTo({ left: el.offsetLeft - 20, behavior: 'smooth' });
+  }, [active]);
+  return (
+    <nav className="nav" aria-label="On this page" ref={nav}>
+      {HOME_SECTIONS.map((s) => (
+        <Link key={s.id} to={`#${s.id}`} className={active === s.id ? 'active' : undefined} aria-current={active === s.id ? 'location' : undefined}>
+          {s.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
 
 export function Logo() {
   return (
@@ -12,19 +42,24 @@ export function Logo() {
 }
 
 function Header() {
+  const path = usePath();
   return (
     <header className="site-header">
       <div className="wrap">
         <Link className="logo" to="/" aria-label="Vivanet Solutions home">
           <Logo />
         </Link>
-        <nav className="nav" aria-label="Main">
-          {SERVICES.map((s) => (
-            <Link key={s.slug} to={`/${s.slug}`}>
-              {s.nav}
-            </Link>
-          ))}
-        </nav>
+        {path === '/' ? (
+          <SectionNav />
+        ) : (
+          <nav className="nav" aria-label="Main">
+            {SERVICES.map((s) => (
+              <Link key={s.slug} to={`/${s.slug}`}>
+                {s.nav}
+              </Link>
+            ))}
+          </nav>
+        )}
         <div className="actions">
           <ThemeSwitch />
           <Link className="btn btn-primary btn-sm" to="/contact">

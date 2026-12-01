@@ -28,7 +28,7 @@ export default function Home() {
 
       <Showcase />
 
-      <section className="wrap block">
+      <section className="wrap block" id="services">
         <div className="split-head">
           <h2 style={{ maxWidth: 640 }}>Everything your rooms and premises need.</h2>
           <p className="muted" style={{ maxWidth: 400 }}>
@@ -69,7 +69,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap block">
+      <section className="wrap block" id="care">
         <div className="care">
           <div>
             <p className="eyebrow">VIVANET CARE</p>
@@ -87,7 +87,7 @@ export default function Home() {
         </div>
       </section>
 
-      <CtaBand title="Planning a room, a system or an event?" body="Book a free site survey or call us. We reply Mon–Fri, 8am–5pm." />
+      <CtaBand id="get-in-touch" title="Planning a room, a system or an event?" body="Book a free site survey or call us. We reply Mon–Fri, 8am–5pm." />
     </>
   );
 }

@@ -69,7 +69,7 @@ p{margin:0}.muted{color:var(--muted)}.lede{font-size:1.2rem;color:var(--muted);m
 .form .full{grid-column:span 2}
 .form input,.form select,.form textarea{font:16px Inter,sans-serif;padding:14px;border-radius:12px;border:1px solid var(--border2);background:var(--bg);color:var(--text)}
 .form .note{font-size:13px;color:var(--faint)}
-@media (max-width:760px){.wrap{padding:0 20px}.mosaic{grid-template-columns:1fr}.mosaic .big{grid-column:auto;min-height:260px}.form{grid-template-columns:1fr;padding:24px}.form .full{grid-column:auto}.cta{padding:32px}.block{padding-top:72px;padding-bottom:72px}.site-header{position:static}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.nav a{white-space:nowrap}.hero{padding-top:40px}}
+@media (max-width:760px){.wrap{padding:0 20px}.mosaic{grid-template-columns:1fr}.mosaic .big{grid-column:auto;min-height:260px}.form{grid-template-columns:1fr;padding:24px}.form .full{grid-column:auto}.cta{padding:32px}.block{padding-top:72px;padding-bottom:72px}.site-header .wrap{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding-top:12px;padding-bottom:10px}.site-header .actions{grid-column:2;grid-row:1}.theme button{padding:7px 12px}.site-header .nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-bottom:2px;scrollbar-width:none}.site-header .nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap}.actions .btn-sm{display:none}.hero{padding-top:40px}}
 .showcase{padding-top:8px;padding-bottom:16px}
 .sc-box{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
 .sc-copy .k{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.04em}
@@ -125,3 +125,8 @@ p{margin:0}.muted{color:var(--muted)}.lede{font-size:1.2rem;color:var(--muted);m
 @media (prefers-reduced-motion:reduce){.sc-stage *,.sc-stage,.sc-copy>*{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important}.sc-bar{animation:none}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .notfound{padding-top:120px;padding-bottom:160px}
+.nav a{position:relative;transition:color .2s}
+.nav a.active{color:var(--accent);font-weight:700}
+.nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent)}
+main [id]{scroll-margin-top:96px}
+@media (max-width:760px){main [id]{scroll-margin-top:110px}}

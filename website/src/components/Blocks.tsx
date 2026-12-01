@@ -11,9 +11,9 @@ export function Photo({ label, className = 'photo', style }: { label: string; cl
   );
 }
 
-export function CtaBand({ title, body, button = 'Book a free site survey' }: { title: string; body: string; button?: string }) {
+export function CtaBand({ title, body, button = 'Book a free site survey', id }: { title: string; body: string; button?: string; id?: string }) {
   return (
-    <section className="wrap" style={{ paddingBottom: 96 }}>
+    <section className="wrap" id={id} style={{ paddingBottom: 96 }}>
       <div className="cta">
         <div style={{ flex: '1 1 460px' }}>
           <h2>{title}</h2>

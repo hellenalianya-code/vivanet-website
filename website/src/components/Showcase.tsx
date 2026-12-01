@@ -38,6 +38,7 @@ export default function Showcase() {
 
   return (
     <section
+      id="what-we-do"
       className={`wrap showcase${still ? ' sc-paused' : ''}`}
       aria-labelledby="sc-h"
       style={{ ['--sc-dur' as string]: `${DURATION}ms` }}
