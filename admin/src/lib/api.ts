@@ -142,7 +142,8 @@ async function rest(path: string, init: RequestInit & { prefer?: string } = {}) 
     const body = await res.json().catch(() => ({}));
     throw new ApiError(body.message || `Request failed (${res.status})`, res.status);
   }
-  return res.status === 204 ? null : res.json();
+  const text = res.status === 204 ? '' : await res.text();
+  return text ? JSON.parse(text) : null;
 }
 
 const qs = (o: ListOptions = {}) => {
@@ -163,6 +164,22 @@ export async function downloadFile(bucket: string, path: string): Promise<Blob> 
   });
   if (!res.ok) throw new ApiError(res.status === 400 || res.status === 404 ? 'File not found' : `Download failed (${res.status})`, res.status);
   return res.blob();
+}
+
+/**
+ * "Not interested": delete the tender for good. It is remembered in dismissed_tenders so the weekly
+ * sync never adds it back, and its tailored Word draft (if any) is removed from storage.
+ */
+export async function dismissTender(t: { id: string; proposal_path: string | null }): Promise<void> {
+  if (DEMO) return demoStore.remove('tenders', t.id);
+  if (t.proposal_path) {
+    const token = await freshToken();
+    await fetch(`${SUPABASE_URL}/storage/v1/object/proposals/${t.proposal_path.split('/').map(encodeURIComponent).join('/')}`, {
+      method: 'DELETE',
+      headers: { apikey: ANON_KEY!, Authorization: `Bearer ${token}` },
+    }).catch(() => undefined); // the file is private anyway; never block the decision on it
+  }
+  await rest('rpc/dismiss_tender', { method: 'POST', body: JSON.stringify({ tid: t.id }) });
 }
 
 export const db = {

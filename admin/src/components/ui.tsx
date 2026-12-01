@@ -7,7 +7,7 @@ export function Badge({ tone = 'neutral', children }: { tone?: string; children:
 /** Status pill with a tone per status (text always present; colour is a second cue). */
 const TONE: Record<string, string> = {
   new: 'blue', contacted: 'violet', site_visit: 'amber', quoted: 'teal', won: 'green', lost: 'grey',
-  reviewing: 'violet', applying: 'amber', submitted: 'teal', skipped: 'grey',
+  deciding: 'amber', interested: 'green',
 };
 export function StatusPill({ status, label }: { status: string; label: string }) {
   return (

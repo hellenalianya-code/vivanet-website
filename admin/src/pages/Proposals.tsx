@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import Shell from '../components/Shell';
 import { Badge, Empty, ErrorNote, Loading } from '../components/ui';
 import DocPreview from '../components/DocPreview';
+import { DismissDialog } from '../components/TenderDecision';
 import { DEMO } from '../lib/api';
 import { getProposalFile } from '../lib/proposalFile';
 import { fmt, today } from '../lib/dates';
@@ -21,7 +22,7 @@ export default function Proposals() {
   const tenders = useTable('tenders', { order: 'closes_on.asc' });
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [showSkipped, setShowSkipped] = useState(false);
+  const [dismissing, setDismissing] = useState<Tender | null>(null);
   const [preview, setPreview] = useState<{ t: Tender; tailored: boolean } | null>(null);
 
   const latest = tenders.rows.reduce((m, r) => (r.last_seen > m ? r.last_seen : m), '');
@@ -30,9 +31,8 @@ export default function Proposals() {
     const byFit = (a: Tender, b: Tender) =>
       Number(!!b.proposal_path) - Number(!!a.proposal_path) || (a.closes_on ?? '9999').localeCompare(b.closes_on ?? '9999');
     return {
-      decide: open.filter((r) => ['new', 'reviewing'].includes(r.status) && (r.last_seen === latest || r.proposal_path)).sort(byFit),
-      bidding: open.filter((r) => ['applying', 'submitted'].includes(r.status)).sort(byFit),
-      skipped: tenders.rows.filter((r) => r.status === 'skipped' && !isClosed(r)),
+      decide: open.filter((r) => r.status === 'deciding' && (r.last_seen === latest || r.proposal_path)).sort(byFit),
+      bidding: open.filter((r) => r.status === 'interested').sort(byFit),
     };
   }, [tenders.rows, latest]);
 
@@ -51,7 +51,7 @@ export default function Proposals() {
 
   const decide = (t: Tender, status: TenderStatus) => tenders.patch(t.id, { status });
 
-  const card = (t: Tender, mode: 'decide' | 'bidding' | 'skipped') => (
+  const card = (t: Tender, mode: 'decide' | 'bidding') => (
     <li key={t.id} className={`prop${t.proposal_path ? ' tailored' : ''}`}>
       <DaysLeft t={t} />
       <div className="prop-main">
@@ -81,33 +81,25 @@ export default function Proposals() {
         </div>
       </div>
       <div className="prop-decide">
-        {mode === 'decide' && (
+        {mode === 'decide' ? (
           <>
-            <button className="btn btn-primary btn-sm" onClick={() => decide(t, 'applying')}>
-              ✓ Bid
+            <button className="btn btn-primary btn-sm" onClick={() => decide(t, 'interested')}>
+              ✓ Interested
             </button>
-            <button className="btn btn-soft btn-sm" onClick={() => decide(t, 'skipped')}>
-              Skip
+            <button className="btn btn-soft btn-sm" onClick={() => setDismissing(t)}>
+              ✕ Not interested
             </button>
           </>
-        )}
-        {mode === 'bidding' && (
+        ) : (
           <>
-            <Badge tone={t.status === 'submitted' ? 'teal' : 'amber'}>{t.status === 'submitted' ? 'Submitted' : 'Bidding'}</Badge>
-            {t.status === 'applying' && (
-              <button className="btn btn-soft btn-sm" onClick={() => decide(t, 'submitted')}>
-                Mark submitted
-              </button>
-            )}
-            <button className="link small" onClick={() => decide(t, 'reviewing')}>
-              Undo
+            <Badge tone="green">Interested</Badge>
+            <button className="link small" onClick={() => decide(t, 'deciding')}>
+              Back to deciding
+            </button>
+            <button className="link small danger" onClick={() => setDismissing(t)}>
+              Not interested
             </button>
           </>
-        )}
-        {mode === 'skipped' && (
-          <button className="link small" onClick={() => decide(t, 'reviewing')}>
-            Reconsider
-          </button>
         )}
       </div>
     </li>
@@ -117,7 +109,7 @@ export default function Proposals() {
     <Shell page="proposals" title="Proposals">
       <p className="hint">
         Each week the research finds tenders and drafts proposals. <strong>Tailored drafts</strong> are written for the best-fit tenders; every other open tender has a template draft.
-        Preview any draft here, then download the Word file when you're ready. Decide which ones to bid for{latest ? ` (latest report: ${fmt(latest)})` : ''}.
+        Preview any draft here, then download the Word file when you're ready. Mark each one Interested or Not interested (Not interested deletes it){latest ? ` (latest report: ${fmt(latest)})` : ''}.
         {DEMO && ' In demo mode tailored drafts are not available, so all downloads use the template.'}
       </p>
       <ErrorNote error={error || tenders.error} onRetry={tenders.error ? tenders.reload : undefined} />
@@ -133,20 +125,22 @@ export default function Proposals() {
           </section>
           <section>
             <h2 className="section-h">
-              Bidding <span className="count">{groups.bidding.length}</span>
+              Interested <span className="count">{groups.bidding.length}</span>
             </h2>
-            {!groups.bidding.length ? <p className="faint small">Tenders you choose to bid for appear here.</p> : <ul className="prop-list">{groups.bidding.map((t) => card(t, 'bidding'))}</ul>}
+            {!groups.bidding.length ? <p className="faint small">Tenders you mark Interested appear here, and their closing dates go on Follow-ups.</p> : <ul className="prop-list">{groups.bidding.map((t) => card(t, 'bidding'))}</ul>}
           </section>
-          {groups.skipped.length > 0 && (
-            <section>
-              <button className="link" onClick={() => setShowSkipped((v) => !v)}>
-                {showSkipped ? 'Hide' : 'Show'} {groups.skipped.length} skipped
-              </button>
-              {showSkipped && <ul className="prop-list" style={{ marginTop: 10 }}>{groups.skipped.map((t) => card(t, 'skipped'))}</ul>}
-            </section>
-          )}
           <p className="faint small">Funding calls are not listed here; see Tenders → All open. Closed tenders drop off automatically ({fmt(today())}).</p>
         </>
+      )}
+      {dismissing && (
+        <DismissDialog
+          tender={dismissing}
+          onCancel={() => setDismissing(null)}
+          onDone={(id) => {
+            tenders.setRows((rs) => rs.filter((x) => x.id !== id));
+            setDismissing(null);
+          }}
+        />
       )}
       {preview && (
         <DocPreview

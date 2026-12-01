@@ -9,7 +9,7 @@ import { addDays, iso, today } from './dates';
 import report from './demo-tenders.json';
 
 type Store = { [K in TableName]: TableMap[K][] };
-const KEY = 'vivanet-admin-demo-v2';
+const KEY = 'vivanet-admin-demo-v3';
 
 const ts = (day: string, h = 10, m = 0) => new Date(`${day}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00`).toISOString();
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
@@ -52,7 +52,7 @@ function seed(): Store {
     { id: uid(), lead_id: leads[8].id, created_at: ts(addDays(t, -8), 10), kind: 'done', body: 'Handover and training: signed off' },
   ];
   const tenders: Tender[] = (report.items as Partial<Tender>[]).map((it, i) => ({
-    status: 'new', notes: null, next_step: null, next_step_on: null, proposal_path: null, proposal_summary: null, first_seen: i % 3 === 0 ? addDays(t, -8) : addDays(t, -1),
+    status: 'deciding', notes: null, next_step: null, next_step_on: null, proposal_path: null, proposal_summary: null, first_seen: i % 3 === 0 ? addDays(t, -8) : addDays(t, -1),
     // a few items only appeared in last week's report (still open): shows the "Last week" tab
     updated_at: ts(t), ...it, last_seen: addDays(t, -1),
   })) as Tender[];
@@ -61,12 +61,11 @@ function seed(): Store {
     const x = tenders.find((y) => y.buyer.includes(q) || y.title.includes(q));
     if (x) Object.assign(x, { status, notes: notes ?? x.notes });
   };
-  setStatus('Jhpiego', 'submitted', 'Submitted for NAI-A13 and NAI-A8.');
-  setStatus('Diamond Trust', 'applying', 'Prequalification documents being gathered.');
+  setStatus('Jhpiego', 'interested', 'Submitted for NAI-A13 and NAI-A8.');
+  setStatus('Diamond Trust', 'interested', 'Prequalification documents being gathered.');
   const dtbRow = tenders.find((x) => x.buyer.includes('Diamond Trust'));
   if (dtbRow) Object.assign(dtbRow, { next_step: 'Pay KES 2,000 per category and upload documents on TenderSure', next_step_on: addDays(t, 3) });
-  setStatus('Kenya Power', 'reviewing');
-  setStatus('Smart Academy', 'reviewing');
+  setStatus('Smart Academy', 'interested');
 
   const tasks: Task[] = [];
 

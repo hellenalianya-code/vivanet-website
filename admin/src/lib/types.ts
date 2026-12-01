@@ -29,7 +29,7 @@ export interface Activity {
   body: string;
 }
 
-export type TenderStatus = 'new' | 'reviewing' | 'applying' | 'submitted' | 'won' | 'lost' | 'skipped';
+export type TenderStatus = 'deciding' | 'interested';
 export interface Tender {
   id: string;
   kind: 'tender' | 'funding' | 'prequalification';
@@ -94,13 +94,8 @@ export const LEAD_STATUS: { id: LeadStatus; label: string }[] = [
   { id: 'lost', label: 'Lost' },
 ];
 export const TENDER_STATUS: { id: TenderStatus; label: string }[] = [
-  { id: 'new', label: 'New' },
-  { id: 'reviewing', label: 'Reviewing' },
-  { id: 'applying', label: 'Applying' },
-  { id: 'submitted', label: 'Submitted' },
-  { id: 'won', label: 'Won' },
-  { id: 'lost', label: 'Lost' },
-  { id: 'skipped', label: 'Skipped' },
+  { id: 'deciding', label: 'Deciding' },
+  { id: 'interested', label: 'Interested' },
 ];
 export const SOURCE_LABEL: Record<LeadSource, string> = {
   form: 'Website form',

@@ -7,8 +7,8 @@ import { useTable } from '../lib/useData';
 import { LEAD_STATUS, TENDER_STATUS, type Lead, type Tender } from '../lib/types';
 
 const OPEN_LEAD = ['new', 'contacted', 'site_visit', 'quoted'];
-const ACTIVE_TENDER = ['reviewing', 'applying'];
-const DONE_TENDER = ['won', 'lost', 'skipped'];
+/** Deadlines show for tenders marked Interested. */
+const ACTIVE_TENDER = ['interested'];
 
 /** One row on the follow-up list: a lead's next step, a tender's next step, or a tender deadline. */
 interface Item {
@@ -43,7 +43,7 @@ export function buildItems(leads: Lead[], tenders: Tender[]): Item[] {
   }
   for (const x of tenders) {
     const closed = !!x.closes_on && x.closes_on < t;
-    if (closed || DONE_TENDER.includes(x.status)) continue;
+    if (closed) continue;
     if (x.next_step || x.next_step_on) {
       items.push({
         key: `t-${x.id}`, type: 'tender', id: x.id, who: x.buyer, what: x.title, step: x.next_step, date: x.next_step_on,

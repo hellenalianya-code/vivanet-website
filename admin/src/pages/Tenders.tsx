@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Shell from '../components/Shell';
 import { Badge, Drawer, Empty, ErrorNote, Field, Loading, StatusPill } from '../components/ui';
 import NextStep from '../components/NextStep';
+import { DecisionButtons, DismissDialog } from '../components/TenderDecision';
 import DocPreview from '../components/DocPreview';
 import { getProposalFile } from '../lib/proposalFile';
 import { saveBlob } from '../lib/saveBlob';
@@ -11,7 +12,6 @@ import { CATEGORIES, categoryOf, type Category } from '../lib/category';
 import { TENDER_STATUS, type Tender, type TenderStatus } from '../lib/types';
 
 const statusLabel = (s: TenderStatus) => TENDER_STATUS.find((x) => x.id === s)?.label ?? s;
-const DONE: TenderStatus[] = ['won', 'lost', 'skipped'];
 const KIND_LABEL = { tender: 'Tender', funding: 'Funding', prequalification: 'Supplier list' } as const;
 
 export type TenderTab = 'report' | 'new' | 'closing' | 'last' | 'open' | 'closed';
@@ -50,7 +50,7 @@ export function filterTenders(rows: Tender[], tab: TenderTab) {
     case 'new':
       return open.filter((r) => r.first_seen === latest);
     case 'closing':
-      return open.filter((r) => r.closes_on && r.closes_on <= addDays(t, 14) && !DONE.includes(r.status));
+      return open.filter((r) => r.closes_on && r.closes_on <= addDays(t, 14));
     case 'last':
       return open.filter((r) => r.last_seen < (latest || t) && r.last_seen >= addDays(latest || t, -13));
     case 'closed':
@@ -65,6 +65,7 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
   const tab: TenderTab = (TABS.find((x) => x.id === tabParam)?.id ?? 'report') as TenderTab;
   const [status, setStatus] = useState<TenderStatus | 'any'>('any');
   const [q, setQ] = useState('');
+  const [dismissing, setDismissing] = useState<Tender | null>(null);
   const [cat, setCatState] = useState<Category | 'all'>(() => {
     try {
       return (sessionStorage.getItem('tenders-cat') as Category | 'all') || 'all';
@@ -151,7 +152,7 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
       ) : (
         <ul className="tender-list">
           {shown.map((r) => (
-            <li key={r.id} className={`tender${DONE.includes(r.status) ? ' done' : ''}`}>
+            <li key={r.id} className={`tender${r.status === 'interested' ? ' interested' : ''}`}>
               <DaysLeft t={r} />
               <a className="tender-main" href={`#/tenders/${r.id}?tab=${tab}`}>
                 <span className="tender-buyer">
@@ -169,12 +170,18 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
                 {r.fit && <span className="tender-fit">{r.fit}</span>}
               </a>
               <div className="tender-side">
-                <select value={r.status} onChange={(e) => tenders.patch(r.id, { status: e.target.value as TenderStatus })} aria-label={`Status for ${r.buyer}`}>
+                <select
+                  value={r.status}
+                  onChange={(e) => (e.target.value === 'not_interested' ? setDismissing(r) : tenders.patch(r.id, { status: e.target.value as TenderStatus }))}
+                  aria-label={`Status for ${r.buyer}`}
+                  className={`status-select s-${r.status}`}
+                >
                   {TENDER_STATUS.map((s) => (
                     <option key={s.id} value={s.id}>
                       {s.label}
                     </option>
                   ))}
+                  <option value="not_interested">Not interested (delete)</option>
                 </select>
                 {r.next_step && (
                   <span className={`small fu-step${r.next_step_on && r.next_step_on < today() ? ' overdue-text' : ''}`}>
@@ -189,13 +196,24 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
       )}
 
       <Drawer open={!!open} onClose={() => (location.hash = `#/tenders?tab=${tab}`)} title={open?.buyer ?? ''}>
-        {open && <TenderDetail key={open.id} t={open} patch={(c) => tenders.patch(open.id, c)} />}
+        {open && <TenderDetail key={open.id} t={open} patch={(c) => tenders.patch(open.id, c)} onNotInterested={() => setDismissing(open)} />}
       </Drawer>
+      {dismissing && (
+        <DismissDialog
+          tender={dismissing}
+          onCancel={() => setDismissing(null)}
+          onDone={(id) => {
+            tenders.setRows((rs) => rs.filter((x) => x.id !== id));
+            setDismissing(null);
+            if (openId === id) location.hash = `#/tenders?tab=${tab}`;
+          }}
+        />
+      )}
     </Shell>
   );
 }
 
-function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => Promise<void> }) {
+function TenderDetail({ t, patch, onNotInterested }: { t: Tender; patch: (c: Partial<Tender>) => Promise<void>; onNotInterested: () => void }) {
   const [notes, setNotes] = useState(t.notes ?? '');
   const [drafting, setDrafting] = useState(false);
   const [draftError, setDraftError] = useState<string | null>(null);
@@ -224,7 +242,7 @@ function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => 
   const finish = async ({ outcome, nextStep, nextDate }: { outcome: string; nextStep: string | null; nextDate: string | null }) => {
     const line = `✓ ${fmt(today())}: ${t.next_step || 'Step done'}${outcome ? `: ${outcome}` : ''}`;
     const merged = [t.notes?.trim(), line].filter(Boolean).join('\n');
-    await patch({ notes: merged, next_step: nextStep, next_step_on: nextDate, ...(t.status === 'new' ? { status: 'reviewing' as TenderStatus } : {}) });
+    await patch({ notes: merged, next_step: nextStep, next_step_on: nextDate });
   };
 
   return (
@@ -284,20 +302,15 @@ function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => 
       </div>
       {draftError && <p className="error-note">{draftError}</p>}
 
-      <Field label="Status">
-        <select value={t.status} onChange={(e) => patch({ status: e.target.value as TenderStatus })}>
-          {TENDER_STATUS.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.label}
-            </option>
-          ))}
-        </select>
-      </Field>
+      <div className="field">
+        <span>Decision</span>
+        <DecisionButtons status={t.status} onChange={(s) => patch({ status: s })} onNotInterested={onNotInterested} label={`Decision for ${t.buyer}`} />
+      </div>
       <NextStep
         step={t.next_step}
         date={t.next_step_on}
         placeholder="e.g. Pay fee and upload documents on TenderSure"
-        onSave={({ step, date }) => patch({ ...(step !== undefined ? { next_step: step } : {}), ...(date !== undefined ? { next_step_on: date } : {}), ...(t.status === 'new' && step ? { status: 'reviewing' as TenderStatus } : {}) })}
+        onSave={({ step, date }) => patch({ ...(step !== undefined ? { next_step: step } : {}), ...(date !== undefined ? { next_step_on: date } : {}) })}
         onDone={finish}
       />
       <Field label="Notes">

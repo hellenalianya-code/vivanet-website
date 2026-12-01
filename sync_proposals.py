@@ -33,8 +33,17 @@ def call(method, endpoint, data=None, headers=None):
         return r.status, r.read()
 
 
+try:
+    _, resp = call("GET", "/rest/v1/dismissed_tenders?select=id")
+    dismissed = {d["id"] for d in json.loads(resp or b"[]")}
+except urllib.error.HTTPError:
+    dismissed = set()
+
 done = 0
 for it in items:
+    if it["tender_id"] in dismissed:
+        print(f"Skipped {it['buyer']}: marked Not interested in the admin.")
+        continue
     path = f"{it['research_date'] or 'draft'}/{it['file']}"
     with open(os.path.join(out, it["file"]), "rb") as fh:
         body = fh.read()

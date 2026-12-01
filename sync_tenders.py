@@ -5,7 +5,8 @@ Needs two environment variables (GitHub secrets in the weekly workflow):
     SUPABASE_SERVICE_KEY  the project's service_role key (never put this in website code)
 
 New tenders are added; ones already in the dashboard get their details and last_seen refreshed.
-Your status and notes on a tender are never overwritten.
+Your status and notes on a tender are never overwritten, and tenders you marked "Not interested"
+(listed in `dismissed_tenders`) are never added back.
 """
 import json
 import os
@@ -22,6 +23,23 @@ if not url or not key:
 data = json.load(open("tenders.json", encoding="utf-8"))
 fields = ("id", "kind", "section", "buyer", "title", "reference", "posted", "closes", "closes_on", "fit", "link", "last_seen")
 rows = [{k: it.get(k) for k in fields} for it in data["items"]]
+
+# skip tenders the admin marked "Not interested" (they were deleted on purpose)
+try:
+    with urllib.request.urlopen(urllib.request.Request(f"{url}/rest/v1/dismissed_tenders?select=id",
+                                headers={"apikey": key, "Authorization": f"Bearer {key}"}), timeout=30) as r:
+        dismissed = {d["id"] for d in json.load(r)}
+except urllib.error.HTTPError as e:
+    dismissed = set()
+    if e.code != 404:
+        print(f"::warning::Could not read the Not-interested list (HTTP {e.code}); syncing everything.")
+skipped = [r for r in rows if r["id"] in dismissed]
+rows = [r for r in rows if r["id"] not in dismissed]
+if skipped:
+    print(f"Skipped {len(skipped)} opportunity(ies) marked Not interested.")
+if not rows:
+    print("Nothing new to sync.")
+    sys.exit(0)
 
 req = urllib.request.Request(
     f"{url}/rest/v1/tenders?on_conflict=id",
