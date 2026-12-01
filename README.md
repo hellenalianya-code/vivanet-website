@@ -20,7 +20,7 @@ Every **Monday at about 07:17 Nairobi time** GitHub Actions:
 2. commits the new PDF to this repo,
 3. emails it to the `REPORT_TO` addresses.
 
-A scheduled research task updates `build_report.py` every Sunday evening; that push rebuilds the PDF without emailing, so Monday's email always carries the latest research. Run the workflow manually from the Actions tab to email a report at any other time.
+A scheduled Claude research task runs in the cloud every Sunday evening (no computer needs to be on): it searches for new opportunities, updates `build_report.py` and pushes it here. That push rebuilds the PDF without emailing, so Monday's email always carries the latest research. Run the workflow manually from the Actions tab to email a report at any other time.
 
 ### One-time setup
 
@@ -41,7 +41,7 @@ Actions tab → **Weekly report** → **Run workflow**, enter a test address in 
 
 ## Updating the report content
 
-The opportunities live in `build_report.py`. Edit the tables and bullets there and set `RESEARCH_DATE` at the top of the file to the date of the new research. Pushing the change rebuilds and emails the report.
+The opportunities live in `build_report.py`. Edit the tables and bullets there and set `RESEARCH_DATE` at the top of the file to the date of the new research. Pushing the change rebuilds the PDF; the email goes out on Monday's schedule or when the workflow is run manually.
 
 ## Running it on your own computer
 
