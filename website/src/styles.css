@@ -132,9 +132,13 @@ main [id]{scroll-margin-top:96px}
 @media (max-width:760px){main [id]{scroll-margin-top:110px}}
 /* CCTV scene */
 @keyframes sc-walk{from{transform:translateX(0)}to{transform:translateX(230px)}}
-@keyframes sc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes sc-bob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-1px)}}
+@keyframes sc-swing{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
+@keyframes sc-armswing{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}
 @keyframes sc-alert{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 .sc-walk{animation:sc-walk 5.5s linear both;transform-box:view-box}
-.sc-bob{animation:sc-bob .45s ease-in-out infinite;transform-box:view-box}
+.sc-bob{animation:sc-bob 1.2s ease-in-out infinite;transform-box:view-box}
+.sc-legA,.sc-legB,.sc-armA,.sc-armB{transform-origin:50% 0;animation:sc-swing 1.2s ease-in-out infinite}
+.sc-legB{animation-delay:-.6s}.sc-armA{animation-name:sc-armswing}.sc-armB{animation-name:sc-armswing;animation-delay:-.6s}
 .sc-alert{animation:sc-alert .55s cubic-bezier(.2,.8,.3,1.1) both}
 .sc-fadeup{animation:sc-text .6s ease-out both}
