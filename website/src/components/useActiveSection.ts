@@ -1,27 +1,49 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Scroll-spy: returns the id of the section currently in the middle band of the screen,
- * or '' when none is (e.g. at the very top, above the first tracked section).
+ * Scroll-spy: returns the id of the section the reader is in, or '' above the first one.
+ *
+ * Sections are looked up by id on every scroll (not held onto), so this keeps working
+ * when React re-renders or hot-reloads the page and replaces the section elements.
  */
 export default function useActiveSection(ids: string[]) {
   const [active, setActive] = useState('');
   const key = ids.join('|');
 
   useEffect(() => {
-    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => !!el);
-    if (!els.length || !('IntersectionObserver' in window)) return;
-    const visible = new Map<string, boolean>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
-        // first tracked section (in page order) that crosses the middle band wins
-        setActive(ids.find((id) => visible.get(id)) ?? '');
-      },
-      { rootMargin: '-40% 0px -55% 0px' },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.4; // a section is "current" once its top passes 40% down the screen
+      let current = '';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= line) current = id;
+      }
+      // scrolled to the very bottom: the last section wins even if it is short
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        const last = [...ids].reverse().find((id) => document.getElementById(id));
+        if (last) current = last;
+      }
+      setActive(current);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
 
