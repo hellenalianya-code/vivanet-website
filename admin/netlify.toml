@@ -1,0 +1,13 @@
+# Deploy the admin as its own Netlify site (e.g. admin.vivanetsolutions.com).
+# Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY under Site settings → Environment variables.
+[build]
+  base = "admin"
+  command = "npm run build"
+  publish = "dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "same-origin"

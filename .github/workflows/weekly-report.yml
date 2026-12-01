@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths:
       - "build_report.py"
+      - "tenders_export.py"
+      - "sync_tenders.py"
   workflow_dispatch:
     inputs:
       to:
@@ -37,6 +39,15 @@ jobs:
 
       - name: Build report
         run: python build_report.py
+
+      # Sends this week's tenders to the admin dashboard's Tenders board. Never blocks the report:
+      # skipped with a warning until the SUPABASE_URL and SUPABASE_SERVICE_KEY secrets exist.
+      - name: Send tenders to the admin dashboard
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python tenders_export.py && python sync_tenders.py
 
       - name: Save the new PDF to the repo
         run: |

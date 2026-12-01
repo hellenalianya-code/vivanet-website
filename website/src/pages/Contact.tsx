@@ -2,22 +2,38 @@ import { useState, type FormEvent } from 'react';
 import { COMPANY, SERVICES } from '../content';
 import { MapFrame } from '../components/FindUs';
 import PhoneActions from '../components/PhoneActions';
+import { connected, submitLead } from '../lib/connect';
 
 /**
- * Site-survey request form. With no backend yet, sending opens the visitor's email app
- * with the details filled in. To receive submissions directly, point the form at a form
- * service (e.g. Formspree or Netlify Forms) in `send`.
+ * Site-survey request form. When the admin is connected (Supabase keys set), a request is saved
+ * straight into the admin's Leads inbox. Otherwise, or if saving fails, it opens the visitor's
+ * email app with the details filled in, so no request is ever lost.
  */
 export default function Contact() {
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState<'idle' | 'sending' | 'saved' | 'emailed'>('idle');
 
-  const send = (e: FormEvent<HTMLFormElement>) => {
+  const send = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const d = new FormData(form);
     const v = (k: string) => String(d.get(k) ?? '');
-    const body = `Name: ${v('name')}\nOrganisation: ${v('org')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nService: ${v('service')}\n\n${v('message')}`;
-    window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(`Site survey request: ${v('service')}`)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    if (v('website')) return setState('saved'); // honeypot: only bots fill the hidden field
+
+    const email = () => {
+      const body = `Name: ${v('name')}\nOrganisation: ${v('org')}\nEmail: ${v('email')}\nPhone: ${v('phone')}\nService: ${v('service')}\n\n${v('message')}`;
+      window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(`Site survey request: ${v('service')}`)}&body=${encodeURIComponent(body)}`;
+      setState('emailed');
+    };
+    if (!connected) return email();
+
+    setState('sending');
+    try {
+      await submitLead({ name: v('name'), organisation: v('org'), email: v('email'), phone: v('phone'), service: v('service'), message: v('message') });
+      form.reset();
+      setState('saved');
+    } catch {
+      email();
+    }
   };
 
   return (
@@ -80,11 +96,18 @@ export default function Contact() {
           Tell us about the project
           <textarea name="message" rows={5} />
         </label>
-        <button className="btn btn-primary full" type="submit">
-          Send request
+        {/* honeypot: hidden from people, bots fill it in */}
+        <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
+        <button className="btn btn-primary full" type="submit" disabled={state === 'sending'}>
+          {state === 'sending' ? 'Sending…' : 'Send request'}
         </button>
-        <p className="note full">Sending opens your email app with the details filled in.</p>
-        {sent && (
+        {!connected && <p className="note full">Sending opens your email app with the details filled in.</p>}
+        {state === 'saved' && (
+          <p className="full" role="status" style={{ color: 'var(--accent)', fontWeight: 600 }}>
+            Thank you. We have your request and an engineer will get back to you, {COMPANY.hours}. For anything urgent, call or WhatsApp {COMPANY.phone}.
+          </p>
+        )}
+        {state === 'emailed' && (
           <p className="full" role="status" style={{ color: 'var(--accent)', fontWeight: 600 }}>
             Thanks. Your email app should now be open with your request.
           </p>

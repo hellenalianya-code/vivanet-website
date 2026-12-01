@@ -1,0 +1,237 @@
+import { useMemo, useState, type FormEvent } from 'react';
+import Shell from '../components/Shell';
+import { Badge, Drawer, Empty, ErrorNote, Field, Loading, StatusPill } from '../components/ui';
+import { db } from '../lib/api';
+import { addDays, daysBetween, fmt, today } from '../lib/dates';
+import { useTable } from '../lib/useData';
+import { TENDER_STATUS, type Tender, type TenderStatus } from '../lib/types';
+
+const statusLabel = (s: TenderStatus) => TENDER_STATUS.find((x) => x.id === s)?.label ?? s;
+const DONE: TenderStatus[] = ['won', 'lost', 'skipped'];
+const KIND_LABEL = { tender: 'Tender', funding: 'Funding', prequalification: 'Supplier list' } as const;
+
+export type TenderTab = 'report' | 'new' | 'closing' | 'last' | 'all';
+const TABS: { id: TenderTab; label: string; hint: string }[] = [
+  { id: 'report', label: "This week's report", hint: 'Everything in the latest weekly report.' },
+  { id: 'new', label: 'New this week', hint: 'First appeared in the last 7 days.' },
+  { id: 'closing', label: 'Closing soon', hint: 'Open, not decided yet, closing within 14 days.' },
+  { id: 'last', label: 'Last week', hint: "In last week's report but not this week's." },
+  { id: 'all', label: 'All', hint: 'Every opportunity the reports have found.' },
+];
+
+/** "5 days left" badge; red at 7 days or less. */
+export function DaysLeft({ t }: { t: Tender }) {
+  if (!t.closes_on) return <span className="days none">No date</span>;
+  const n = daysBetween(today(), t.closes_on);
+  if (n < 0) return <span className="days closed">Closed</span>;
+  return (
+    <span className={`days${n <= 7 ? ' soon' : ''}`}>
+      <strong>{n === 0 ? 'Today' : n}</strong>
+      {n > 0 && <small>{n === 1 ? 'day left' : 'days left'}</small>}
+    </span>
+  );
+}
+
+export function filterTenders(rows: Tender[], tab: TenderTab) {
+  const latest = rows.reduce((m, r) => (r.last_seen > m ? r.last_seen : m), '');
+  const t = today();
+  switch (tab) {
+    case 'report':
+      return rows.filter((r) => r.last_seen === latest);
+    case 'new':
+      return rows.filter((r) => r.first_seen >= addDays(latest || t, -6));
+    case 'closing':
+      return rows.filter((r) => r.closes_on && r.closes_on >= t && r.closes_on <= addDays(t, 14) && !DONE.includes(r.status));
+    case 'last':
+      return rows.filter((r) => r.last_seen < (latest || t) && r.last_seen >= addDays(latest || t, -13));
+    default:
+      return rows;
+  }
+}
+
+export default function Tenders({ openId, tab: tabParam }: { openId: string | null; tab: string | null }) {
+  const tenders = useTable('tenders', { order: 'closes_on.asc' });
+  const tab: TenderTab = (TABS.find((x) => x.id === tabParam)?.id ?? 'report') as TenderTab;
+  const [status, setStatus] = useState<TenderStatus | 'any'>('any');
+  const [q, setQ] = useState('');
+
+  const inTab = useMemo(() => filterTenders(tenders.rows, tab), [tenders.rows, tab]);
+  const shown = useMemo(() => {
+    const needle = q.trim().toLowerCase();
+    return inTab
+      .filter((r) => status === 'any' || r.status === status)
+      .filter((r) => !needle || [r.buyer, r.title, r.reference, r.fit].some((v) => v?.toLowerCase().includes(needle)))
+      .sort((a, b) => (a.closes_on ?? '9999') < (b.closes_on ?? '9999') ? -1 : 1);
+  }, [inTab, status, q]);
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {};
+    inTab.forEach((r) => (c[r.status] = (c[r.status] ?? 0) + 1));
+    return c;
+  }, [inTab]);
+  const latest = tenders.rows.reduce((m, r) => (r.last_seen > m ? r.last_seen : m), '');
+  const open = tenders.rows.find((r) => r.id === openId) ?? null;
+  const setTab = (id: TenderTab) => (location.hash = `#/tenders?tab=${id}`);
+
+  return (
+    <Shell page="tenders" title="Tenders & funding">
+      <div className="toolbar">
+        <div className="tabs" role="tablist" aria-label="Which tenders">
+          {TABS.map((x) => (
+            <button key={x.id} role="tab" aria-selected={tab === x.id} onClick={() => setTab(x.id)} title={x.hint}>
+              {x.label} <span className="count">{filterTenders(tenders.rows, x.id).length}</span>
+            </button>
+          ))}
+        </div>
+        <input className="search" type="search" placeholder="Search buyer, tender, reference…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search tenders" />
+      </div>
+      <p className="hint">
+        {TABS.find((x) => x.id === tab)?.hint}
+        {latest && ` Latest report: ${fmt(latest)}.`}
+      </p>
+      <div className="pipeline" aria-label="Filter by status">
+        <button aria-pressed={status === 'any'} onClick={() => setStatus('any')}>
+          Any status <b>{inTab.length}</b>
+        </button>
+        {TENDER_STATUS.map((s) => (
+          <button key={s.id} aria-pressed={status === s.id} onClick={() => setStatus(s.id)} disabled={!counts[s.id]}>
+            {s.label} <b>{counts[s.id] ?? 0}</b>
+          </button>
+        ))}
+      </div>
+
+      <ErrorNote error={tenders.error} onRetry={tenders.reload} />
+      {tenders.loading && !tenders.rows.length ? (
+        <Loading />
+      ) : !shown.length ? (
+        <Empty title={tenders.rows.length ? 'Nothing here' : 'No tenders yet'}>
+          {tenders.rows.length ? 'Try another tab or status.' : 'Tenders arrive every week from the report job.'}
+        </Empty>
+      ) : (
+        <ul className="tender-list">
+          {shown.map((r) => (
+            <li key={r.id} className={`tender${DONE.includes(r.status) ? ' done' : ''}`}>
+              <DaysLeft t={r} />
+              <a className="tender-main" href={`#/tenders/${r.id}?tab=${tab}`}>
+                <span className="tender-buyer">
+                  {r.buyer}
+                  <Badge tone={r.kind === 'funding' ? 'teal' : r.kind === 'prequalification' ? 'violet' : 'neutral'}>{KIND_LABEL[r.kind]}</Badge>
+                  {r.first_seen >= addDays(latest || today(), -6) && <Badge tone="blue">New</Badge>}
+                </span>
+                <span className="tender-title">{r.title}</span>
+                <span className="tender-meta">
+                  {r.reference && <code>{r.reference}</code>}
+                  Closes: {r.closes ?? 'not stated'}
+                  {r.posted && r.posted !== 'not confirmed' && ` · posted ${r.posted}`}
+                </span>
+                {r.fit && <span className="tender-fit">{r.fit}</span>}
+              </a>
+              <div className="tender-side">
+                <select value={r.status} onChange={(e) => tenders.patch(r.id, { status: e.target.value as TenderStatus })} aria-label={`Status for ${r.buyer}`}>
+                  {TENDER_STATUS.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+                {r.notes && <span className="faint small clamp">{r.notes}</span>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <Drawer open={!!open} onClose={() => (location.hash = `#/tenders?tab=${tab}`)} title={open?.buyer ?? ''}>
+        {open && <TenderDetail key={open.id} t={open} patch={(c) => tenders.patch(open.id, c)} />}
+      </Drawer>
+    </Shell>
+  );
+}
+
+function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => Promise<void> }) {
+  const [notes, setNotes] = useState(t.notes ?? '');
+  const [task, setTask] = useState('');
+  const [due, setDue] = useState(t.closes_on ? addDays(t.closes_on, -3) < today() ? today() : addDays(t.closes_on, -3) : addDays(today(), 2));
+  const [msg, setMsg] = useState<string | null>(null);
+
+  const addTask = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!task.trim()) return;
+    await db.insert('tasks', { title: task.trim(), due: due || null, tender_id: t.id, priority: 'high' });
+    setTask('');
+    setMsg('Task added. It is on the Tasks page.');
+    if (t.status === 'new') patch({ status: 'reviewing' });
+  };
+
+  return (
+    <div className="detail">
+      <p className="tender-title big">{t.title}</p>
+      <div className="facts">
+        <div>
+          <span>Closes</span>
+          <strong>{t.closes ?? 'Not stated'}</strong>
+        </div>
+        <div>
+          <span>Posted</span>
+          <strong>{t.posted ?? '—'}</strong>
+        </div>
+        {t.reference && (
+          <div>
+            <span>Reference</span>
+            <strong>
+              <code>{t.reference}</code>
+            </strong>
+          </div>
+        )}
+        <div>
+          <span>Type</span>
+          <strong>{KIND_LABEL[t.kind]}</strong>
+        </div>
+        <div>
+          <span>In reports</span>
+          <strong>
+            {fmt(t.first_seen)} – {fmt(t.last_seen)}
+          </strong>
+        </div>
+        <div>
+          <span>Status</span>
+          <StatusPill status={t.status} label={statusLabel(t.status)} />
+        </div>
+      </div>
+      {t.fit && (
+        <div className="message">
+          <div className="faint small">Fit for Vivanet</div>
+          <p>{t.fit}</p>
+        </div>
+      )}
+      {t.section && <p className="faint small">Report section: {t.section}</p>}
+      {t.link && (
+        <a className="btn btn-soft btn-sm" href={t.link} target="_blank" rel="noopener noreferrer">
+          Open the tender page ↗
+        </a>
+      )}
+
+      <Field label="Status">
+        <select value={t.status} onChange={(e) => patch({ status: e.target.value as TenderStatus })}>
+          {TENDER_STATUS.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.label}
+            </option>
+          ))}
+        </select>
+      </Field>
+      <Field label="Notes">
+        <textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== (t.notes ?? '') && patch({ notes: notes || null })} placeholder="Documents needed, contact person, bid bond, decision…" />
+      </Field>
+
+      <section className="sub-section">
+        <h3>Add a task for this tender</h3>
+        <form className="inline-form" onSubmit={addTask}>
+          <input value={task} onChange={(e) => setTask(e.target.value)} placeholder="e.g. Get tax compliance certificate" aria-label="Task" />
+          <input type="date" value={due} onChange={(e) => setDue(e.target.value)} aria-label="Due date" />
+          <button className="btn btn-soft btn-sm">Add</button>
+        </form>
+        {msg && <p className="ok-note small">{msg}</p>}
+      </section>
+    </div>
+  );
+}

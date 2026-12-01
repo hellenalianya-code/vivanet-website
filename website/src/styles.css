@@ -236,3 +236,4 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .pa-wa:hover{background:#1EBE5A}
 .btn-wa{display:inline-flex;align-items:center;gap:8px}
 .btn-wa svg{color:#25D366}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}

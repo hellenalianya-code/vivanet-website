@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
       - run: npm run build
       - run: test -f dist/index.html && test -f dist/contact/index.html && test -f dist/cctv-surveillance/index.html
       - uses: actions/upload-artifact@v4

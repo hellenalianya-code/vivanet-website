@@ -1,0 +1,189 @@
+/**
+ * Talks to Supabase over its REST API (Auth + PostgREST), with no SDK dependency.
+ * When the two VITE_SUPABASE_* values are missing, everything runs on sample data in this
+ * browser instead (demo mode), through the same functions.
+ */
+import type { TableMap, TableName } from './types';
+import { demoStore } from './demo';
+
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/$/, '');
+const ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+export const DEMO = !SUPABASE_URL || !ANON_KEY;
+
+// ── Session ────────────────────────────────────────────────────────────────
+interface Session {
+  access_token: string;
+  refresh_token: string;
+  expires_at: number; // seconds since epoch
+  email: string;
+}
+const SESSION_KEY = 'vivanet-admin-session';
+let session: Session | null = null;
+const listeners = new Set<() => void>();
+
+try {
+  session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+} catch {
+  session = null;
+}
+
+function setSession(s: Session | null) {
+  session = s;
+  try {
+    if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESSION_KEY);
+  } catch {
+    /* storage blocked: session lasts for this tab only */
+  }
+  listeners.forEach((fn) => fn());
+}
+
+export class ApiError extends Error {
+  constructor(message: string, public status = 0) {
+    super(message);
+  }
+}
+
+async function authCall(grant: 'password' | 'refresh_token', body: object) {
+  const res = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, {
+    method: 'POST',
+    headers: { apikey: ANON_KEY!, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(data.error_description || data.msg || data.message || 'Sign-in failed', res.status);
+  setSession({
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: data.expires_at ?? Math.floor(Date.now() / 1000) + (data.expires_in ?? 3600),
+    email: data.user?.email ?? (body as { email?: string }).email ?? session?.email ?? '',
+  });
+}
+
+let refreshing: Promise<void> | null = null;
+async function freshToken(): Promise<string> {
+  if (!session) throw new ApiError('Signed out', 401);
+  if (session.expires_at - 60 > Date.now() / 1000) return session.access_token;
+  refreshing ??= authCall('refresh_token', { refresh_token: session.refresh_token }).finally(() => (refreshing = null));
+  try {
+    await refreshing;
+  } catch (e) {
+    setSession(null);
+    throw e;
+  }
+  return session!.access_token;
+}
+
+export const auth = {
+  get email() {
+    return DEMO ? 'demo@vivanet' : session?.email ?? null;
+  },
+  signedIn: () => DEMO || !!session,
+  async signIn(email: string, password: string) {
+    if (DEMO) return;
+    await authCall('password', { email, password });
+  },
+  async signOut() {
+    if (!DEMO && session) {
+      fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+        method: 'POST',
+        headers: { apikey: ANON_KEY!, Authorization: `Bearer ${session.access_token}` },
+      }).catch(() => {});
+    }
+    setSession(null);
+  },
+  async resetPassword(email: string) {
+    if (DEMO) return;
+    const res = await fetch(`${SUPABASE_URL}/auth/v1/recover`, {
+      method: 'POST',
+      headers: { apikey: ANON_KEY!, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    if (!res.ok) throw new ApiError('Could not send the reset email', res.status);
+  },
+  /** True if the signed-in email is listed in the admins table (the database decides). */
+  async isAdmin(): Promise<boolean> {
+    if (DEMO) return true;
+    const rows = (await rest('admins?select=email&limit=1')) as { email: string }[];
+    return rows.length > 0;
+  },
+  subscribe(fn: () => void) {
+    listeners.add(fn);
+    return () => listeners.delete(fn);
+  },
+};
+
+// ── Data ──────────────────────────────────────────────────────────────────
+/** PostgREST filters, e.g. { created_at: 'gte.2026-11-01' } or { lead_id: 'eq.<id>' }. */
+export type Filter = Record<string, string>;
+export interface ListOptions {
+  filter?: Filter;
+  order?: string; // e.g. 'created_at.desc'
+  limit?: number;
+  offset?: number;
+}
+
+async function rest(path: string, init: RequestInit & { prefer?: string } = {}) {
+  const token = await freshToken();
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...init,
+    headers: {
+      apikey: ANON_KEY!,
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      ...(init.prefer ? { Prefer: init.prefer } : {}),
+    },
+  });
+  if (res.status === 401) {
+    setSession(null);
+    throw new ApiError('Your session has ended. Please sign in again.', 401);
+  }
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new ApiError(body.message || `Request failed (${res.status})`, res.status);
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+const qs = (o: ListOptions = {}) => {
+  const p = new URLSearchParams({ select: '*' });
+  Object.entries(o.filter ?? {}).forEach(([k, v]) => p.append(k, v));
+  if (o.order) p.set('order', o.order);
+  if (o.limit) p.set('limit', String(o.limit));
+  if (o.offset) p.set('offset', String(o.offset));
+  return p.toString();
+};
+
+export const db = {
+  async list<T extends TableName>(table: T, opts?: ListOptions): Promise<TableMap[T][]> {
+    if (DEMO) return demoStore.list(table, opts);
+    return rest(`${table}?${qs(opts)}`);
+  },
+  /** Every matching row, fetched 1,000 at a time (Supabase returns at most 1,000 per request). */
+  async listAll<T extends TableName>(table: T, opts: ListOptions = {}): Promise<TableMap[T][]> {
+    const out: TableMap[T][] = [];
+    for (let offset = 0; ; offset += 1000) {
+      const page = await this.list(table, { ...opts, limit: 1000, offset });
+      out.push(...page);
+      if (page.length < 1000) return out;
+    }
+  },
+  async insert<T extends TableName>(table: T, row: Partial<TableMap[T]>): Promise<TableMap[T]> {
+    if (DEMO) return demoStore.insert(table, row);
+    const out = await rest(table, { method: 'POST', body: JSON.stringify(row), prefer: 'return=representation' });
+    return out[0];
+  },
+  async update<T extends TableName>(table: T, id: string | number, patch: Partial<TableMap[T]>): Promise<TableMap[T]> {
+    if (DEMO) return demoStore.update(table, id, patch);
+    const out = await rest(`${table}?id=eq.${encodeURIComponent(String(id))}`, {
+      method: 'PATCH',
+      body: JSON.stringify(patch),
+      prefer: 'return=representation',
+    });
+    return out[0];
+  },
+  async remove(table: TableName, id: string | number): Promise<void> {
+    if (DEMO) return demoStore.remove(table, id);
+    await rest(`${table}?id=eq.${encodeURIComponent(String(id))}`, { method: 'DELETE' });
+  },
+};
