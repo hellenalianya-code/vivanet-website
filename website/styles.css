@@ -70,3 +70,56 @@ p{margin:0}.muted{color:var(--muted)}.lede{font-size:1.2rem;color:var(--muted);m
 .form input,.form select,.form textarea{font:16px Inter,sans-serif;padding:14px;border-radius:12px;border:1px solid var(--border2);background:var(--bg);color:var(--text)}
 .form .note{font-size:13px;color:var(--faint)}
 @media (max-width:760px){.wrap{padding:0 20px}.mosaic{grid-template-columns:1fr}.mosaic .big{grid-column:auto;min-height:260px}.form{grid-template-columns:1fr;padding:24px}.form .full{grid-column:auto}.cta{padding:32px}.block{padding-top:72px;padding-bottom:72px}.site-header{position:static}.nav{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.nav a{white-space:nowrap}.hero{padding-top:40px}}
+.showcase{padding-top:8px;padding-bottom:16px}
+.sc-box{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.sc-copy .k{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.04em}
+.sc-copy h2{margin-top:12px;font-size:clamp(1.8rem,3vw,2.6rem)}
+.sc-copy p{color:var(--muted);margin-top:14px;font-size:18px}
+.sc-copy a{display:inline-block;margin-top:22px;color:var(--accent);font-weight:600;text-decoration:none}
+.sc-stage{background:var(--bg);border:1px solid var(--border);border-radius:22px;padding:18px;aspect-ratio:560/400;display:flex;align-items:center;justify-content:center}
+.sc-stage svg{width:100%;height:100%}
+.sc-tabs{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.sc-tabs button{width:100%;text-align:left;background:none;border:0;border-top:3px solid var(--border2);padding:12px 0 0;font:600 14px Inter,sans-serif;color:var(--faint);cursor:pointer;position:relative}
+.sc-tabs button[aria-selected=true]{color:var(--text)}
+.sc-tabs .fill{position:absolute;left:0;top:-3px;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.sc-tabs button[aria-selected=true] .fill{animation:sc-bar var(--sc-dur,5.5s) linear both}
+.sc-paused .sc-tabs button[aria-selected=true] .fill{animation:none;transform:scaleX(1)}
+.sc-foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px;color:var(--faint)}
+.sc-pause{font:600 13px Inter,sans-serif;background:none;border:1px solid var(--border2);color:var(--text);border-radius:999px;padding:8px 14px;cursor:pointer}
+@media (max-width:860px){.sc-box{grid-template-columns:1fr;padding:22px;gap:20px}.sc-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@keyframes sc-in{from{opacity:0;transform:translateY(18px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sc-text{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sc-pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes sc-slide{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@keyframes sc-blink{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes sc-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
+@keyframes sc-ring{from{transform:scale(1);opacity:.7}to{transform:scale(2.4);opacity:0}}
+@keyframes sc-flow{to{stroke-dashoffset:-274}}
+@keyframes sc-scan{0%{transform:translateY(0)}100%{transform:translateY(236px)}}
+@keyframes sc-pan{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes sc-sweep{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes sc-thump{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes sc-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes sc-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sc-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sc-bubble{0%{opacity:0;transform:translateY(10px)}15%,85%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes sc-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sc-stage{animation:sc-in .7s cubic-bezier(.2,.7,.2,1) both}
+.sc-copy>*{animation:sc-text .6s cubic-bezier(.2,.7,.2,1) both}.sc-copy>*:nth-child(2){animation-delay:.08s}.sc-copy>*:nth-child(3){animation-delay:.16s}.sc-copy>*:nth-child(4){animation-delay:.24s}
+.sc-stage svg *{transform-box:fill-box}
+.sc-pop{animation:sc-pop .5s cubic-bezier(.2,.8,.3,1.2) both;transform-origin:center}
+.sc-slide{animation:sc-slide .5s ease-out both}
+.sc-blink{animation:sc-blink 1.2s ease-in-out infinite}
+.sc-pulse{animation:sc-pulse 1.4s ease-in-out infinite;transform-origin:center}
+.sc-ring{animation:sc-ring 1.8s ease-out infinite;transform-origin:center}
+.sc-flow{animation:sc-flow 2.2s linear infinite}
+.sc-scan{animation:sc-scan 2.6s ease-in-out infinite alternate;transform-box:view-box}
+.sc-pan{animation:sc-pan 3s ease-in-out infinite;transform-box:view-box}
+.sc-sweep{animation:sc-sweep 2.4s ease-in-out infinite;transform-box:view-box}
+.sc-thump{animation:sc-thump .5s ease-in-out infinite;transform-origin:center}
+.sc-eq{animation:sc-eq .8s ease-in-out infinite;transform-box:view-box}
+.sc-grow{animation:sc-grow .7s cubic-bezier(.2,.7,.2,1) both;transform-box:view-box}
+.sc-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:sc-draw 1s ease-out .9s forwards}
+.sc-bubble{animation:sc-bubble 3s ease-in-out infinite both}
+.sc-bar{animation:sc-bar var(--sc-dur,5s) linear both;transform-origin:left}
+@media (prefers-reduced-motion:reduce){.sc-stage *,.sc-stage,.sc-copy>*{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important}.sc-bar{animation:none}}
