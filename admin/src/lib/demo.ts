@@ -52,7 +52,7 @@ function seed(): Store {
     { id: uid(), lead_id: leads[8].id, created_at: ts(addDays(t, -8), 10), kind: 'done', body: 'Handover and training: signed off' },
   ];
   const tenders: Tender[] = (report.items as Partial<Tender>[]).map((it, i) => ({
-    status: 'new', notes: null, next_step: null, next_step_on: null, first_seen: i % 3 === 0 ? addDays(t, -8) : addDays(t, -1),
+    status: 'new', notes: null, next_step: null, next_step_on: null, proposal_path: null, proposal_summary: null, first_seen: i % 3 === 0 ? addDays(t, -8) : addDays(t, -1),
     // a few items only appeared in last week's report (still open): shows the "Last week" tab
     updated_at: ts(t), ...it, last_seen: addDays(t, -1),
   })) as Tender[];

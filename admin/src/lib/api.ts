@@ -154,6 +154,17 @@ const qs = (o: ListOptions = {}) => {
   return p.toString();
 };
 
+/** Download a private file (e.g. a tailored proposal) from Supabase Storage. */
+export async function downloadFile(bucket: string, path: string): Promise<Blob> {
+  if (DEMO) throw new ApiError('Tailored drafts are only available with the real database.', 0);
+  const token = await freshToken();
+  const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${path.split('/').map(encodeURIComponent).join('/')}`, {
+    headers: { apikey: ANON_KEY!, Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new ApiError(res.status === 400 || res.status === 404 ? 'File not found' : `Download failed (${res.status})`, res.status);
+  return res.blob();
+}
+
 export const db = {
   async list<T extends TableName>(table: T, opts?: ListOptions): Promise<TableMap[T][]> {
     if (DEMO) return demoStore.list(table, opts);

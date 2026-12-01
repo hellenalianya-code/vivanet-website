@@ -13,6 +13,7 @@ on:
       - "build_report.py"
       - "tenders_export.py"
       - "sync_tenders.py"
+      - "proposals/current/**"
   workflow_dispatch:
     inputs:
       to:
@@ -48,6 +49,22 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python tenders_export.py && python sync_tenders.py
+
+      # Tailored proposals written by the Sunday research (proposals/current/*.json): build the Word
+      # files and upload them to the admin. Never blocks the report email.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build tailored proposals and send them to the admin
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          if ! ls proposals/current/*.json >/dev/null 2>&1; then echo "No tailored proposals this week."; exit 0; fi
+          (cd proposals && npm install --no-audit --no-fund --no-package-lock)
+          node proposals/make_proposal.cjs proposals/current/*.json --out proposals/out
+          python sync_proposals.py proposals/out
 
       - name: Save the new PDF to the repo
         run: |

@@ -286,3 +286,19 @@ table.list{width:100%;border-collapse:collapse}
 .tender-side .fu-step{color:var(--muted)}
 .overdue-text{color:var(--alert)!important;font-weight:600}
 .mini-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+
+/* proposals */
+.section-h{font-size:18px;margin:6px 0 10px;display:flex;align-items:center;gap:8px}
+.section-h .count{font:600 12px 'IBM Plex Mono',monospace;color:var(--faint)}
+.prop-list{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:10px}
+.prop{display:grid;grid-template-columns:84px minmax(0,1fr) 150px;gap:16px;align-items:start;border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.prop.tailored{border-color:color-mix(in srgb,#6531C9 35%,var(--border));box-shadow:inset 4px 0 0 #6531C9}
+[data-theme=dark] .prop.tailored{box-shadow:inset 4px 0 0 #C4A8FF}
+.prop-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.prop-main .tender-buyer a{text-decoration:none}
+.prop-main .tender-buyer a:hover{color:var(--accent)}
+.prop-summary{font-size:14px;color:var(--muted);margin-top:4px}
+.prop-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.prop-decide{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.prop-decide .badge{align-self:flex-start}
+@media (max-width:900px){.prop{grid-template-columns:70px minmax(0,1fr)}.prop-decide{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}}

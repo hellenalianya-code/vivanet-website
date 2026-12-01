@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import Shell from '../components/Shell';
 import { Badge, Drawer, Empty, ErrorNote, Field, Loading, StatusPill } from '../components/ui';
 import NextStep from '../components/NextStep';
+import { downloadFile } from '../lib/api';
+import { saveBlob } from '../lib/saveBlob';
 import { addDays, daysBetween, fmt, today } from '../lib/dates';
 import { useTable } from '../lib/useData';
 import { TENDER_STATUS, type Tender, type TenderStatus } from '../lib/types';
@@ -170,18 +172,16 @@ function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => 
     setDrafting(true);
     setDraftError(null);
     try {
-      const { buildProposal, proposalFileName } = await import('../lib/proposal');
-      const blob = await buildProposal(t);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = proposalFileName(t);
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
-      const line = `Proposal draft created ${fmt(today())}`;
-      if (!(t.notes ?? '').includes(line)) await patch({ notes: [t.notes?.trim(), line].filter(Boolean).join('\n') });
+      if (t.proposal_path) {
+        saveBlob(await downloadFile('proposals', t.proposal_path), t.proposal_path.split('/').pop()!);
+      } else {
+        const { buildProposal, proposalFileName } = await import('../lib/proposal');
+        saveBlob(await buildProposal(t), proposalFileName(t));
+      }
+      if (!t.proposal_path) {
+        const line = `Proposal draft created ${fmt(today())}`;
+        if (!(t.notes ?? '').includes(line)) await patch({ notes: [t.notes?.trim(), line].filter(Boolean).join('\n') });
+      }
     } catch (e) {
       setDraftError(`Could not create the draft: ${(e as Error).message}`);
     } finally {
@@ -231,16 +231,16 @@ function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => 
           <StatusPill status={t.status} label={statusLabel(t.status)} />
         </div>
       </div>
-      {t.fit && (
+      {(t.proposal_summary || t.fit) && (
         <div className="message">
-          <div className="faint small">Fit for Vivanet</div>
-          <p>{t.fit}</p>
+          <div className="faint small">{t.proposal_summary ? 'Why bid (from the research)' : 'Fit for Vivanet'}</div>
+          <p>{t.proposal_summary || t.fit}</p>
         </div>
       )}
       {t.section && <p className="faint small">Report section: {t.section}</p>}
       <div className="contact-btns">
         <button className="btn btn-primary btn-sm" onClick={draft} disabled={drafting}>
-          {drafting ? 'Preparing…' : '📄 Draft proposal (Word)'}
+          {drafting ? 'Preparing…' : t.proposal_path ? '📄 Tailored proposal (Word)' : '📄 Draft proposal (Word)'}
         </button>
         {t.link && (
           <a className="btn btn-soft btn-sm" href={t.link} target="_blank" rel="noopener noreferrer">

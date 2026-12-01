@@ -1,0 +1,8 @@
+{
+  "name": "vivanet-proposals",
+  "private": true,
+  "description": "Builds tailored Word proposals from JSON specs (see README.md)",
+  "dependencies": {
+    "docx": "^9.5.0"
+  }
+}

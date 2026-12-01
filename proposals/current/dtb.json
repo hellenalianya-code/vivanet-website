@@ -1,0 +1,116 @@
+{
+ "tender_id": "3b0537d1911d98fa",
+ "research_date": "2026-11-30",
+ "fit": "Strong",
+ "summary": "Bank-wide supplier list for 2026–2028. Apply in AV (13), telecom/PABX (14) and ICT (9); also software (17), events (20) and website maintenance (21). Women-owned fee KES 2,000 per category. Closes 16 Dec, 10 PM.",
+ "buyer": "Diamond Trust Bank Kenya Limited",
+ "title": "Supplier Prequalification 2026–2028",
+ "doc_title": "Application for Supplier Prequalification 2026–2028",
+ "reference": "Supplier Prequalification Notice 2026–2028",
+ "posted": "27 Nov 2026",
+ "closes": "16 Dec 2026, 10:00 PM EAT",
+ "submission_short": "Online only via TenderSure (tendersure.africa → Open Bids)",
+ "why_bid": "DTB is a large bank with offices and branches that need meeting rooms, telephony and ICT equipment kept running, and the notice reserves opportunities for women-owned firms like Vivanet.",
+ "submission": [
+  "The exercise runs **only online, through TenderSure**: tendersure.africa → Open Bids → Diamond Trust Bank Kenya Supplier Prequalification 2026–2028.",
+  "The portal asks questions and uploads **per category**; copy the Part B text into the portal and upload Part B as the company profile.",
+  "Deadline **16 December 2026, 10:00 PM EAT**. Aim to finish by **12 December**.",
+  "TenderSure help: help@tendersure.africa | +254 709 557 000 | WhatsApp +254 114 892 485."
+ ],
+ "fees": [
+  "Non-refundable, **per category**: KES 2,000 for women-owned organisations (KES 1,500 youth-owned; free for PWD-owned). Pay by M-PESA, Visa or Mastercard.",
+  "Core plan (9, 13, 14): KES 6,000. Full plan (9, 13, 14, 17, 20, 21): KES 12,000."
+ ],
+ "decisions": [
+  "Core three categories or all six? Only apply where we have real experience and references.",
+  "Confirm women ownership (CR12) and AGPO certificate for the women-owned fee.",
+  "Pick 3–5 projects and 2–3 referees per category, bank or financial-sector clients first.",
+  "Who signs (a director) and who is DTB's contact person."
+ ],
+ "documents_note": "The DTB notice does not list documents; TenderSure shows the list per category. Prepare these as clear PDF scans:",
+ "rules": [
+  "Canvassing or trying to influence the process means immediate disqualification.",
+  "Prequalification does not guarantee business; everyone who completes the process is told the outcome by email.",
+  "Existing suppliers must also take part."
+ ],
+ "sources": [
+  "DTB Kenya Supplier Prequalification Notice 2026–2028 (TenderSure advert)",
+  "tenderyetu.com (posted 27 Nov 2026)"
+ ],
+ "addressee": "Head of Procurement",
+ "buyer_address": "Nairobi, Kenya",
+ "re_line": "Supplier Prequalification 2026–2028: application by Vivanet Solutions Limited",
+ "cover_intro": "We refer to your Supplier Prequalification Notice 2026–2028. Vivanet Solutions Limited is pleased to apply for prequalification in the following categories:",
+ "why_us": "For a bank, we understand that reliability, security and discretion matter as much as price. Our engineers work under signed confidentiality agreements, follow your security procedures on site, and every installation comes with a clear support agreement and response times.",
+ "categories": [
+  {
+   "name": "Category 9: Supply of ICT Equipment, Accessories and Related Services",
+   "scope": "Laptops, desktops, monitors, docking stations, meeting-room PCs, network switches and Wi-Fi, set up and imaged to DTB standards, with Microsoft 365 and other licences.",
+   "brands": "[HP, Dell, Lenovo, Microsoft, as applicable]"
+  },
+  {
+   "name": "Category 13: Supply and Maintenance of Audio-Visual Equipment Including Screens, Projectors and Related Equipment",
+   "scope": "Our core business: boardrooms and meeting rooms, Microsoft Teams Rooms and Zoom Rooms, displays, video walls and digital signage for banking halls, projectors, conference microphones and sound, and preventive maintenance.",
+   "approach": "Survey DTB's head office and a sample of branches, standardise room designs so every room works the same way, and support them under one maintenance agreement.",
+   "brands": "[Poly, Logitech, Yealink, Samsung, LG, Shure, as applicable]"
+  },
+  {
+   "name": "Category 14: Supply and Maintenance of Telecommunication Equipment (Phones, Routers, CISCO, PABX etc.)",
+   "scope": "IP PABX and Microsoft Teams Phone, desk and conference phones, routers and switches (including Cisco), structured cabling, and support contracts.",
+   "brands": "[Yealink, Grandstream, Cisco, as applicable]"
+  },
+  {
+   "name": "Category 17: Provision of Computer Software Services",
+   "scope": "Custom software and business systems, integrations and APIs, workflow automation, dashboards and reporting, and support for the systems we build."
+  },
+  {
+   "name": "Category 20: Provision of Event Planning and Management Services",
+   "scope": "Event AV and technical production: staging, sound, LED screens, lighting, hybrid meetings and live streaming for AGMs, launches and staff conferences, with an on-site crew."
+  },
+  {
+   "name": "Category 21: Provision of Website Maintenance Services",
+   "scope": "Website updates, security patching, backups, uptime monitoring and content updates, with agreed response times."
+  }
+ ],
+ "experience": [
+  [
+   "Company A [financial institution]",
+   "Microsoft Teams Rooms in 6 meeting rooms and the boardroom",
+   "13",
+   "2026",
+   "[value]"
+  ],
+  [
+   "Company B [insurer / Sacco]",
+   "IP PABX and 120 IP phones across head office and 4 branches",
+   "14",
+   "2025",
+   "[value]"
+  ],
+  [
+   "Company C",
+   "Digital signage in customer halls, managed centrally",
+   "13",
+   "2025",
+   "[value]"
+  ],
+  [
+   "Company D",
+   "Sound, LED screen and live streaming for an AGM of 600 members",
+   "20",
+   "2025",
+   "[value]"
+  ],
+  [
+   "Company E",
+   "80 laptops with Microsoft 365 licences, imaged and delivered",
+   "9",
+   "2024",
+   "[value]"
+  ]
+ ],
+ "extra_declarations": [
+  "We accept that prequalification does not guarantee business and that the Bank may accept or reject any application."
+ ],
+ "short_name": "DTB_Bank"
+}

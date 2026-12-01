@@ -1,0 +1,75 @@
+{
+ "tender_id": "70f8848540ee8716",
+ "research_date": "2026-11-30",
+ "fit": "Good",
+ "summary": "Strathmore University is prequalifying suppliers for 2027–2029 across 119 categories. Apply in the AV, ICT equipment, software and event categories. Online prequalification; closes 17 Dec 2026, 10 PM.",
+ "buyer": "Strathmore University",
+ "title": "Supplier prequalification 2027–2029 (119 categories)",
+ "doc_title": "Application for Supplier Prequalification 2027–2029",
+ "reference": "[confirm notice reference]",
+ "posted": "not confirmed",
+ "closes": "17 Dec 2026, 10:00 PM",
+ "submission_short": "Online prequalification [confirm the portal named in the notice]",
+ "why_bid": "Universities run lecture halls, boardrooms, studios and events all year; being on Strathmore's list opens repeat AV, ICT and event work for three years.",
+ "submission": [
+  "Find Strathmore's 2027–2029 supplier prequalification notice and the list of 119 categories [confirm the portal and link].",
+  "Pick the categories that match Vivanet: audio-visual and conferencing, ICT equipment, software/website, events, CCTV/security systems, telephony. [Confirm exact category names and numbers.]",
+  "Deadline **17 December 2026, 10:00 PM**. Aim to finish by **14 December**.",
+  "Check the fee per category and payment method in the notice. [Confirm.]"
+ ],
+ "decisions": [
+  "Which categories to apply for (only those with real references).",
+  "Women-owned / AGPO status, if the notice gives preference.",
+  "Which university or education-sector projects to cite first."
+ ],
+ "categories": [
+  {
+   "name": "Audio-visual, lecture halls and video conferencing",
+   "scope": "Lecture-hall AV, lecture capture, hybrid classrooms, boardrooms with Teams/Zoom Rooms, sound systems, displays and projectors, and preventive maintenance during term breaks.",
+   "approach": "Schedule installations and maintenance in vacation periods so teaching is never disrupted."
+  },
+  {
+   "name": "ICT equipment and licences",
+   "scope": "Computers, meeting-room PCs, peripherals and licences, delivered and set up."
+  },
+  {
+   "name": "Software and websites",
+   "scope": "Websites, portals, integrations, dashboards and website maintenance."
+  },
+  {
+   "name": "Events and conferences",
+   "scope": "Sound, screens, live streaming and technical crew for graduations, conferences and public lectures."
+  },
+  {
+   "name": "CCTV and security systems",
+   "scope": "IP CCTV, access control and maintenance across campus buildings."
+  }
+ ],
+ "experience": [
+  [
+   "[University / college]",
+   "[Lecture hall AV or hybrid classroom project]",
+   "AV",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company B]",
+   "[Boardroom video conferencing]",
+   "AV",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company C]",
+   "[Conference AV and live streaming]",
+   "Events",
+   "[year]",
+   "[value]"
+  ]
+ ],
+ "extra_declarations": [
+  "We accept that prequalification does not guarantee business."
+ ],
+ "short_name": "Strathmore_University"
+}

@@ -1,0 +1,62 @@
+{
+ "tender_id": "901aaf2f51461bbf",
+ "research_date": "2026-11-30",
+ "fit": "Good",
+ "summary": "KenGen is renewing Microsoft 365 licences (KGN-ICT-033-2026); the same notice also covers Exinda and PhoneXone licences and high-availability firewalls. Fits our Microsoft 365 / Teams offer. Closes 8 Dec 2026, 2 PM. Needs a Microsoft licensing partner status and a bid security check.",
+ "buyer": "Kenya Electricity Generating Company PLC (KenGen)",
+ "title": "Renewal of Microsoft 365 licences",
+ "doc_title": "Technical Proposal",
+ "reference": "KGN-ICT-033-2026",
+ "posted": "24 Nov 2026 (listing date)",
+ "closes": "8 Dec 2026, 2:00 PM",
+ "submission_short": "[Confirm in the tender document: KenGen e-procurement portal / sealed tender box at Stima Plaza]",
+ "why_bid": "A licence renewal is a short, well-defined job that builds a relationship with KenGen's ICT team, who also buy meeting-room, network and data-centre work.",
+ "submission": [
+  "Download tender **KGN-ICT-033-2026** from KenGen's tender portal (tenders.kengen.co.ke) and read the eligibility, bid security and evaluation criteria first.",
+  "Deadline **8 December 2026, 2:00 PM**; the related items in the same notice close up to 10 December. That leaves very little time: decide by **3 December**.",
+  "KenGen tenders usually require any tender security to be delivered in a sealed envelope marked with the tender number. [Confirm for this tender.]",
+  "Microsoft licence renewals normally require proof of Microsoft partner status (CSP or licensing solution partner) or a letter from an authorised distributor. **Get this letter first.**"
+ ],
+ "fees": [
+  "Tender security: [confirm amount and form in the tender document]."
+ ],
+ "decisions": [
+  "Do we bid for Microsoft 365 only, or also the Exinda / PhoneXone licences and firewalls in the same notice?",
+  "Which distributor supports the bid (licence pricing and authorisation letter)?",
+  "Can we meet KenGen's licence quantities, term and payment terms?"
+ ],
+ "documents": [
+  "Certificate of incorporation",
+  "CR12",
+  "KRA PIN and valid tax compliance certificate",
+  "Microsoft partner status / distributor authorisation letter",
+  "Tender security (if required)",
+  "Audited accounts",
+  "References for Microsoft 365 licensing and deployment",
+  "Completed forms from the tender document (form of tender, price schedule, declarations)"
+ ],
+ "sources": [
+  "tenderyetu.com (KenGen tender listing, 24 Nov 2026)",
+  "tenders.kengen.co.ke"
+ ],
+ "addressee": "General Manager, Supply Chain",
+ "buyer_address": "Stima Plaza, Kolobot Road, Nairobi",
+ "understanding": [
+  "KenGen needs its Microsoft 365 licences renewed without interruption to email, Teams and Office for its staff across head office and power stations, at a competitive price and on KenGen's contract terms. [Add licence types and quantities from the tender's schedule of requirements.]"
+ ],
+ "categories": [
+  {
+   "name": "Microsoft 365 licence renewal and support",
+   "scope": "Licence renewal through an authorised Microsoft channel, true-up of user counts, licence optimisation review, and post-renewal support for Teams, Exchange Online and the Office apps.",
+   "approach": "Confirm KenGen's current tenant, licence SKUs and renewal date; deliver the renewal before expiry with no service gap; hand over licence certificates; then offer a licence-usage review to remove unused seats.",
+   "brands": "Microsoft (through [distributor name])"
+  },
+  {
+   "name": "Teams meeting rooms and calling (optional added value)",
+   "scope": "Microsoft Teams Rooms, Teams Phone and conference devices, so KenGen's licences are used fully across head office and stations.",
+   "approach": "Optional: survey KenGen's main boardrooms and propose Teams Rooms upgrades as a separate quotation."
+  }
+ ],
+ "price_note": "Use KenGen's price schedule. Quote per licence per year, state the licence term, currency, VAT and the validity of the offer. [Pricing from the distributor.]",
+ "short_name": "KenGen"
+}

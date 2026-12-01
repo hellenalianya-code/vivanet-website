@@ -5,6 +5,7 @@ import Overview from './pages/Overview';
 import Leads from './pages/Leads';
 import Tenders from './pages/Tenders';
 import FollowUps from './pages/FollowUps';
+import Proposals from './pages/Proposals';
 import Visitors from './pages/Visitors';
 import type { PageId } from './components/Shell';
 
@@ -55,6 +56,8 @@ export default function App() {
       return <Leads openId={id} startNew={query.get('new') === '1'} />;
     case 'tenders':
       return <Tenders openId={id} tab={query.get('tab')} />;
+    case 'proposals':
+      return <Proposals />;
     case 'followups':
       return <FollowUps />;
     case 'visitors':

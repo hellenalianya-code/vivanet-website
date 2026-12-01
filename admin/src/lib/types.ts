@@ -47,6 +47,8 @@ export interface Tender {
   status: TenderStatus;
   next_step: string | null;
   next_step_on: string | null;
+  proposal_path: string | null; // tailored Word draft in the 'proposals' storage bucket
+  proposal_summary: string | null;
   notes: string | null;
   updated_at: string;
 }

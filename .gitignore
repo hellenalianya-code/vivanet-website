@@ -4,3 +4,6 @@ __pycache__/
 *.png
 .DS_Store
 tenders.json
+proposals/out/
+proposals/node_modules/
+proposals/package-lock.json

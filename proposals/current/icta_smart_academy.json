@@ -1,0 +1,62 @@
+{
+ "tender_id": "fbd67490a6687cf0",
+ "research_date": "2026-11-30",
+ "fit": "Good",
+ "summary": "World Bank-funded (KDEAP) build-out of the Smart Academy portal as Kenya's national digital skills marketplace. Software/web work, possibly with e-learning studio AV. Posted 10 Nov, closes 22 Dec 2026. Likely needs a strong portal-development track record or a partner.",
+ "buyer": "ICT Authority (Kenya Digital Economy Acceleration Project)",
+ "title": "Enhancement of the Smart Academy portal as Kenya's national digital skills marketplace",
+ "doc_title": "Technical Proposal",
+ "reference": "KE-ICTA-571747-NC-RFP",
+ "posted": "10 Nov 2026",
+ "closes": "22 Dec 2026",
+ "submission_short": "As set out in the RFP (icta.go.ke/tenders)",
+ "why_bid": "It's a software and web project in the government's digital skills programme, where Vivanet's software team can win, and it can lead to e-learning studio and virtual-classroom AV work that fits our core business.",
+ "submission": [
+  "Download RFP **KE-ICTA-571747-NC-RFP** from icta.go.ke/tenders and read the evaluation criteria (World Bank procurement rules apply).",
+  "Check for clarifications and addenda on the same page before writing; ICTA often issues several.",
+  "Deadline **22 December 2026**. [Confirm the time and whether submission is electronic or physical.]",
+  "World Bank-funded RFPs score experience and key-staff CVs heavily: if our own portal references are thin, **bid with a partner** (joint venture or subcontract)."
+ ],
+ "decisions": [
+  "Bid alone, or with a software partner as lead / joint venture?",
+  "Which past portals or platforms can we cite (with references and completion certificates)?",
+  "Who are the key staff (project manager, solution architect, developers, UX) and are their CVs strong enough?"
+ ],
+ "documents": [
+  "Certificate of incorporation",
+  "CR12",
+  "KRA PIN and valid tax compliance certificate",
+  "Forms from the RFP (technical proposal forms, CVs, work plan, financial proposal)",
+  "Bid / proposal security (if required)",
+  "References and completion certificates for similar portals",
+  "Joint venture or subcontract agreement (if bidding with a partner)",
+  "Audited accounts"
+ ],
+ "sources": [
+  "icta.go.ke/tenders (KE-ICTA-571747-NC-RFP, posted 10 Nov 2026)"
+ ],
+ "addressee": "Deputy Director, Supply Chain Management",
+ "buyer_address": "ICT Authority, Telposta Towers, Kenyatta Avenue, Nairobi",
+ "understanding": [
+  "The ICT Authority wants to enhance the Smart Academy portal so it works as Kenya's national digital skills marketplace, connecting learners, training providers and employers. [Summarise the RFP's scope: modules, integrations, users, hosting, timeline and handover.]"
+ ],
+ "categories": [
+  {
+   "name": "Portal design and development",
+   "scope": "User research, UX design, web and mobile-friendly portal development, learner and provider accounts, course catalogue and marketplace features, certificates, dashboards and reporting.",
+   "approach": "Discovery workshops with ICTA and users → design prototypes → development in two-week sprints with demos → user acceptance testing → launch → support and knowledge transfer to ICTA's team. [Map to the RFP's deliverables and timeline.]"
+  },
+  {
+   "name": "Integration, hosting and security",
+   "scope": "Integrations through APIs (e.g. identity/eCitizen, payments, existing learning systems), secure hosting, backups, monitoring, and compliance with the Data Protection Act.",
+   "approach": "[Confirm required integrations and hosting environment from the RFP.]"
+  },
+  {
+   "name": "E-learning studio and virtual classrooms (added value)",
+   "scope": "Recording studios, lecture capture and virtual-classroom AV that let training providers produce content for the marketplace: Vivanet's core AV strength.",
+   "approach": "Offer as an option only if the RFP allows."
+  }
+ ],
+ "price_note": "Use the RFP's financial proposal forms; World Bank rules usually require the financial proposal to be separate from the technical proposal. [Confirm.]",
+ "short_name": "ICTA_Smart_Academy"
+}

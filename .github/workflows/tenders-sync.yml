@@ -28,3 +28,18 @@ jobs:
             exit 1
           fi
           python sync_tenders.py
+
+      # Tailored proposals written by the Sunday research (proposals/current/*.json): build the Word
+      # files and upload them to the admin.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build tailored proposals and send them to the admin
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          if ! ls proposals/current/*.json >/dev/null 2>&1; then echo "No tailored proposals this week."; exit 0; fi
+          (cd proposals && npm install --no-audit --no-fund --no-package-lock)
+          node proposals/make_proposal.cjs proposals/current/*.json --out proposals/out
+          python sync_proposals.py proposals/out

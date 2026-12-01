@@ -155,3 +155,17 @@ grant select on public.admins to authenticated;
 -- ── Your admin login ────────────────────────────────────────────────────
 -- Replace with the email you use to log in (create that user in Authentication → Users → Add user).
 insert into public.admins (email) values ('hellenalianya@gmail.com') on conflict do nothing;
+
+-- Tailored proposals (also in migrations/003_proposals.sql)
+
+alter table public.tenders add column if not exists proposal_path text check (char_length(proposal_path) <= 300);
+alter table public.tenders add column if not exists proposal_summary text check (char_length(proposal_summary) <= 1000);
+
+insert into storage.buckets (id, name, public)
+values ('proposals', 'proposals', false)
+on conflict (id) do nothing;
+
+drop policy if exists "admins read proposals" on storage.objects;
+create policy "admins read proposals" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'proposals' and public.is_admin());
