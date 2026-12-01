@@ -320,3 +320,21 @@ table.list{width:100%;border-collapse:collapse}
 .docx-table{border-collapse:collapse;table-layout:fixed;margin:4px 0}
 .docx-table td{word-wrap:break-word}
 @media (max-width:700px){.preview-foot{display:none}.preview-backdrop{padding:0}.preview{border-radius:0}.preview-scroll{padding:8px}}
+
+/* tender categories */
+.cat-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.cat-tabs button{border:1px solid var(--border2);background:var(--bg);border-radius:12px;padding:10px 12px;font:600 14px inherit;font-family:inherit;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:center}
+.cat-tabs button b{font:600 12px 'IBM Plex Mono',monospace;color:var(--faint);margin-left:2px}
+.cat-tabs button:hover{border-color:var(--accent)}
+.cat-tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.cat-tabs button[aria-pressed=true] b{color:rgba(255,255,255,.8)}
+.cat-badge{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:1px}
+.cat-badge.cat-funding{background:#E3F6EC;color:#0B6B3A}
+.cat-badge.cat-software{background:#E6EEFF;color:#1D4ED8}
+.cat-badge.cat-av{background:#F3E8FF;color:#6B21A8}
+.cat-badge.cat-hardware{background:#FFF1DE;color:#9A4A00}
+[data-theme=dark] .cat-badge.cat-funding{background:#0F3A26;color:#8FE3B5}
+[data-theme=dark] .cat-badge.cat-software{background:#16285A;color:#A9C2FF}
+[data-theme=dark] .cat-badge.cat-av{background:#38194F;color:#DDB8FF}
+[data-theme=dark] .cat-badge.cat-hardware{background:#4A2A06;color:#FFCB8A}
+@media (max-width:700px){.cat-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-tabs button:first-child{grid-column:1/-1}}

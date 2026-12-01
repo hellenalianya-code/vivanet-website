@@ -7,6 +7,7 @@ import { getProposalFile } from '../lib/proposalFile';
 import { saveBlob } from '../lib/saveBlob';
 import { addDays, daysBetween, fmt, today } from '../lib/dates';
 import { useTable } from '../lib/useData';
+import { CATEGORIES, categoryOf, type Category } from '../lib/category';
 import { TENDER_STATUS, type Tender, type TenderStatus } from '../lib/types';
 
 const statusLabel = (s: TenderStatus) => TENDER_STATUS.find((x) => x.id === s)?.label ?? s;
@@ -64,8 +65,29 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
   const tab: TenderTab = (TABS.find((x) => x.id === tabParam)?.id ?? 'report') as TenderTab;
   const [status, setStatus] = useState<TenderStatus | 'any'>('any');
   const [q, setQ] = useState('');
+  const [cat, setCatState] = useState<Category | 'all'>(() => {
+    try {
+      return (sessionStorage.getItem('tenders-cat') as Category | 'all') || 'all';
+    } catch {
+      return 'all';
+    }
+  });
+  const setCat = (c: Category | 'all') => {
+    setCatState(c);
+    try {
+      sessionStorage.setItem('tenders-cat', c);
+    } catch {
+      /* private mode */
+    }
+  };
 
-  const inTab = useMemo(() => filterTenders(tenders.rows, tab), [tenders.rows, tab]);
+  const tabRows = useMemo(() => filterTenders(tenders.rows, tab), [tenders.rows, tab]);
+  const catCounts = useMemo(() => {
+    const c: Record<string, number> = {};
+    tabRows.forEach((r) => (c[categoryOf(r)] = (c[categoryOf(r)] ?? 0) + 1));
+    return c;
+  }, [tabRows]);
+  const inTab = useMemo(() => (cat === 'all' ? tabRows : tabRows.filter((r) => categoryOf(r) === cat)), [tabRows, cat]);
   const shown = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return inTab
@@ -94,6 +116,16 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
         </div>
         <input className="search" type="search" placeholder="Search buyer, tender, reference…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search tenders" />
       </div>
+      <div className="cat-tabs" role="group" aria-label="Filter by type of work">
+        <button aria-pressed={cat === 'all'} onClick={() => setCat('all')}>
+          All <b>{tabRows.length}</b>
+        </button>
+        {CATEGORIES.map((c) => (
+          <button key={c.id} aria-pressed={cat === c.id} onClick={() => setCat(c.id)} title={c.hint} className={`cat-${c.id}`}>
+            <span aria-hidden="true">{c.icon}</span> {c.label} <b>{catCounts[c.id] ?? 0}</b>
+          </button>
+        ))}
+      </div>
       <p className="hint">
         {TABS.find((x) => x.id === tab)?.hint}
         {latest && ` Latest report: ${fmt(latest)}.`}
@@ -114,7 +146,7 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
         <Loading />
       ) : !shown.length ? (
         <Empty title={tenders.rows.length ? 'Nothing here' : 'No tenders yet'}>
-          {tenders.rows.length ? 'Try another tab or status.' : 'Tenders arrive every week from the report job.'}
+          {tenders.rows.length ? 'Try another tab, type or status.' : 'Tenders arrive every week from the report job.'}
         </Empty>
       ) : (
         <ul className="tender-list">
@@ -124,7 +156,8 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
               <a className="tender-main" href={`#/tenders/${r.id}?tab=${tab}`}>
                 <span className="tender-buyer">
                   {r.buyer}
-                  <Badge tone={r.kind === 'funding' ? 'teal' : r.kind === 'prequalification' ? 'violet' : 'neutral'}>{KIND_LABEL[r.kind]}</Badge>
+                  <span className={`cat-badge cat-${categoryOf(r)}`}>{CATEGORIES.find((c) => c.id === categoryOf(r))!.label}</span>
+                  {r.kind !== 'funding' && <Badge tone={r.kind === 'prequalification' ? 'violet' : 'neutral'}>{KIND_LABEL[r.kind]}</Badge>}
                   {r.first_seen === latest && !isClosed(r) && <Badge tone="blue">New</Badge>}
                 </span>
                 <span className="tender-title">{r.title}</span>
