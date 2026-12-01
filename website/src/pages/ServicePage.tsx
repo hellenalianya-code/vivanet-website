@@ -1,14 +1,17 @@
 import { Link } from '../router';
-import { COMPANY, serviceBySlug, type Service } from '../content';
+import { COMPANY, type Service } from '../content';
 import { Check, CtaBand, Photo, Steps } from '../components/Blocks';
+import ServiceSwitcher, { ServicePager } from '../components/ServiceSwitcher';
 
 export default function ServicePage({ service: s }: { service: Service }) {
   return (
     <>
+      <ServiceSwitcher current={s} />
+      <div className="svc-page">
       <section className="wrap svc-hero">
         <div>
           <p className="crumb">
-            <Link to="/">Home</Link> / Services
+            <Link to="/">Home</Link> / <Link to="/#services">Services</Link> / {s.name}
           </p>
           <p className="chip" style={{ marginTop: 18 }}>
             {s.name}
@@ -58,22 +61,10 @@ export default function ServicePage({ service: s }: { service: Service }) {
         </div>
       </section>
 
-      <section className="wrap" style={{ paddingTop: 88, paddingBottom: 64 }}>
-        <h2 style={{ fontSize: '1.75rem' }}>Related services</h2>
-        <div className="related">
-          {s.related.map((slug) => {
-            const r = serviceBySlug(slug)!;
-            return (
-              <Link key={slug} to={`/${slug}`}>
-                {r.name}
-                <span aria-hidden="true">→</span>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+      <ServicePager current={s} />
 
       <CtaBand title={s.cta.title} body={s.cta.body} button={s.cta.button} />
+      </div>
     </>
   );
 }

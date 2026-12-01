@@ -54,7 +54,7 @@ p{margin:0}.muted{color:var(--muted)}.lede{font-size:1.2rem;color:var(--muted);m
 .related a span{color:var(--accent)}
 .cta{background:var(--panel);color:var(--panel-text);border-radius:28px;padding:56px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:center}
 .cta h2{font-size:clamp(1.8rem,3vw,2.5rem)}.cta p{opacity:.8;margin-top:12px}.btn-panel{background:var(--panel-btn);color:var(--panel-btn-text)}
-.svc-hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:72px;padding-bottom:56px}.svc-hero>*{flex:1 1 460px;min-width:0}
+.svc-hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:52px;padding-bottom:56px}.svc-hero>*{flex:1 1 460px;min-width:0}
 .crumb{font-size:14px;color:var(--faint)}.crumb a{text-decoration:none}
 .care{display:flex;flex-wrap:wrap;gap:48px;align-items:center}.care>*{flex:1 1 440px;min-width:0}
 .eyebrow{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.04em}
@@ -173,3 +173,38 @@ main [id]{scroll-margin-top:96px}
 @keyframes sc-kb2{from{transform:scale(1.12) translate(1.5%,0)}to{transform:scale(1.02) translate(0,0)}}
 @keyframes sc-beam{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
 @media (max-width:860px){.sc-full{min-height:0;padding-top:0}.sc-photo{position:relative;inset:auto;order:-1;height:230px;margin:0 -22px}.sc-photo::before{background:linear-gradient(0deg,#0B0F14 0%,rgba(11,15,20,0) 45%)}}
+/* Service pages: sticky service switcher, pager and page transitions */
+.svc-switch{position:sticky;top:var(--hdr,73px);z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);view-transition-name:svc-switch}
+.svc-switch-in{display:flex;align-items:center;gap:20px}
+.svc-switch .back{flex:none;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;padding:14px 16px 14px 0;border-right:1px solid var(--border)}
+.svc-switch .back:hover{color:var(--accent)}
+.svc-switch .row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0;flex:1}
+.svc-switch .row::-webkit-scrollbar{display:none}
+.svc-switch .row a{position:relative;flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .2s}
+.svc-switch .row a:hover{color:var(--text)}
+.svc-switch .row a .n{font:600 11px 'IBM Plex Mono',monospace;color:var(--faint);position:relative}
+.svc-switch .row a.on{color:var(--on-accent,#fff)}
+.svc-switch .row a.on .n{color:inherit;opacity:.75}
+.svc-switch .row a .ind{position:absolute;inset:0;border-radius:999px;background:var(--accent);z-index:-1;view-transition-name:svc-ind}
+.svc-switch .row a{z-index:0}
+.svc-pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-top:80px;padding-bottom:72px}
+.svc-pager a{display:flex;flex-direction:column;gap:8px;border:1px solid var(--border);border-radius:18px;padding:24px 28px;text-decoration:none;transition:border-color .2s,transform .2s}
+.svc-pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.svc-pager .next{text-align:right}
+.svc-pager small{font-size:13px;font-weight:600;color:var(--accent)}
+.svc-pager strong{font-family:var(--head);font-size:22px}
+@media (max-width:760px){.svc-switch .back{padding-right:12px;font-size:13px}.svc-switch-in{gap:10px}.svc-pager{grid-template-columns:1fr}.svc-pager .next{text-align:left}}
+/* View transitions: header and service bar stay put, page content slides in the direction of travel */
+.site-header{view-transition-name:site-header}
+.site-footer{view-transition-name:none}
+::view-transition-group(svc-ind){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
+::view-transition-old(root){animation:vt-out .26s ease-in both}
+::view-transition-new(root){animation:vt-in .42s cubic-bezier(.2,.7,.2,1) both}
+html[data-nav=back]::view-transition-old(root){animation-name:vt-out-back}
+html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
+@keyframes vt-out{to{opacity:0;transform:translateX(-48px)}}
+@keyframes vt-in{from{opacity:0;transform:translateX(48px)}}
+@keyframes vt-out-back{to{opacity:0;transform:translateX(48px)}}
+@keyframes vt-in-back{from{opacity:0;transform:translateX(-48px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media (max-width:760px){.svc-page .svc-hero{padding-top:28px}}

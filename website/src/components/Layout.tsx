@@ -43,8 +43,17 @@ export function Logo() {
 
 function Header() {
   const path = usePath();
+  const ref = useRef<HTMLElement>(null);
+  // publish the header's height so bars below it (the service switcher) can stick right under it
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('ResizeObserver' in window)) return;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   return (
-    <header className="site-header">
+    <header className="site-header" ref={ref}>
       <div className="wrap">
         <Link className="logo" to="/" aria-label="Vivanet Solutions home">
           <Logo />
@@ -53,9 +62,9 @@ function Header() {
           <SectionNav />
         ) : (
           <nav className="nav" aria-label="Main">
-            {SERVICES.map((s) => (
-              <Link key={s.slug} to={`/${s.slug}`}>
-                {s.nav}
+            {HOME_SECTIONS.map((s) => (
+              <Link key={s.id} to={`/#${s.id}`}>
+                {s.label}
               </Link>
             ))}
           </nav>
