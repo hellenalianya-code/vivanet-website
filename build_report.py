@@ -89,7 +89,26 @@ def posted_closes(posted, closes):
     return out
 
 
+def still_open(row):
+    """False if the row's (posted, closes) tuple shows a closing date before RESEARCH_DATE."""
+    today = parse_date(RESEARCH_DATE)
+    for c in row:
+        if isinstance(c, tuple) and len(c) == 2:
+            closes = parse_date(c[1])
+            if closes and today and closes < today:
+                return False
+    return True
+
+
 def table(header, rows, widths):
+    # Safety net: never show a tender that has already closed, even if last week's row was left in.
+    if "Closes" in header:
+        dropped = [r for r in rows if not still_open(r)]
+        for r in dropped:
+            print(f"Dropped closed item: {re.sub('<[^>]+>', '', str(r[0]))[:60]}")
+        rows = [r for r in rows if still_open(r)]
+        if not rows:
+            rows = [["No open items this week."] + [""] * (len(header) - 1)]
     header = ["Posted / closes" if h == "Closes" else h for h in header]
     rows = [[posted_closes(*c) if isinstance(c, tuple) else c for c in r] for r in rows]
     data = [[P(h, smallb) for h in header]]

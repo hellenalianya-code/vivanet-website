@@ -10,14 +10,18 @@ const statusLabel = (s: TenderStatus) => TENDER_STATUS.find((x) => x.id === s)?.
 const DONE: TenderStatus[] = ['won', 'lost', 'skipped'];
 const KIND_LABEL = { tender: 'Tender', funding: 'Funding', prequalification: 'Supplier list' } as const;
 
-export type TenderTab = 'report' | 'new' | 'closing' | 'last' | 'all';
+export type TenderTab = 'report' | 'new' | 'closing' | 'last' | 'open' | 'closed';
 const TABS: { id: TenderTab; label: string; hint: string }[] = [
-  { id: 'report', label: "This week's report", hint: 'Everything in the latest weekly report.' },
-  { id: 'new', label: 'New this week', hint: 'First appeared in the last 7 days.' },
+  { id: 'report', label: "This week's report", hint: 'Open items in the latest weekly report.' },
+  { id: 'new', label: 'New this week', hint: 'Open items that first appeared in the latest report.' },
   { id: 'closing', label: 'Closing soon', hint: 'Open, not decided yet, closing within 14 days.' },
-  { id: 'last', label: 'Last week', hint: "In last week's report but not this week's." },
-  { id: 'all', label: 'All', hint: 'Every opportunity the reports have found.' },
+  { id: 'last', label: 'Last week', hint: "Still open, but dropped out of this week's report. Check if they are still worth chasing." },
+  { id: 'open', label: 'All open', hint: 'Every opportunity that has not closed yet.' },
+  { id: 'closed', label: 'Closed', hint: 'Closing date has passed. Kept for your records and follow-ups (award notices, next round).' },
 ];
+
+/** Closed = closing date before today. Items without a date count as open. */
+export const isClosed = (r: Tender) => !!r.closes_on && r.closes_on < today();
 
 /** "5 days left" badge; red at 7 days or less. */
 export function DaysLeft({ t }: { t: Tender }) {
@@ -35,17 +39,20 @@ export function DaysLeft({ t }: { t: Tender }) {
 export function filterTenders(rows: Tender[], tab: TenderTab) {
   const latest = rows.reduce((m, r) => (r.last_seen > m ? r.last_seen : m), '');
   const t = today();
+  const open = rows.filter((r) => !isClosed(r));
   switch (tab) {
     case 'report':
-      return rows.filter((r) => r.last_seen === latest);
+      return open.filter((r) => r.last_seen === latest);
     case 'new':
-      return rows.filter((r) => r.first_seen >= addDays(latest || t, -6));
+      return open.filter((r) => r.first_seen === latest);
     case 'closing':
-      return rows.filter((r) => r.closes_on && r.closes_on >= t && r.closes_on <= addDays(t, 14) && !DONE.includes(r.status));
+      return open.filter((r) => r.closes_on && r.closes_on <= addDays(t, 14) && !DONE.includes(r.status));
     case 'last':
-      return rows.filter((r) => r.last_seen < (latest || t) && r.last_seen >= addDays(latest || t, -13));
+      return open.filter((r) => r.last_seen < (latest || t) && r.last_seen >= addDays(latest || t, -13));
+    case 'closed':
+      return rows.filter(isClosed);
     default:
-      return rows;
+      return open;
   }
 }
 
@@ -115,7 +122,7 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
                 <span className="tender-buyer">
                   {r.buyer}
                   <Badge tone={r.kind === 'funding' ? 'teal' : r.kind === 'prequalification' ? 'violet' : 'neutral'}>{KIND_LABEL[r.kind]}</Badge>
-                  {r.first_seen >= addDays(latest || today(), -6) && <Badge tone="blue">New</Badge>}
+                  {r.first_seen === latest && !isClosed(r) && <Badge tone="blue">New</Badge>}
                 </span>
                 <span className="tender-title">{r.title}</span>
                 <span className="tender-meta">

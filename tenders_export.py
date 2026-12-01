@@ -123,6 +123,10 @@ def main():
             if i_support is not None:
                 fit = f"{get(i_support)} — {fit}" if fit else get(i_support)
             closes_on = parse_date(closes or "")
+            if not title or title == "No open items this week.":
+                continue
+            if closes_on and closes_on < research and kind != "funding":
+                continue  # already closed on the research date: not an opportunity any more
             code = re.search(r"\b[A-Z]{2,}-[A-Z]{2,}-\d{5,}\b", f"{get(i_ref)} {title}")
             basis = code.group(0) if code else f"{buyer.lower()}|{title.lower()}"
             key = hashlib.sha1(basis.encode()).hexdigest()[:16]

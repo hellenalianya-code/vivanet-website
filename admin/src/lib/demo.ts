@@ -50,8 +50,10 @@ function seed(): Store {
   ];
   const tenders: Tender[] = (report.items as Partial<Tender>[]).map((it, i) => ({
     status: 'new', notes: null, first_seen: i % 3 === 0 ? addDays(t, -8) : addDays(t, -1),
+    // a few items only appeared in last week's report (still open): shows the "Last week" tab
     updated_at: ts(t), ...it, last_seen: addDays(t, -1),
   })) as Tender[];
+  tenders.filter((x, i) => i % 7 === 3 && x.closes_on && x.closes_on > t).forEach((x) => Object.assign(x, { first_seen: addDays(t, -8), last_seen: addDays(t, -8) }));
   const setStatus = (q: string, status: Tender['status'], notes?: string) => {
     const x = tenders.find((y) => y.buyer.includes(q) || y.title.includes(q));
     if (x) Object.assign(x, { status, notes: notes ?? x.notes });
