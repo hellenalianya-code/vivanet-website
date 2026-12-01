@@ -225,3 +225,14 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .map-card{position:absolute;top:0;left:0;width:270px;min-height:142px;justify-content:center;padding:14px 16px;background:var(--bg);border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-bottom-right-radius:16px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .map-card strong{font-family:var(--head);font-size:15px;color:var(--text)}
 .map-card a{margin-top:4px;font-weight:600;color:var(--accent);text-decoration:none}
+/* Call / WhatsApp choices */
+.phone-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:4px}
+.phone-actions .num{font-size:17px;color:var(--text);text-decoration:none;font-weight:600}
+.pa-btns{display:inline-flex;gap:8px}
+.pa{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--border2);color:var(--text);transition:transform .15s,background .15s}
+.pa:hover{transform:translateY(-1px)}
+.pa-call:hover{border-color:var(--accent);color:var(--accent)}
+.pa-wa{background:#25D366;border-color:#25D366;color:#06301A}
+.pa-wa:hover{background:#1EBE5A}
+.btn-wa{display:inline-flex;align-items:center;gap:8px}
+.btn-wa svg{color:#25D366}

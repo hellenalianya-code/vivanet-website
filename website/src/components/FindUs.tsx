@@ -1,4 +1,5 @@
 import { COMPANY } from '../content';
+import PhoneActions from './PhoneActions';
 
 /** Live Google map of the office. Loads lazily, so it costs nothing until it scrolls into view. */
 export function MapFrame({ height = 380 }: { height?: number }) {
@@ -53,16 +54,13 @@ export default function FindUs() {
           <div>
             <dt>Call or WhatsApp</dt>
             <dd>
-              <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+              <PhoneActions />
             </dd>
           </div>
         </dl>
         <div className="btns" style={{ marginTop: 26 }}>
           <a className="btn btn-primary" href={COMPANY.map.directions} target="_blank" rel="noopener noreferrer">
             Get directions
-          </a>
-          <a className="btn btn-soft" href={COMPANY.phoneHref}>
-            Call us
           </a>
         </div>
       </div>

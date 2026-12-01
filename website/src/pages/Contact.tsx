@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { COMPANY, SERVICES } from '../content';
 import { MapFrame } from '../components/FindUs';
+import PhoneActions from '../components/PhoneActions';
 
 /**
  * Site-survey request form. With no backend yet, sending opens the visitor's email app
@@ -32,11 +33,7 @@ export default function Contact() {
         </div>
         <div className="item">
           <strong>Call or WhatsApp</strong>
-          <div>
-            <a className="muted" href={COMPANY.phoneHref} style={{ textDecoration: 'none' }}>
-              {COMPANY.phone}
-            </a>
-          </div>
+          <PhoneActions />
         </div>
         <div className="item">
           <strong>Email</strong>

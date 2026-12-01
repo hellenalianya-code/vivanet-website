@@ -15,6 +15,8 @@ export const COMPANY = {
   hours: 'Mon–Fri, 8am–5pm',
   phone: '0769 404 537',
   phoneHref: 'tel:+254769404537',
+  /** WhatsApp chat with a greeting already typed (wa.me works on phones and WhatsApp Web). */
+  whatsapp: `https://wa.me/254769404537?text=${encodeURIComponent('Hello Vivanet, I found you on your website and would like to ask about ')}`,
   email: 'info@vivanetsolutions.com',
   instagram: 'https://www.instagram.com/vivanetsolutions/',
   platforms: 'Microsoft Teams · Zoom · Google Meet · Webex',

@@ -109,7 +109,10 @@ function Footer() {
           </div>
           <div>
             <strong>Talk to us</strong>
-            <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+            <a href={COMPANY.phoneHref}>Call {COMPANY.phone}</a>
+            <a href={COMPANY.whatsapp} target="_blank" rel="noopener noreferrer">
+              WhatsApp us
+            </a>
             <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
             <a href={COMPANY.instagram}>Instagram @vivanetsolutions</a>
           </div>
