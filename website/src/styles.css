@@ -131,14 +131,14 @@ p{margin:0}.muted{color:var(--muted)}.lede{font-size:1.2rem;color:var(--muted);m
 main [id]{scroll-margin-top:96px}
 @media (max-width:760px){main [id]{scroll-margin-top:110px}}
 /* CCTV scene */
-@keyframes sc-walk{from{transform:translateX(0)}to{transform:translateX(230px)}}
-@keyframes sc-bob{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-1px)}}
-@keyframes sc-swing{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-24deg)}}
-@keyframes sc-armswing{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(20deg)}}
-@keyframes sc-alert{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
-.sc-walk{animation:sc-walk 5.5s linear both;transform-box:view-box}
-.sc-bob{animation:sc-bob 1.2s ease-in-out infinite;transform-box:view-box}
-.sc-legA,.sc-legB,.sc-armA,.sc-armB{transform-origin:50% 0;animation:sc-swing 1.2s ease-in-out infinite}
-.sc-legB{animation-delay:-.6s}.sc-armA{animation-name:sc-armswing}.sc-armB{animation-name:sc-armswing;animation-delay:-.6s}
-.sc-alert{animation:sc-alert .55s cubic-bezier(.2,.8,.3,1.1) both}
+@keyframes sc-kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes sc-scan2{0%{transform:translateY(0)}100%{transform:translateY(255px)}}
+@keyframes sc-tog-bg{from{fill:var(--border2)}to{fill:var(--accent)}}
+@keyframes sc-tog-knob{from{transform:translateX(0)}to{transform:translateX(26px)}}
+.sc-kb{transform-origin:center;animation:sc-kb 7s ease-in-out infinite alternate}
+.sc-scan2{animation:sc-scan2 3.2s ease-in-out infinite alternate;transform-box:view-box}
+.sc-tog-bg{fill:var(--border2);animation:sc-tog-bg .4s ease 1.2s forwards}
+.sc-tog-knob{animation:sc-tog-knob .4s cubic-bezier(.3,.8,.3,1.2) 1.2s forwards;transform-box:view-box}
 .sc-fadeup{animation:sc-text .6s ease-out both}
+@keyframes sc-glow{0%,100%{opacity:.08;transform:scale(.85)}50%{opacity:.2;transform:scale(1.1)}}
+.sc-glow{transform-origin:center;animation:sc-glow 1.8s ease-in-out infinite}
