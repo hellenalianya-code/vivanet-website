@@ -131,14 +131,27 @@ p{margin:0}.muted{color:var(--muted)}.lede{font-size:1.2rem;color:var(--muted);m
 main [id]{scroll-margin-top:96px}
 @media (max-width:760px){main [id]{scroll-margin-top:110px}}
 /* CCTV scene */
-@keyframes sc-kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+@keyframes sc-ptz{0%{transform:scale(1.06) translate(-2%,0)}42.9%{transform:scale(1.06) translate(2.2%,0)}43%{transform:scale(1.42) translate(var(--px),var(--py))}89.9%{transform:scale(1.47) translate(calc(var(--px) + 1.4%),var(--py))}90%,100%{transform:scale(1.06) translate(-2%,0)}}
+@keyframes sc-cut{0%,42.8%,45%,89.8%,92%,100%{opacity:0}43%,90%{opacity:.55}}
+@keyframes sc-tick10{to{transform:translateY(-110px)}}
+@keyframes sc-tick6{to{transform:translateY(-66px)}}
+@keyframes sc-rec{0%,49%{opacity:1}50%,100%{opacity:.12}}
+@keyframes sc-rec-t{0%,49%{opacity:1}50%,100%{opacity:.4}}
+@keyframes sc-glow{0%,49%{opacity:.22;transform:scale(1.1)}50%,100%{opacity:.04;transform:scale(.8)}}
+@keyframes sc-det{0%,100%{opacity:1}50%{opacity:.55}}
 @keyframes sc-scan2{0%{transform:translateY(0)}100%{transform:translateY(255px)}}
 @keyframes sc-tog-bg{from{fill:var(--border2)}to{fill:var(--accent)}}
 @keyframes sc-tog-knob{from{transform:translateX(0)}to{transform:translateX(26px)}}
-.sc-kb{transform-origin:center;animation:sc-kb 7s ease-in-out infinite alternate}
+.sc-ptz{transform-origin:center;animation:sc-ptz 12s linear infinite}
+.sc-cut{opacity:0;animation:sc-cut 12s linear infinite}
+.sc-tick10{animation:sc-tick10 10s steps(10) infinite;transform-box:view-box}
+.sc-tick6{animation:sc-tick6 60s steps(6) -27s infinite;transform-box:view-box}
+.sc-tick10{animation-delay:-7s}
+.sc-rec{animation:sc-rec 1s linear infinite}
+.sc-rec-t{animation:sc-rec-t 1s linear infinite}
+.sc-glow{transform-origin:center;animation:sc-glow 1s ease-out infinite}
+.sc-det{animation:sc-det 1s ease-in-out infinite}
 .sc-scan2{animation:sc-scan2 3.2s ease-in-out infinite alternate;transform-box:view-box}
 .sc-tog-bg{fill:var(--border2);animation:sc-tog-bg .4s ease 1.2s forwards}
 .sc-tog-knob{animation:sc-tog-knob .4s cubic-bezier(.3,.8,.3,1.2) 1.2s forwards;transform-box:view-box}
 .sc-fadeup{animation:sc-text .6s ease-out both}
-@keyframes sc-glow{0%,100%{opacity:.08;transform:scale(.85)}50%{opacity:.2;transform:scale(1.1)}}
-.sc-glow{transform-origin:center;animation:sc-glow 1.8s ease-in-out infinite}
