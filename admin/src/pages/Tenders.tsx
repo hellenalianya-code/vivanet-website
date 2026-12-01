@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import Shell from '../components/Shell';
 import { Badge, Drawer, Empty, ErrorNote, Field, Loading, StatusPill } from '../components/ui';
 import NextStep from '../components/NextStep';
-import { downloadFile } from '../lib/api';
+import DocPreview from '../components/DocPreview';
+import { getProposalFile } from '../lib/proposalFile';
 import { saveBlob } from '../lib/saveBlob';
 import { addDays, daysBetween, fmt, today } from '../lib/dates';
 import { useTable } from '../lib/useData';
@@ -165,6 +166,7 @@ function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => 
   const [notes, setNotes] = useState(t.notes ?? '');
   const [drafting, setDrafting] = useState(false);
   const [draftError, setDraftError] = useState<string | null>(null);
+  const [previewing, setPreviewing] = useState(false);
   useEffect(() => setNotes(t.notes ?? ''), [t.notes]);
 
   // Word proposal draft, built in the browser (the generator only loads when first used)
@@ -172,12 +174,8 @@ function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => 
     setDrafting(true);
     setDraftError(null);
     try {
-      if (t.proposal_path) {
-        saveBlob(await downloadFile('proposals', t.proposal_path), t.proposal_path.split('/').pop()!);
-      } else {
-        const { buildProposal, proposalFileName } = await import('../lib/proposal');
-        saveBlob(await buildProposal(t), proposalFileName(t));
-      }
+      const f = await getProposalFile(t, true);
+      saveBlob(f.blob, f.name);
       if (!t.proposal_path) {
         const line = `Proposal draft created ${fmt(today())}`;
         if (!(t.notes ?? '').includes(line)) await patch({ notes: [t.notes?.trim(), line].filter(Boolean).join('\n') });
@@ -239,8 +237,11 @@ function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => 
       )}
       {t.section && <p className="faint small">Report section: {t.section}</p>}
       <div className="contact-btns">
-        <button className="btn btn-primary btn-sm" onClick={draft} disabled={drafting}>
-          {drafting ? 'Preparing…' : t.proposal_path ? '📄 Tailored proposal (Word)' : '📄 Draft proposal (Word)'}
+        <button className="btn btn-primary btn-sm" onClick={() => setPreviewing(true)}>
+          👁 {t.proposal_path ? 'Preview tailored proposal' : 'Preview draft proposal'}
+        </button>
+        <button className="btn btn-soft btn-sm" onClick={draft} disabled={drafting}>
+          {drafting ? 'Preparing…' : '📄 Download Word'}
         </button>
         {t.link && (
           <a className="btn btn-soft btn-sm" href={t.link} target="_blank" rel="noopener noreferrer">
@@ -270,6 +271,9 @@ function TenderDetail({ t, patch }: { t: Tender; patch: (c: Partial<Tender>) => 
         <textarea rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} onBlur={() => notes !== (t.notes ?? '') && patch({ notes: notes || null })} placeholder="Documents needed, contact person, bid bond, decision…" />
       </Field>
 
+      {previewing && (
+        <DocPreview title={t.buyer} load={() => getProposalFile(t, true)} onClose={() => setPreviewing(false)} />
+      )}
     </div>
   );
 }

@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react';
 import Shell from '../components/Shell';
 import { Badge, Empty, ErrorNote, Loading } from '../components/ui';
-import { DEMO, downloadFile } from '../lib/api';
+import DocPreview from '../components/DocPreview';
+import { DEMO } from '../lib/api';
+import { getProposalFile } from '../lib/proposalFile';
 import { fmt, today } from '../lib/dates';
 import { saveBlob } from '../lib/saveBlob';
 import { useTable } from '../lib/useData';
@@ -20,6 +22,7 @@ export default function Proposals() {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showSkipped, setShowSkipped] = useState(false);
+  const [preview, setPreview] = useState<{ t: Tender; tailored: boolean } | null>(null);
 
   const latest = tenders.rows.reduce((m, r) => (r.last_seen > m ? r.last_seen : m), '');
   const groups = useMemo(() => {
@@ -37,12 +40,8 @@ export default function Proposals() {
     setBusy(`${t.id}-${tailored}`);
     setError(null);
     try {
-      if (tailored && t.proposal_path) {
-        saveBlob(await downloadFile('proposals', t.proposal_path), t.proposal_path.split('/').pop()!);
-      } else {
-        const { buildProposal, proposalFileName } = await import('../lib/proposal');
-        saveBlob(await buildProposal(t), proposalFileName(t));
-      }
+      const f = await getProposalFile(t, tailored);
+      saveBlob(f.blob, f.name);
     } catch (e) {
       setError(`${t.buyer}: ${(e as Error).message}`);
     } finally {
@@ -68,12 +67,15 @@ export default function Proposals() {
         </span>
         {(t.proposal_summary || t.fit) && <p className="prop-summary">{t.proposal_summary || t.fit}</p>}
         <div className="prop-actions">
-          <button className={`btn btn-sm ${t.proposal_path ? 'btn-primary' : 'btn-soft'}`} onClick={() => download(t, !!t.proposal_path)} disabled={busy === `${t.id}-${!!t.proposal_path}`}>
-            {busy === `${t.id}-${!!t.proposal_path}` ? 'Preparing…' : t.proposal_path ? '📄 Download tailored draft (Word)' : '📄 Download draft (Word)'}
+          <button className={`btn btn-sm ${t.proposal_path ? 'btn-primary' : 'btn-soft'}`} onClick={() => setPreview({ t, tailored: !!t.proposal_path })}>
+            👁 {t.proposal_path ? 'Preview tailored draft' : 'Preview draft'}
+          </button>
+          <button className="link small" onClick={() => download(t, !!t.proposal_path)} disabled={busy === `${t.id}-${!!t.proposal_path}`}>
+            {busy === `${t.id}-${!!t.proposal_path}` ? 'Preparing…' : 'Download Word'}
           </button>
           {t.proposal_path && (
-            <button className="link small" onClick={() => download(t, false)} disabled={busy === `${t.id}-false`}>
-              or a blank template
+            <button className="link small faint" onClick={() => setPreview({ t, tailored: false })}>
+              or view a blank template
             </button>
           )}
         </div>
@@ -114,8 +116,8 @@ export default function Proposals() {
   return (
     <Shell page="proposals" title="Proposals">
       <p className="hint">
-        Each week the research finds tenders and drafts proposals. <strong>Tailored drafts</strong> are written for the best-fit tenders; every other open tender has a template draft
-        you can download in one click. Decide which ones to bid for{latest ? ` (latest report: ${fmt(latest)})` : ''}.
+        Each week the research finds tenders and drafts proposals. <strong>Tailored drafts</strong> are written for the best-fit tenders; every other open tender has a template draft.
+        Preview any draft here, then download the Word file when you're ready. Decide which ones to bid for{latest ? ` (latest report: ${fmt(latest)})` : ''}.
         {DEMO && ' In demo mode tailored drafts are not available, so all downloads use the template.'}
       </p>
       <ErrorNote error={error || tenders.error} onRetry={tenders.error ? tenders.reload : undefined} />
@@ -145,6 +147,14 @@ export default function Proposals() {
           )}
           <p className="faint small">Funding calls are not listed here; see Tenders → All open. Closed tenders drop off automatically ({fmt(today())}).</p>
         </>
+      )}
+      {preview && (
+        <DocPreview
+          key={`${preview.t.id}-${preview.tailored}`}
+          title={preview.t.buyer}
+          load={() => getProposalFile(preview.t, preview.tailored)}
+          onClose={() => setPreview(null)}
+        />
       )}
     </Shell>
   );
