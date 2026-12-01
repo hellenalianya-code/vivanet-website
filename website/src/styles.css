@@ -155,3 +155,21 @@ main [id]{scroll-margin-top:96px}
 .sc-tog-bg{fill:var(--border2);animation:sc-tog-bg .4s ease 1.2s forwards}
 .sc-tog-knob{animation:sc-tog-knob .4s cubic-bezier(.3,.8,.3,1.2) 1.2s forwards;transform-box:view-box}
 .sc-fadeup{animation:sc-text .6s ease-out both}
+/* Full-width photo scene (Event AV) */
+.sc-full{position:relative;overflow:hidden;background:#0B0F14;border-color:#1E252E;min-height:440px;color:#fff}
+.sc-full .sc-copy{position:relative;z-index:2;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.sc-full .sc-copy h2{color:#fff}
+.sc-full .sc-copy p{color:rgba(255,255,255,.74)}
+.sc-full .sc-copy .k,.sc-full .sc-copy a{color:#4ADE80}
+.sc-full .sc-copy .k{display:flex;align-items:center;gap:14px}
+.sc-full .sc-copy .k::after{content:"";width:120px;height:1px;background:currentColor;opacity:.7}
+.sc-photo{position:absolute;inset:0 0 0 30%;z-index:1;overflow:hidden;animation:sc-in .8s cubic-bezier(.2,.7,.2,1) both}
+.sc-photo img{width:100%;height:100%;object-fit:cover;object-position:20% 40%;display:block;animation:sc-kb2 9s ease-out both}
+.sc-photo::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,#0B0F14 0%,rgba(11,15,20,.72) 9%,rgba(11,15,20,.18) 24%,rgba(11,15,20,0) 40%),linear-gradient(0deg,rgba(11,15,20,.35),rgba(11,15,20,0) 30%)}
+.sc-beam{position:absolute;z-index:1;top:-20%;left:52%;width:16%;height:95%;background:linear-gradient(180deg,rgba(170,255,200,.22),rgba(170,255,200,0) 75%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform-origin:50% 0;mix-blend-mode:screen;animation:sc-beam 5s ease-in-out infinite alternate;filter:blur(2px)}
+.sc-beam.b2{left:72%;animation-duration:6.5s;animation-delay:-2s;background:linear-gradient(180deg,rgba(190,210,255,.2),rgba(190,210,255,0) 75%)}
+.sc-live{position:absolute;z-index:3;top:18px;right:18px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);font:600 12px Inter,sans-serif;letter-spacing:.04em;color:#fff}
+.sc-live i{width:8px;height:8px;border-radius:50%;background:#EF4444;animation:sc-rec 1s linear infinite}
+@keyframes sc-kb2{from{transform:scale(1.12) translate(1.5%,0)}to{transform:scale(1.02) translate(0,0)}}
+@keyframes sc-beam{from{transform:rotate(-10deg)}to{transform:rotate(12deg)}}
+@media (max-width:860px){.sc-full{min-height:0;padding-top:0}.sc-photo{position:relative;inset:auto;order:-1;height:230px;margin:0 -22px}.sc-photo::before{background:linear-gradient(0deg,#0B0F14 0%,rgba(11,15,20,0) 45%)}}

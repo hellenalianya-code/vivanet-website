@@ -49,7 +49,7 @@ export default function Showcase() {
         What Vivanet does
       </h2>
       {/* key={index} remounts the scene so its entrance animation plays on every change */}
-      <div className="sc-box" key={index}>
+      <div className={`sc-box${scene.photo ? ' sc-full' : ''}`} key={index}>
         <div className="sc-copy" aria-live="polite">
           <p className="k">
             0{index + 1} / 0{SCENES.length} · WHAT WE DO
@@ -58,9 +58,20 @@ export default function Showcase() {
           <p>{scene.line}</p>
           <Link to={`/${scene.slug}`}>Explore {scene.title} →</Link>
         </div>
-        <div className="sc-stage">
-          <svg viewBox="0 0 560 400" role="img" aria-label={scene.label} dangerouslySetInnerHTML={{ __html: scene.svg }} />
-        </div>
+        {scene.photo ? (
+          <div className="sc-photo">
+            <img src={scene.photo} alt={scene.label} />
+            <span className="sc-beam" aria-hidden="true" />
+            <span className="sc-beam b2" aria-hidden="true" />
+            <span className="sc-live" aria-hidden="true">
+              <i /> LIVE · streaming
+            </span>
+          </div>
+        ) : (
+          <div className="sc-stage">
+            <svg viewBox="0 0 560 400" role="img" aria-label={scene.label} dangerouslySetInnerHTML={{ __html: scene.svg }} />
+          </div>
+        )}
       </div>
       <ul className="sc-tabs" role="tablist" aria-label="Services">
         {SCENES.map((s, i) => (
