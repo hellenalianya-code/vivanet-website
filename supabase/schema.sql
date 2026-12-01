@@ -132,7 +132,7 @@ end $$;
 drop policy if exists admin_read on public.admins;
 create policy admin_read on public.admins for select to authenticated using (public.is_admin());
 
--- the public website may only add a brand-new lead from the form / buttons
+-- the public website may only add a brand-new lead from the survey form
 drop policy if exists site_insert on public.leads;
 create policy site_insert on public.leads for insert to anon
   with check (status = 'new' and source = 'form' and value_kes is null and next_follow_up is null and notes is null);
@@ -141,7 +141,10 @@ create policy site_insert on public.leads for insert to anon
 drop policy if exists site_insert on public.events;
 create policy site_insert on public.events for insert to anon with check (true);
 
-grant usage on schema public to anon, authenticated;
+-- start from no access, then grant only what each role needs
+revoke all on public.admins, public.leads, public.lead_activity, public.tenders, public.tasks, public.events from anon, authenticated;
+grant usage on schema public to anon, authenticated, service_role;
+grant all on public.admins, public.leads, public.lead_activity, public.tenders, public.tasks, public.events to service_role;
 grant insert on public.leads, public.events to anon;
 grant select, insert, update, delete on public.leads, public.lead_activity, public.tenders, public.tasks, public.events to authenticated;
 grant select on public.admins to authenticated;
