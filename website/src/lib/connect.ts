@@ -6,7 +6,8 @@
  * nothing is sent and the contact form falls back to opening the visitor's email app.
  *
  * Privacy: events carry no names, no IP addresses and no cookies. The "session" is a random
- * id kept in sessionStorage for one browser tab. Visitors with Do Not Track on are not counted.
+ * id kept in sessionStorage for one browser tab. Visitors with Do Not Track on, bots and local
+ * testing (localhost) are not counted.
  */
 const URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.replace(/\/$/, '');
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
@@ -56,7 +57,9 @@ function referrer() {
   }
 }
 
-const optedOut = () => navigator.doNotTrack === '1' || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent);
+/** Not counted: Do Not Track, bots, and your own testing on this computer (localhost). */
+const optedOut = () =>
+  navigator.doNotTrack === '1' || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent) || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
 export function trackPage(path: string) {
   if (!connected || optedOut()) return;
