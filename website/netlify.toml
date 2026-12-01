@@ -1,5 +1,7 @@
-# Netlify: set "Base directory" to `website` (or connect the repo and Netlify reads this file from there).
+# Deploy the public website as its own Netlify site (Base directory: website).
+# Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY under Site settings → Environment variables.
 [build]
+  base = "website"
   command = "npm run build"
   publish = "dist"
 
