@@ -1,0 +1,55 @@
+import type { CSSProperties } from 'react';
+import { Link } from '../router';
+import { COMPANY, STEPS } from '../content';
+
+/** Grey box standing in for a real photo until Vivanet's own pictures are added. */
+export function Photo({ label, className = 'photo', style }: { label: string; className?: string; style?: CSSProperties }) {
+  return (
+    <div className={className} role="img" aria-label={`Photo placeholder: ${label}`} style={style}>
+      [Photo: {label}]
+    </div>
+  );
+}
+
+export function CtaBand({ title, body, button = 'Book a free site survey' }: { title: string; body: string; button?: string }) {
+  return (
+    <section className="wrap" style={{ paddingBottom: 96 }}>
+      <div className="cta">
+        <div style={{ flex: '1 1 460px' }}>
+          <h2>{title}</h2>
+          <p>{body}</p>
+        </div>
+        <div className="btns">
+          <Link className="btn btn-primary" to="/contact">
+            {button}
+          </Link>
+          <a className="btn btn-panel" href={COMPANY.phoneHref}>
+            Call {COMPANY.phone}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Steps() {
+  return (
+    <ol className="steps">
+      {STEPS.map((s, i) => (
+        <li key={s.title}>
+          <div className="k">STEP {i + 1}</div>
+          <h3>{s.title}</h3>
+          <p>{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function Check() {
+  return (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--accent)' }}>
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
+}

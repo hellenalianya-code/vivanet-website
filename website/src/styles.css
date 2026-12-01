@@ -123,3 +123,5 @@ p{margin:0}.muted{color:var(--muted)}.lede{font-size:1.2rem;color:var(--muted);m
 .sc-bubble{animation:sc-bubble 3s ease-in-out infinite both}
 .sc-bar{animation:sc-bar var(--sc-dur,5s) linear both;transform-origin:left}
 @media (prefers-reduced-motion:reduce){.sc-stage *,.sc-stage,.sc-copy>*{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important}.sc-bar{animation:none}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.notfound{padding-top:120px;padding-bottom:160px}

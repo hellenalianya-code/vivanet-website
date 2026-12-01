@@ -1,0 +1,348 @@
+// Site content. Edit text here; every page reads from this file.
+export type ServiceItem = { title: string; body: string };
+export type Service = {
+  slug: string; nav: string; name: string; headline: string; intro: string; photo: string;
+  items: ServiceItem[]; note: string; related: string[];
+  cta: { title: string; body: string; button: string };
+};
+export type Scene = { slug: string; title: string; line: string; label: string; svg: string };
+
+export const COMPANY = {
+  name: 'Vivanet Solutions',
+  since: 2013,
+  address: ['Madonna House, 3rd Floor', 'Westlands Road, Nairobi'],
+  hours: 'Mon–Fri, 8am–5pm',
+  phone: '0769 404 537',
+  phoneHref: 'tel:+254769404537',
+  email: 'info@vivanetsolutions.com',
+  instagram: 'https://www.instagram.com/vivanetsolutions/',
+  platforms: 'Microsoft Teams · Zoom · Google Meet · Webex',
+};
+
+export const STEPS = [
+  { title: 'Consultation & site survey', body: 'We visit, listen and measure.' },
+  { title: 'System design', body: 'Built around your needs and budget.' },
+  { title: 'Installation & integration', body: 'Clean work, tested end to end.' },
+  { title: 'Training & support', body: 'Your team trained, Vivanet Care behind it.' },
+];
+
+export const SERVICES: Service[] = [
+  {
+    "slug": "av-video-conferencing",
+    "nav": "AV & conferencing",
+    "name": "AV & video conferencing",
+    "headline": "Boardrooms and meeting rooms that start on time.",
+    "intro": "Cameras, microphones, displays and control systems designed around your rooms and your meeting platform, then installed, tested and supported by Vivanet.",
+    "photo": "a Vivanet-installed boardroom with video bar and large display",
+    "items": [
+      {
+        "title": "Boardrooms",
+        "body": "Full-room systems: camera, ceiling or table microphones, speakers, displays and one-touch control."
+      },
+      {
+        "title": "Meeting & huddle rooms",
+        "body": "Compact video bars and displays sized for small teams."
+      },
+      {
+        "title": "Microsoft Teams & Zoom Rooms",
+        "body": "Certified room kits set up for the platform you already use."
+      },
+      {
+        "title": "Displays & projection",
+        "body": "Screens, video walls and projectors matched to the room and viewing distance."
+      },
+      {
+        "title": "Room control & scheduling",
+        "body": "Touch panels, booking screens and simple controls anyone can use."
+      },
+      {
+        "title": "Training rooms & halls",
+        "body": "Sound reinforcement, presentation and hybrid-class set-ups."
+      }
+    ],
+    "note": "Works with Microsoft Teams, Zoom, Google Meet and Webex.",
+    "related": [
+      "unified-communications",
+      "vivanet-care",
+      "event-av-rental"
+    ],
+    "cta": {
+      "title": "Planning a new boardroom?",
+      "body": "We will survey the room and design a system around how you meet.",
+      "button": "Book a free site survey"
+    }
+  },
+  {
+    "slug": "unified-communications",
+    "nav": "Unified comms",
+    "name": "Unified communications",
+    "headline": "Calls, chat and meetings working as one system.",
+    "intro": "Integrated platforms that bring your organisation's communication together: phone systems, Microsoft Teams and Zoom, set up so people can reach each other from any room or device.",
+    "photo": "desk phones and a Teams meeting on a laptop in a Nairobi office",
+    "items": [
+      {
+        "title": "Phone systems",
+        "body": "IP phone systems and handsets for offices and branches."
+      },
+      {
+        "title": "Microsoft Teams set-up",
+        "body": "Teams calling and meetings configured for your organisation."
+      },
+      {
+        "title": "Zoom set-up",
+        "body": "Zoom meetings, rooms and phone configured and connected."
+      },
+      {
+        "title": "Room-to-desk connection",
+        "body": "Meeting rooms and personal devices on the same platform."
+      },
+      {
+        "title": "Headsets & personal devices",
+        "body": "Certified headsets, webcams and speakerphones for staff."
+      },
+      {
+        "title": "Migration & training",
+        "body": "Moving from an old system to a new one, with staff trained to use it."
+      }
+    ],
+    "note": "One partner for the rooms and the platform behind them.",
+    "related": [
+      "av-video-conferencing",
+      "software-digital",
+      "vivanet-care"
+    ],
+    "cta": {
+      "title": "Bringing your communication together?",
+      "body": "Tell us what you use today and we will map the next step.",
+      "button": "Book a free site survey"
+    }
+  },
+  {
+    "slug": "cctv-surveillance",
+    "nav": "CCTV",
+    "name": "CCTV & surveillance",
+    "headline": "Eyes on your premises, around the clock.",
+    "intro": "Security camera systems designed for your site, installed cleanly and kept recording, so you can see what is happening, live or after the fact.",
+    "photo": "CCTV cameras installed at an office entrance",
+    "items": [
+      {
+        "title": "Site survey & design",
+        "body": "Camera positions planned to cover entrances, perimeters and key areas."
+      },
+      {
+        "title": "IP cameras",
+        "body": "Indoor, outdoor and low-light cameras for each location."
+      },
+      {
+        "title": "Recording & storage",
+        "body": "Network video recorders sized for the footage you need to keep."
+      },
+      {
+        "title": "Remote viewing",
+        "body": "Watch live and recorded footage from your phone or office."
+      },
+      {
+        "title": "Access control",
+        "body": "Door and gate access that works alongside your cameras."
+      },
+      {
+        "title": "Maintenance",
+        "body": "Checks and repairs so cameras keep recording when it matters."
+      }
+    ],
+    "note": "Designed, installed and supported by the same team.",
+    "related": [
+      "vivanet-care",
+      "av-video-conferencing",
+      "unified-communications"
+    ],
+    "cta": {
+      "title": "Need to secure a site?",
+      "body": "Book a survey and we will propose camera positions and storage.",
+      "button": "Book a free site survey"
+    }
+  },
+  {
+    "slug": "event-av-rental",
+    "nav": "Event AV",
+    "name": "Event AV & equipment rental",
+    "headline": "Sound, screens and crew for events of any size.",
+    "intro": "AV equipment for hire and on-site technical support for corporate conferences, launches, trainings and special occasions.",
+    "photo": "a conference stage with screens, lighting and a sound desk",
+    "items": [
+      {
+        "title": "Sound & PA",
+        "body": "Speakers, microphones and mixing for rooms, halls and outdoor events."
+      },
+      {
+        "title": "Screens & projection",
+        "body": "LED screens, displays and projectors for stages and breakout rooms."
+      },
+      {
+        "title": "Live streaming & hybrid",
+        "body": "Cameras and streaming so remote guests can join and speak."
+      },
+      {
+        "title": "Conference systems",
+        "body": "Delegate microphones and interpretation-ready set-ups."
+      },
+      {
+        "title": "Lighting",
+        "body": "Stage and room lighting to match the occasion."
+      },
+      {
+        "title": "Technicians on site",
+        "body": "A Vivanet crew to set up, run the show and pack down."
+      }
+    ],
+    "note": "Equipment and people from one booking.",
+    "related": [
+      "av-video-conferencing",
+      "unified-communications",
+      "vivanet-care"
+    ],
+    "cta": {
+      "title": "Have an event coming up?",
+      "body": "Send the date, venue and guest numbers for a quote.",
+      "button": "Get an event quote"
+    }
+  },
+  {
+    "slug": "software-digital",
+    "nav": "Software",
+    "name": "Software & digital transformation",
+    "headline": "From video conferencing to custom software.",
+    "intro": "We design digital processes for organisations, whether you already have one that needs improving or want to build one from scratch, and build the software to run them.",
+    "photo": "a custom web dashboard on a laptop and phone",
+    "items": [
+      {
+        "title": "Process design",
+        "body": "Mapping how work flows today and how a digital process should run."
+      },
+      {
+        "title": "Custom web systems",
+        "body": "Portals, dashboards and internal tools built for your workflow."
+      },
+      {
+        "title": "Mobile apps",
+        "body": "Apps for staff, members or customers."
+      },
+      {
+        "title": "Integrations",
+        "body": "Connecting the systems you already use so data moves without retyping."
+      },
+      {
+        "title": "Booking & room systems",
+        "body": "Room booking and scheduling tied into your meeting rooms."
+      },
+      {
+        "title": "Support & hosting",
+        "body": "Updates, fixes and hosting after launch."
+      }
+    ],
+    "note": "[Add one or two real software projects here.]",
+    "related": [
+      "unified-communications",
+      "av-video-conferencing",
+      "vivanet-care"
+    ],
+    "cta": {
+      "title": "Have a process to digitise?",
+      "body": "Tell us how it works today and we will propose how to build it.",
+      "button": "Discuss your project"
+    }
+  },
+  {
+    "slug": "vivanet-care",
+    "nav": "Vivanet Care",
+    "name": "Vivanet Care",
+    "headline": "Your own AV department, without hiring one.",
+    "intro": "Vivanet Care is continuing support after installation. Our engineers look after your rooms, cameras and systems so your people can just walk in and start the meeting.",
+    "photo": "a Vivanet engineer checking a meeting-room system",
+    "items": [
+      {
+        "title": "Preventive maintenance",
+        "body": "[Number] scheduled check-ups a year to catch problems early."
+      },
+      {
+        "title": "Helpdesk",
+        "body": "Call, email or WhatsApp us Mon–Fri, 8am–5pm."
+      },
+      {
+        "title": "Remote support",
+        "body": "Many issues fixed remotely within [response time]."
+      },
+      {
+        "title": "On-site visits",
+        "body": "An engineer at your premises when a fix needs hands on site."
+      },
+      {
+        "title": "Firmware & updates",
+        "body": "Systems kept current and secure."
+      },
+      {
+        "title": "Equipment on loan",
+        "body": "[If offered] replacement kit while an item is repaired."
+      }
+    ],
+    "note": "Covers AV, video conferencing, unified communications and CCTV systems.",
+    "related": [
+      "av-video-conferencing",
+      "cctv-surveillance",
+      "unified-communications"
+    ],
+    "cta": {
+      "title": "Want us to look after your rooms?",
+      "body": "Ask for a Vivanet Care plan for your sites.",
+      "button": "Ask about Vivanet Care"
+    }
+  }
+];
+
+export const serviceBySlug = (slug: string) => SERVICES.find((s) => s.slug === slug);
+
+// Animated "What we do" showcase. SVG markup is trusted, written by us; colours use CSS variables.
+export const SCENES: Scene[] = [
+  {
+    "slug": "av-video-conferencing",
+    "title": "AV & video conferencing",
+    "line": "Boardrooms with cameras, microphones and displays, ready the moment you walk in.",
+    "label": "A boardroom display lighting up with four video-call participants while the camera tally light turns on.",
+    "svg": "<rect x=\"70\" y=\"28\" width=\"420\" height=\"250\" rx=\"14\" fill=\"var(--text)\"/>\n<rect x=\"84\" y=\"42\" width=\"392\" height=\"222\" rx=\"8\" fill=\"var(--bg)\"/>\n<g class=\"sc-pop\" style=\"animation-delay:0.15s\"><rect x=\"96\" y=\"56\" width=\"120\" height=\"78\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border2)\"/><circle cx=\"156\" cy=\"88\" r=\"13\" fill=\"#F4B183\"/><path d=\"M132 126 q24 -26 48 0\" fill=\"var(--accent)\" opacity=\"0.85\"/></g><g class=\"sc-pop\" style=\"animation-delay:0.3s\"><rect x=\"222\" y=\"56\" width=\"120\" height=\"78\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border2)\"/><circle cx=\"282\" cy=\"88\" r=\"13\" fill=\"#C68642\"/><path d=\"M258 126 q24 -26 48 0\" fill=\"var(--accent)\" opacity=\"0.85\"/></g><g class=\"sc-pop\" style=\"animation-delay:0.45s\"><rect x=\"348\" y=\"56\" width=\"120\" height=\"78\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border2)\"/><circle cx=\"408\" cy=\"88\" r=\"13\" fill=\"#8D5524\"/><path d=\"M384 126 q24 -26 48 0\" fill=\"var(--accent)\" opacity=\"0.85\"/></g>\n<g class=\"sc-pop\" style=\"animation-delay:0.6s\"><rect x=\"96\" y=\"150\" width=\"120\" height=\"78\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border2)\"/><circle cx=\"156\" cy=\"182\" r=\"13\" fill=\"#E0AC69\"/><path d=\"M132 220 q24 -26 48 0\" fill=\"var(--accent)\" opacity=\"0.85\"/></g><g class=\"sc-pop\" style=\"animation-delay:0.75s\"><rect x=\"222\" y=\"150\" width=\"120\" height=\"78\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--border2)\"/><circle cx=\"282\" cy=\"182\" r=\"13\" fill=\"#F1C27D\"/><path d=\"M258 220 q24 -26 48 0\" fill=\"var(--accent)\" opacity=\"0.85\"/></g>\n<g class=\"sc-pop\" style=\"animation-delay:.9s\"><rect x=\"348\" y=\"150\" width=\"120\" height=\"78\" rx=\"8\" fill=\"var(--accent)\"/><text x=\"408\" y=\"195\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--on-accent)\" font-family=\"Inter,sans-serif\">+6 joined</text></g>\n<rect x=\"230\" y=\"10\" width=\"100\" height=\"16\" rx=\"8\" fill=\"var(--text)\"/><circle cx=\"280\" cy=\"18\" r=\"4\" fill=\"#E3342F\" class=\"sc-blink\"/>\n<rect x=\"150\" y=\"300\" width=\"260\" height=\"40\" rx=\"20\" fill=\"var(--surface)\" stroke=\"var(--border2)\"/>\n<circle cx=\"200\" cy=\"320\" r=\"8\" fill=\"var(--accent)\" class=\"sc-pulse\"/><circle cx=\"280\" cy=\"320\" r=\"8\" fill=\"var(--accent)\" class=\"sc-pulse\" style=\"animation-delay:.4s\"/><circle cx=\"360\" cy=\"320\" r=\"8\" fill=\"var(--accent)\" class=\"sc-pulse\" style=\"animation-delay:.8s\"/>\n<g class=\"sc-pop\" style=\"animation-delay:1.1s\"><rect x=\"346\" y=\"6\" width=\"62\" height=\"24\" rx=\"12\" fill=\"#E3342F\"/><text x=\"377\" y=\"23\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#fff\" font-family=\"Inter,sans-serif\">LIVE</text></g>"
+  },
+  {
+    "slug": "unified-communications",
+    "title": "Unified communications",
+    "line": "Phones, Teams and Zoom on one system, so everyone can reach everyone.",
+    "label": "A desk phone, laptop and mobile phone connected to one hub, with messages travelling between them.",
+    "svg": "<path d=\"M140 110 L280 190 L420 110 M280 190 L280 320\" stroke=\"var(--border2)\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M140 110 L280 190 L420 110 M280 190 L280 320\" stroke=\"var(--accent)\" stroke-width=\"4\" fill=\"none\" stroke-dasharray=\"14 260\" class=\"sc-flow\"/>\n<circle cx=\"280\" cy=\"190\" r=\"34\" fill=\"var(--accent)\" class=\"sc-pop\" style=\"animation-delay:.2s\"/><circle cx=\"280\" cy=\"190\" r=\"34\" fill=\"none\" stroke=\"var(--accent)\" class=\"sc-ring\"/>\n<text x=\"280\" y=\"196\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"800\" fill=\"var(--on-accent)\" font-family=\"Inter,sans-serif\">UC</text>\n<g class=\"sc-pop\" style=\"animation-delay:.35s\"><rect x=\"80\" y=\"60\" width=\"120\" height=\"86\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--border2)\"/><rect x=\"96\" y=\"74\" width=\"50\" height=\"58\" rx=\"6\" fill=\"var(--text)\"/><g fill=\"var(--faint)\"><circle cx=\"164\" cy=\"84\" r=\"5\"/><circle cx=\"182\" cy=\"84\" r=\"5\"/><circle cx=\"164\" cy=\"102\" r=\"5\"/><circle cx=\"182\" cy=\"102\" r=\"5\"/><circle cx=\"164\" cy=\"120\" r=\"5\"/><circle cx=\"182\" cy=\"120\" r=\"5\"/></g></g>\n<g class=\"sc-pop\" style=\"animation-delay:.5s\"><rect x=\"356\" y=\"58\" width=\"128\" height=\"84\" rx=\"8\" fill=\"var(--text)\"/><rect x=\"364\" y=\"66\" width=\"112\" height=\"66\" rx=\"4\" fill=\"var(--bg)\"/><rect x=\"372\" y=\"74\" width=\"46\" height=\"24\" rx=\"4\" fill=\"var(--accent)\" opacity=\".85\"/><rect x=\"422\" y=\"74\" width=\"46\" height=\"24\" rx=\"4\" fill=\"var(--surface)\"/><rect x=\"372\" y=\"102\" width=\"96\" height=\"24\" rx=\"4\" fill=\"var(--surface)\"/><rect x=\"340\" y=\"142\" width=\"160\" height=\"10\" rx=\"5\" fill=\"var(--text)\"/></g>\n<g class=\"sc-pop\" style=\"animation-delay:.65s\"><rect x=\"252\" y=\"290\" width=\"56\" height=\"86\" rx=\"12\" fill=\"var(--text)\"/><rect x=\"258\" y=\"300\" width=\"44\" height=\"64\" rx=\"6\" fill=\"var(--bg)\"/></g>\n<g class=\"sc-bubble\" style=\"animation-delay:1s\"><rect x=\"40\" y=\"200\" width=\"150\" height=\"40\" rx=\"20\" fill=\"var(--surface)\" stroke=\"var(--border2)\"/><text x=\"115\" y=\"225\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--text)\" font-family=\"Inter,sans-serif\">Join the call?</text></g>\n<g class=\"sc-bubble\" style=\"animation-delay:1.6s\"><rect x=\"370\" y=\"210\" width=\"150\" height=\"40\" rx=\"20\" fill=\"var(--accent)\"/><text x=\"445\" y=\"235\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"var(--on-accent)\" font-family=\"Inter,sans-serif\">On my way</text></g>"
+  },
+  {
+    "slug": "cctv-surveillance",
+    "title": "CCTV & surveillance",
+    "line": "Cameras that watch your premises around the clock, live on any screen.",
+    "label": "A grid of six security camera feeds with a scanning line and a blinking recording light.",
+    "svg": "<g class=\"sc-pop\" style=\"animation-delay:0.10s\"><rect x=\"40\" y=\"40\" width=\"150\" height=\"110\" rx=\"8\" fill=\"var(--text)\"/><rect x=\"48\" y=\"48\" width=\"134\" height=\"94\" rx=\"4\" fill=\"var(--bg)\" opacity=\".12\"/><path d=\"M48 130 l40 -30 l30 18 l34 -26 l30 38 Z\" fill=\"var(--faint)\" opacity=\".5\"/><text x=\"56\" y=\"64\" font-size=\"11\" fill=\"#fff\" font-family=\"IBM Plex Mono,monospace\">CAM 1</text></g><g class=\"sc-pop\" style=\"animation-delay:0.22s\"><rect x=\"205\" y=\"40\" width=\"150\" height=\"110\" rx=\"8\" fill=\"var(--text)\"/><rect x=\"213\" y=\"48\" width=\"134\" height=\"94\" rx=\"4\" fill=\"var(--bg)\" opacity=\".12\"/><path d=\"M213 130 l40 -30 l30 18 l34 -26 l30 38 Z\" fill=\"var(--faint)\" opacity=\".5\"/><text x=\"221\" y=\"64\" font-size=\"11\" fill=\"#fff\" font-family=\"IBM Plex Mono,monospace\">CAM 2</text></g><g class=\"sc-pop\" style=\"animation-delay:0.34s\"><rect x=\"370\" y=\"40\" width=\"150\" height=\"110\" rx=\"8\" fill=\"var(--text)\"/><rect x=\"378\" y=\"48\" width=\"134\" height=\"94\" rx=\"4\" fill=\"var(--bg)\" opacity=\".12\"/><path d=\"M378 130 l40 -30 l30 18 l34 -26 l30 38 Z\" fill=\"var(--faint)\" opacity=\".5\"/><text x=\"386\" y=\"64\" font-size=\"11\" fill=\"#fff\" font-family=\"IBM Plex Mono,monospace\">CAM 3</text></g><g class=\"sc-pop\" style=\"animation-delay:0.46s\"><rect x=\"40\" y=\"165\" width=\"150\" height=\"110\" rx=\"8\" fill=\"var(--text)\"/><rect x=\"48\" y=\"173\" width=\"134\" height=\"94\" rx=\"4\" fill=\"var(--bg)\" opacity=\".12\"/><path d=\"M48 255 l40 -30 l30 18 l34 -26 l30 38 Z\" fill=\"var(--faint)\" opacity=\".5\"/><text x=\"56\" y=\"189\" font-size=\"11\" fill=\"#fff\" font-family=\"IBM Plex Mono,monospace\">CAM 4</text></g><g class=\"sc-pop\" style=\"animation-delay:0.58s\"><rect x=\"205\" y=\"165\" width=\"150\" height=\"110\" rx=\"8\" fill=\"var(--text)\"/><rect x=\"213\" y=\"173\" width=\"134\" height=\"94\" rx=\"4\" fill=\"var(--bg)\" opacity=\".12\"/><path d=\"M213 255 l40 -30 l30 18 l34 -26 l30 38 Z\" fill=\"var(--faint)\" opacity=\".5\"/><text x=\"221\" y=\"189\" font-size=\"11\" fill=\"#fff\" font-family=\"IBM Plex Mono,monospace\">CAM 5</text></g><g class=\"sc-pop\" style=\"animation-delay:0.70s\"><rect x=\"370\" y=\"165\" width=\"150\" height=\"110\" rx=\"8\" fill=\"var(--text)\"/><rect x=\"378\" y=\"173\" width=\"134\" height=\"94\" rx=\"4\" fill=\"var(--bg)\" opacity=\".12\"/><path d=\"M378 255 l40 -30 l30 18 l34 -26 l30 38 Z\" fill=\"var(--faint)\" opacity=\".5\"/><text x=\"386\" y=\"189\" font-size=\"11\" fill=\"#fff\" font-family=\"IBM Plex Mono,monospace\">CAM 6</text></g><rect x=\"40\" y=\"40\" width=\"480\" height=\"3\" fill=\"var(--accent)\" opacity=\".9\" class=\"sc-scan\"/>\n<g><circle cx=\"470\" cy=\"330\" r=\"6\" fill=\"#E3342F\" class=\"sc-blink\"/><text x=\"482\" y=\"335\" font-size=\"13\" font-weight=\"700\" fill=\"var(--text)\" font-family=\"IBM Plex Mono,monospace\">REC</text></g>\n<g class=\"sc-pan\" style=\"transform-origin:90px 330px\"><rect x=\"60\" y=\"318\" width=\"60\" height=\"24\" rx=\"6\" fill=\"var(--text)\"/><circle cx=\"116\" cy=\"330\" r=\"8\" fill=\"var(--accent)\"/></g>\n<text x=\"150\" y=\"335\" font-size=\"13\" fill=\"var(--faint)\" font-family=\"IBM Plex Mono,monospace\">6 cameras · recording 24/7</text>"
+  },
+  {
+    "slug": "event-av-rental",
+    "title": "Event AV & rental",
+    "line": "Sound, screens, lights and crew for conferences and special occasions.",
+    "label": "A conference stage with a large screen, speakers pulsing with sound and stage lights sweeping.",
+    "svg": "<path d=\"M120 0 L60 300 L180 300 Z\" fill=\"var(--accent)\" opacity=\".18\" class=\"sc-sweep\" style=\"transform-origin:120px 0\"/>\n<path d=\"M440 0 L380 300 L500 300 Z\" fill=\"var(--accent)\" opacity=\".18\" class=\"sc-sweep\" style=\"transform-origin:440px 0;animation-delay:-1.2s\"/>\n<rect x=\"150\" y=\"50\" width=\"260\" height=\"146\" rx=\"10\" fill=\"var(--text)\" class=\"sc-pop\"/>\n<rect x=\"162\" y=\"62\" width=\"236\" height=\"122\" rx=\"6\" fill=\"var(--accent)\" class=\"sc-pop\" style=\"animation-delay:.25s\"/>\n<text x=\"280\" y=\"120\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"800\" fill=\"var(--on-accent)\" font-family=\"Inter,sans-serif\" class=\"sc-pop\" style=\"animation-delay:.45s\">Annual Summit</text>\n<text x=\"280\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--on-accent)\" font-family=\"Inter,sans-serif\" class=\"sc-pop\" style=\"animation-delay:.6s\">Live · streamed online</text>\n<rect x=\"60\" y=\"300\" width=\"440\" height=\"28\" rx=\"4\" fill=\"var(--text)\"/>\n<g class=\"sc-pop\" style=\"animation-delay:.3s\"><rect x=\"62\" y=\"190\" width=\"56\" height=\"108\" rx=\"8\" fill=\"var(--text)\"/><circle cx=\"90\" cy=\"222\" r=\"14\" fill=\"var(--faint)\" class=\"sc-thump\"/><circle cx=\"90\" cy=\"268\" r=\"18\" fill=\"var(--faint)\" class=\"sc-thump\" style=\"animation-delay:.2s\"/></g>\n<g class=\"sc-pop\" style=\"animation-delay:.3s\"><rect x=\"442\" y=\"190\" width=\"56\" height=\"108\" rx=\"8\" fill=\"var(--text)\"/><circle cx=\"470\" cy=\"222\" r=\"14\" fill=\"var(--faint)\" class=\"sc-thump\"/><circle cx=\"470\" cy=\"268\" r=\"18\" fill=\"var(--faint)\" class=\"sc-thump\" style=\"animation-delay:.2s\"/></g>\n<rect x=\"262\" y=\"230\" width=\"36\" height=\"70\" rx=\"4\" fill=\"var(--surface)\" stroke=\"var(--border2)\"/>\n<g fill=\"var(--accent)\"><rect x=\"180\" y=\"345\" width=\"14\" height=\"30\" rx=\"3\" class=\"sc-eq\" style=\"animation-delay:0.00s;transform-origin:187px 375px\"/><rect x=\"204\" y=\"345\" width=\"14\" height=\"30\" rx=\"3\" class=\"sc-eq\" style=\"animation-delay:0.15s;transform-origin:211px 375px\"/><rect x=\"228\" y=\"345\" width=\"14\" height=\"30\" rx=\"3\" class=\"sc-eq\" style=\"animation-delay:0.30s;transform-origin:235px 375px\"/><rect x=\"252\" y=\"345\" width=\"14\" height=\"30\" rx=\"3\" class=\"sc-eq\" style=\"animation-delay:0.45s;transform-origin:259px 375px\"/><rect x=\"276\" y=\"345\" width=\"14\" height=\"30\" rx=\"3\" class=\"sc-eq\" style=\"animation-delay:0.60s;transform-origin:283px 375px\"/><rect x=\"300\" y=\"345\" width=\"14\" height=\"30\" rx=\"3\" class=\"sc-eq\" style=\"animation-delay:0.00s;transform-origin:307px 375px\"/><rect x=\"324\" y=\"345\" width=\"14\" height=\"30\" rx=\"3\" class=\"sc-eq\" style=\"animation-delay:0.15s;transform-origin:331px 375px\"/><rect x=\"348\" y=\"345\" width=\"14\" height=\"30\" rx=\"3\" class=\"sc-eq\" style=\"animation-delay:0.30s;transform-origin:355px 375px\"/><rect x=\"372\" y=\"345\" width=\"14\" height=\"30\" rx=\"3\" class=\"sc-eq\" style=\"animation-delay:0.45s;transform-origin:379px 375px\"/></g>"
+  },
+  {
+    "slug": "software-digital",
+    "title": "Software & digital",
+    "line": "Custom software and digital processes, from first sketch to everyday tool.",
+    "label": "A web dashboard building itself: sidebar, bar chart growing and a line chart drawing across.",
+    "svg": "<rect x=\"40\" y=\"24\" width=\"480\" height=\"330\" rx=\"14\" fill=\"var(--surface)\" stroke=\"var(--border2)\" class=\"sc-pop\"/>\n<rect x=\"40\" y=\"24\" width=\"480\" height=\"34\" rx=\"14\" fill=\"var(--text)\"/><rect x=\"40\" y=\"44\" width=\"480\" height=\"14\" fill=\"var(--text)\"/>\n<circle cx=\"62\" cy=\"41\" r=\"5\" fill=\"#E3342F\"/><circle cx=\"80\" cy=\"41\" r=\"5\" fill=\"#FFB020\"/><circle cx=\"98\" cy=\"41\" r=\"5\" fill=\"#3DDC84\"/>\n<g class=\"sc-slide\" style=\"animation-delay:.2s\"><rect x=\"56\" y=\"74\" width=\"90\" height=\"264\" rx=\"8\" fill=\"var(--bg)\"/><rect x=\"68\" y=\"90\" width=\"66\" height=\"10\" rx=\"5\" fill=\"var(--accent)\"/><rect x=\"68\" y=\"112\" width=\"56\" height=\"8\" rx=\"4\" fill=\"var(--faint)\" opacity=\".5\"/><rect x=\"68\" y=\"130\" width=\"62\" height=\"8\" rx=\"4\" fill=\"var(--faint)\" opacity=\".5\"/><rect x=\"68\" y=\"148\" width=\"48\" height=\"8\" rx=\"4\" fill=\"var(--faint)\" opacity=\".5\"/></g>\n<g class=\"sc-pop\" style=\"animation-delay:.35s\"><rect x=\"162\" y=\"74\" width=\"106\" height=\"60\" rx=\"8\" fill=\"var(--bg)\"/><text x=\"176\" y=\"100\" font-size=\"11\" fill=\"var(--faint)\" font-family=\"Inter,sans-serif\">Requests</text><text x=\"176\" y=\"122\" font-size=\"20\" font-weight=\"800\" fill=\"var(--text)\" font-family=\"Inter,sans-serif\">128</text></g>\n<g class=\"sc-pop\" style=\"animation-delay:.45s\"><rect x=\"280\" y=\"74\" width=\"106\" height=\"60\" rx=\"8\" fill=\"var(--bg)\"/><text x=\"294\" y=\"100\" font-size=\"11\" fill=\"var(--faint)\" font-family=\"Inter,sans-serif\">Approved</text><text x=\"294\" y=\"122\" font-size=\"20\" font-weight=\"800\" fill=\"var(--accent)\" font-family=\"Inter,sans-serif\">96%</text></g>\n<g class=\"sc-pop\" style=\"animation-delay:.55s\"><rect x=\"398\" y=\"74\" width=\"106\" height=\"60\" rx=\"8\" fill=\"var(--bg)\"/><text x=\"412\" y=\"100\" font-size=\"11\" fill=\"var(--faint)\" font-family=\"Inter,sans-serif\">Time saved</text><text x=\"412\" y=\"122\" font-size=\"20\" font-weight=\"800\" fill=\"var(--text)\" font-family=\"Inter,sans-serif\">4 h/wk</text></g>\n<rect x=\"162\" y=\"148\" width=\"342\" height=\"190\" rx=\"8\" fill=\"var(--bg)\"/><rect x=\"184\" y=\"258\" width=\"26\" height=\"60\" rx=\"4\" fill=\"var(--accent)\" opacity=\".35\" class=\"sc-grow\" style=\"animation-delay:0.60s;transform-origin:197px 318px\"/><rect x=\"228\" y=\"228\" width=\"26\" height=\"90\" rx=\"4\" fill=\"var(--accent)\" opacity=\".35\" class=\"sc-grow\" style=\"animation-delay:0.68s;transform-origin:241px 318px\"/><rect x=\"272\" y=\"244\" width=\"26\" height=\"74\" rx=\"4\" fill=\"var(--accent)\" opacity=\".35\" class=\"sc-grow\" style=\"animation-delay:0.76s;transform-origin:285px 318px\"/><rect x=\"316\" y=\"198\" width=\"26\" height=\"120\" rx=\"4\" fill=\"var(--accent)\" opacity=\".35\" class=\"sc-grow\" style=\"animation-delay:0.84s;transform-origin:329px 318px\"/><rect x=\"360\" y=\"214\" width=\"26\" height=\"104\" rx=\"4\" fill=\"var(--accent)\" opacity=\".35\" class=\"sc-grow\" style=\"animation-delay:0.92s;transform-origin:373px 318px\"/><rect x=\"404\" y=\"178\" width=\"26\" height=\"140\" rx=\"4\" fill=\"var(--accent)\" opacity=\".35\" class=\"sc-grow\" style=\"animation-delay:1.00s;transform-origin:417px 318px\"/><rect x=\"448\" y=\"168\" width=\"26\" height=\"150\" rx=\"4\" fill=\"var(--accent)\" opacity=\".35\" class=\"sc-grow\" style=\"animation-delay:1.08s;transform-origin:461px 318px\"/><path d=\"M184 280 L228 250 L272 262 L316 214 L360 226 L404 180 L448 168 L484 150\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"sc-draw\" pathLength=\"1\"/>"
+  },
+  {
+    "slug": "vivanet-care",
+    "title": "Vivanet Care",
+    "line": "After installation, we stay on as your AV department.",
+    "label": "A support checklist ticking off one item at a time until every system shows green.",
+    "svg": "<rect x=\"60\" y=\"30\" width=\"300\" height=\"320\" rx=\"16\" fill=\"var(--surface)\" stroke=\"var(--border2)\" class=\"sc-pop\"/>\n<text x=\"84\" y=\"70\" font-size=\"17\" font-weight=\"800\" fill=\"var(--text)\" font-family=\"Inter,sans-serif\">Monthly check · Westlands HQ</text><g class=\"sc-slide\" style=\"animation-delay:0.20s\"><rect x=\"84\" y=\"92\" width=\"252\" height=\"46\" rx=\"10\" fill=\"var(--bg)\"/><circle cx=\"108\" cy=\"115\" r=\"12\" fill=\"var(--accent)\" class=\"sc-pop\" style=\"animation-delay:0.55s\"/><path d=\"M102 115 l5 5 l9 -10\" stroke=\"var(--on-accent)\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" class=\"sc-draw\" pathLength=\"1\" style=\"animation-delay:0.65s\"/><text x=\"132\" y=\"120\" font-size=\"14\" fill=\"var(--text)\" font-family=\"Inter,sans-serif\">Boardroom cameras & mics</text></g><g class=\"sc-slide\" style=\"animation-delay:0.55s\"><rect x=\"84\" y=\"152\" width=\"252\" height=\"46\" rx=\"10\" fill=\"var(--bg)\"/><circle cx=\"108\" cy=\"175\" r=\"12\" fill=\"var(--accent)\" class=\"sc-pop\" style=\"animation-delay:0.90s\"/><path d=\"M102 175 l5 5 l9 -10\" stroke=\"var(--on-accent)\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" class=\"sc-draw\" pathLength=\"1\" style=\"animation-delay:1.00s\"/><text x=\"132\" y=\"180\" font-size=\"14\" fill=\"var(--text)\" font-family=\"Inter,sans-serif\">Displays & room control</text></g><g class=\"sc-slide\" style=\"animation-delay:0.90s\"><rect x=\"84\" y=\"212\" width=\"252\" height=\"46\" rx=\"10\" fill=\"var(--bg)\"/><circle cx=\"108\" cy=\"235\" r=\"12\" fill=\"var(--accent)\" class=\"sc-pop\" style=\"animation-delay:1.25s\"/><path d=\"M102 235 l5 5 l9 -10\" stroke=\"var(--on-accent)\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" class=\"sc-draw\" pathLength=\"1\" style=\"animation-delay:1.35s\"/><text x=\"132\" y=\"240\" font-size=\"14\" fill=\"var(--text)\" font-family=\"Inter,sans-serif\">CCTV recording</text></g><g class=\"sc-slide\" style=\"animation-delay:1.25s\"><rect x=\"84\" y=\"272\" width=\"252\" height=\"46\" rx=\"10\" fill=\"var(--bg)\"/><circle cx=\"108\" cy=\"295\" r=\"12\" fill=\"var(--accent)\" class=\"sc-pop\" style=\"animation-delay:1.60s\"/><path d=\"M102 295 l5 5 l9 -10\" stroke=\"var(--on-accent)\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\" class=\"sc-draw\" pathLength=\"1\" style=\"animation-delay:1.70s\"/><text x=\"132\" y=\"300\" font-size=\"14\" fill=\"var(--text)\" font-family=\"Inter,sans-serif\">Firmware updates</text></g><g class=\"sc-pop\" style=\"animation-delay:1.9s\"><rect x=\"384\" y=\"120\" width=\"140\" height=\"140\" rx=\"70\" fill=\"var(--accent)\"/><path d=\"M424 190 l20 20 l40 -44\" stroke=\"var(--on-accent)\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"sc-draw\" pathLength=\"1\" style=\"animation-delay:2.1s\"/></g>\n<text x=\"454\" y=\"296\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"700\" fill=\"var(--text)\" font-family=\"Inter,sans-serif\" class=\"sc-pop\" style=\"animation-delay:2.2s\">All systems OK</text>"
+  }
+];

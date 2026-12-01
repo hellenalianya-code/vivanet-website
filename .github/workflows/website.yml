@@ -1,0 +1,30 @@
+name: Website build
+
+# Checks that the React website builds and pre-renders every page.
+# The built site is attached to each run as an artifact you can download.
+on:
+  push:
+    branches: [main]
+    paths: ["website/**", ".github/workflows/website.yml"]
+  pull_request:
+    paths: ["website/**"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: test -f dist/index.html && test -f dist/contact/index.html && test -f dist/cctv-surveillance/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website-dist
+          path: website/dist

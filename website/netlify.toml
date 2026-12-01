@@ -1,0 +1,7 @@
+# Netlify: set "Base directory" to `website` (or connect the repo and Netlify reads this file from there).
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

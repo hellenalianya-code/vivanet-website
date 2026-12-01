@@ -60,12 +60,29 @@ python send_report.py --to someone@example.com
 
 ## Website (`website/`)
 
-A static, multi-page site for Vivanet Solutions (no build step): `index.html`, one page per service (`av.html`, `uc.html`, `cctv.html`, `events.html`, `software.html`, `care.html`) and `contact.html`, sharing `styles.css` and `site.js`.
+The Vivanet Solutions website: **React + Vite + TypeScript**, pre-rendered to static HTML at build time (every page is real HTML for Google and loads fast, then React takes over for smooth navigation).
 
-- **Light / Dark switch** in the header; the choice is remembered across pages.
-- **Contact form** opens the visitor's email app addressed to info@vivanetsolutions.com. For direct submissions, connect a form service (e.g. Formspree or Netlify Forms) later.
-- **Placeholders to replace before launch:** every `[Photo: …]` box, `[Client name]` / project lines, and the bracketed Vivanet Care details (visits per year, response time, loan equipment).
-- To publish: GitHub Pages (Settings → Pages, folder `/website` is not selectable, so either move the files to `/docs` or use Netlify/Cloudflare Pages pointing at `website/`).
+```bash
+cd website
+npm install
+npm run dev       # local preview with hot reload, http://localhost:5173
+npm run build     # production build in website/dist (one index.html per page)
+```
+
+| Where | What |
+|---|---|
+| `src/content.ts` | **All text**: company details, the six services, showcase scenes. Edit copy here. |
+| `src/pages/` | Home, ServicePage (used by all six services), Contact, NotFound |
+| `src/components/` | Layout (header, footer), ThemeSwitch, Showcase (animated "What we do"), shared blocks |
+| `src/styles.css` | Design tokens for the light and dark themes, layout and animations |
+| `scripts/prerender.mjs` | Writes one HTML file per route after the build |
+
+Pages: `/`, `/av-video-conferencing`, `/unified-communications`, `/cctv-surveillance`, `/event-av-rental`, `/software-digital`, `/vivanet-care`, `/contact` (plus `404.html`).
+
+- **Light / Dark switch** in the header, remembered across visits.
+- **Contact form** opens the visitor's email app addressed to info@vivanetsolutions.com; connect Formspree or Netlify Forms in `src/pages/Contact.tsx` for direct submissions.
+- **Placeholders to replace before launch:** every `[Photo: …]` box, `[Client name]` / project lines, and the bracketed Vivanet Care details in `src/content.ts`.
+- **Hosting:** Netlify or Cloudflare Pages, base directory `website`, build command `npm run build`, output `dist` (`website/netlify.toml` already sets this). The **Website build** GitHub Action checks every change builds.
 
 ## Note
 
