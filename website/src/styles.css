@@ -254,3 +254,8 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .av-wave{animation-name:av-wave;animation-duration:.9s}
 .av-kb{transform-box:fill-box;transform-origin:center;animation:av-kb 9s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.av-on,.av-off,.av-bar,.av-wave,.av-kb{animation:none!important}}
+@keyframes av-on2{0%,48%{opacity:1}52%,97%{opacity:0}100%{opacity:1}}
+@keyframes av-off2{0%,48%{opacity:0}52%,97%{opacity:1}100%{opacity:0}}
+.av-on2{animation:av-on2 9s linear infinite}
+.av-off2{animation:av-off2 9s linear infinite}
+@media (prefers-reduced-motion:reduce){.av-on2,.av-off2{animation:none!important}.av-vid{display:none}}
