@@ -264,3 +264,36 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .av-tile .av-on{opacity:0}.av-tile.is-spk .av-on{opacity:1}
 .av-tile .av-off{opacity:1}.av-tile.is-spk .av-off{opacity:0}
 .av-tile .av-vid{opacity:0;transition:opacity .2s ease}.av-tile.is-spk .av-vid{opacity:1}
+/* UC scene: one call, three steps over 9 s (step 1 desk phone, 2 mobile, 3 meeting) */
+@keyframes uc-win1{0%,2%{opacity:0}4%,32%{opacity:1}35%,100%{opacity:0}}
+@keyframes uc-win2{0%,40%{opacity:0}42%,64%{opacity:1}67%,100%{opacity:0}}
+@keyframes uc-win2b{0%,33%{opacity:0}35%,65%{opacity:1}67%,100%{opacity:0}}
+@keyframes uc-win3b{0%,66%{opacity:0}68%,100%{opacity:1}}
+@keyframes uc-win4{0%,82%{opacity:0}86%,100%{opacity:1}}
+@keyframes uc-dot1{0%,3%{opacity:0}4%,8%,12%,16%,20%,24%,28%{opacity:1}6%,10%,14%,18%,22%,26%{opacity:.25}32%,100%{opacity:.0}}
+@keyframes uc-dot2{0%,42%{opacity:0}45%,100%{opacity:1}}
+@keyframes uc-dot3{0%,72%{opacity:0}75%,100%{opacity:1}}
+@keyframes uc-dot4{0%,83%{opacity:0}86%,100%{opacity:1}}
+@keyframes uc-pk{0%{stroke-dashoffset:14;opacity:1}100%{stroke-dashoffset:-100;opacity:1}}
+@keyframes uc-pk1{0%,17%{stroke-dashoffset:14;opacity:0}18%{opacity:1;stroke-dashoffset:14}29%{stroke-dashoffset:-100;opacity:1}30%,100%{opacity:0}}
+@keyframes uc-pk2{0%,34%{stroke-dashoffset:14;opacity:0}35%{opacity:1;stroke-dashoffset:14}42%{stroke-dashoffset:-100;opacity:1}43%,100%{opacity:0}}
+@keyframes uc-pk3{0%,62%{stroke-dashoffset:14;opacity:0}63%{opacity:1;stroke-dashoffset:14}71%{stroke-dashoffset:-100;opacity:1}72%,100%{opacity:0}}
+@keyframes uc-burst{0%,29%{opacity:0;transform:scale(1)}31%{opacity:.9;transform:scale(1)}38%{opacity:0;transform:scale(1.6)}62%{opacity:0;transform:scale(1)}64%{opacity:.9;transform:scale(1)}71%{opacity:0;transform:scale(1.6)}100%{opacity:0}}
+@keyframes uc-connect{0%,71%{opacity:1}74%,100%{opacity:0}}
+@keyframes uc-wave{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes uc-blink{0%,100%{opacity:.15}50%{opacity:.6}}
+@keyframes uc-ripple{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@keyframes uc-halo{0%,100%{transform:scale(.94);opacity:.8}50%{transform:scale(1.06);opacity:1}}
+@keyframes uc-spin{to{transform:rotate(360deg)}}
+@keyframes uc-flow{to{stroke-dashoffset:-30}}
+.uc-win1{animation:uc-win1 9s linear both}.uc-win2{animation:uc-win2 9s linear both}.uc-win2b{animation:uc-win2b 9s linear both}.uc-win3b{animation:uc-win3b 9s linear both}.uc-win4{animation:uc-win4 9s linear both}
+.uc-dot1{animation:uc-dot1 9s linear both}.uc-dot2{animation:uc-dot2 9s linear both}.uc-dot3{animation:uc-dot3 9s linear both}.uc-dot4{animation:uc-dot4 9s linear both}
+.uc-pk1{animation:uc-pk1 9s linear both}.uc-pk2{animation:uc-pk2 9s linear both}.uc-pk3{animation:uc-pk3 9s linear both}
+.uc-burst{transform-box:fill-box;transform-origin:center;animation:uc-burst 9s ease-out both}
+.uc-connect{animation:uc-connect 9s linear both}
+.uc-wave{animation:uc-wave 1s ease-in-out infinite}.uc-blink{animation:uc-blink 1s ease-in-out infinite}
+.uc-ripple{transform-box:fill-box;transform-origin:center;animation:uc-ripple 1s ease-out infinite}
+.uc-halo{transform-box:fill-box;transform-origin:center;animation:uc-halo 2.4s ease-in-out infinite}
+.uc-spin{transform-box:fill-box;transform-origin:center;animation:uc-spin 1s linear infinite}
+.uc-flow{animation:uc-flow 1.6s linear infinite}
+@media (prefers-reduced-motion:reduce){[class*="uc-"]{animation:none!important}.uc-connect,.uc-pk1,.uc-pk2,.uc-pk3,.uc-burst,.uc-win1,.uc-win2,.uc-win2b{opacity:0}.uc-win3b,.uc-win4,.uc-dot2,.uc-dot3,.uc-dot4{opacity:1}}

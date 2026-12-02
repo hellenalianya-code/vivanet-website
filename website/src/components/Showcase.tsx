@@ -19,7 +19,7 @@ export default function Showcase() {
   // Advance to the next scene. Re-armed whenever the scene changes or play state changes.
   useEffect(() => {
     if (paused || hover) return;
-    const id = window.setTimeout(() => setIndex((i) => (i + 1) % SCENES.length), DURATION);
+    const id = window.setTimeout(() => setIndex((i) => (i + 1) % SCENES.length), (SCENES[index].seconds ?? DURATION / 1000) * 1000);
     return () => window.clearTimeout(id);
   }, [index, paused, hover]);
 
@@ -87,7 +87,7 @@ export default function Showcase() {
       id="what-we-do"
       className={`wrap showcase${still ? ' sc-paused' : ''}`}
       aria-labelledby="sc-h"
-      style={{ ['--sc-dur' as string]: `${DURATION}ms` }}
+      style={{ ['--sc-dur' as string]: `${(SCENES[index].seconds ?? DURATION / 1000) * 1000}ms` }}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
