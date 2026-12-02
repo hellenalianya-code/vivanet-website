@@ -203,7 +203,7 @@ export default function Tenders({ openId, tab: tabParam }: { openId: string | nu
           tender={dismissing}
           onCancel={() => setDismissing(null)}
           onDone={(id) => {
-            tenders.setRows((rs) => rs.filter((x) => x.id !== id));
+            tenders.forget(id);
             setDismissing(null);
             if (openId === id) location.hash = `#/tenders?tab=${tab}`;
           }}

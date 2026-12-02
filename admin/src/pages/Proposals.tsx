@@ -137,7 +137,7 @@ export default function Proposals() {
           tender={dismissing}
           onCancel={() => setDismissing(null)}
           onDone={(id) => {
-            tenders.setRows((rs) => rs.filter((x) => x.id !== id));
+            tenders.forget(id);
             setDismissing(null);
           }}
         />

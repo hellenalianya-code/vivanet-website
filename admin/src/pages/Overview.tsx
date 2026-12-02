@@ -11,11 +11,18 @@ import { Badge } from '../components/ui';
 
 const OPEN = ['new', 'contacted', 'site_visit', 'quoted'];
 
+/** Last visit counts, so the Overview shows them instantly when you come back to it. */
+let visitsCache: { now: number; before: number } | null = null;
+
 export default function Overview() {
   const leads = useTable('leads', { order: 'created_at.desc' });
   const tenders = useTable('tenders', { order: 'closes_on.asc' });
   const done = useTable('lead_activity', { filter: { kind: 'eq.done' }, order: 'created_at.desc', limit: 200 });
-  const [visits, setVisits] = useState<{ now: number; before: number } | null>(null);
+  const [visits, setVisitsState] = useState<{ now: number; before: number } | null>(visitsCache);
+  const setVisits = (v: { now: number; before: number } | null) => {
+    visitsCache = v;
+    setVisitsState(v);
+  };
   const t = today();
   const mon = weekStart(t);
   const lastMon = addDays(mon, -7);
