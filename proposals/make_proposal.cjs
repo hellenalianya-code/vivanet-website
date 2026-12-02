@@ -23,8 +23,8 @@ const COMPANY = {
   name: 'Vivanet Solutions Limited',
   address: 'Madonna House, 3rd Floor, Westlands Road, Nairobi',
   phone: '0769 404 537',
-  email: 'info@vivanetsolutions.com',
-  web: 'vivanetsolutions.com',
+  email: 'hellenalianya@gmail.com',
+  web: 'vivanetsolutions.co.ke',
 };
 
 // ── text helpers ─────────────────────────────────────────────────────────

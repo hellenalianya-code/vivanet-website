@@ -1,0 +1,60 @@
+name: Publish website
+
+# Builds the public website and the admin, then publishes both on GitHub Pages:
+#   https://vivanetsolutions.co.ke         the website
+#   https://vivanetsolutions.co.ke/admin/  the admin (login required; data is protected in Supabase)
+# Runs on every change to the website or admin, and can be started by hand (Actions → Publish website → Run workflow).
+on:
+  push:
+    branches: [main]
+    paths: ["website/**", "admin/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  # Both values are public by design (they are in the browser code of the live site).
+  # The data itself is protected by row-level security and the admin login.
+  VITE_SUPABASE_URL: https://zxbrqijzycklqmtkjyge.supabase.co
+  VITE_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp4YnJxaWp6eWNrbHFtdGtqeWdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxMjIyNzMsImV4cCI6MjExMTY5ODI3M30.IUn44c5IbhWLRpy0n8qbYOy7Ncvo2QkHD0Jwl0kq-Ts
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build the website
+        working-directory: website
+        run: npm install --no-audit --no-fund && npm run build
+      - name: Build the admin (served at /admin/)
+        working-directory: admin
+        run: npm install --no-audit --no-fund && npx vite build --base=/admin/
+      - name: Put them together
+        run: |
+          cp -r admin/dist website/dist/admin
+          echo "vivanetsolutions.co.ke" > website/dist/CNAME
+          touch website/dist/.nojekyll
+          test -f website/dist/index.html && test -f website/dist/contact/index.html && test -f website/dist/admin/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

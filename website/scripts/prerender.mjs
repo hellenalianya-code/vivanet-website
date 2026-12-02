@@ -26,5 +26,15 @@ for (const path of ROUTES) {
   console.log('pre-rendered', path);
 }
 writeFileSync(join(dist, '404.html'), page('/__not-found__'));
+
+// sitemap for search engines
+const SITE = 'https://vivanetsolutions.co.ke';
+const today = new Date().toISOString().slice(0, 10);
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${ROUTES.map((p) => `  <url><loc>${SITE}${p === '/' ? '/' : p + '/'}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+console.log('wrote sitemap.xml');
 console.log('pre-rendered 404.html');
 rmSync(join(root, 'dist-ssr'), { recursive: true, force: true });
