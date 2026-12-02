@@ -3,10 +3,12 @@ import { SERVICES } from '../content';
 import Showcase from '../components/Showcase';
 import { CtaBand, Photo } from '../components/Blocks';
 import FindUs from '../components/FindUs';
+import { useReveal } from '../components/useReveal';
 
 const PROJECT_TAGS = ['AV & video conferencing', 'CCTV & surveillance', 'Event AV'];
 
 export default function Home() {
+  const svcRef = useReveal<HTMLDivElement>();
   return (
     <>
       <section className="wrap hero">
@@ -36,7 +38,7 @@ export default function Home() {
             Six services, one accountable partner, from the first survey to years of support.
           </p>
         </div>
-        <div className="svc-list">
+        <div className="svc-list" ref={svcRef}>
           {SERVICES.map((s, i) => (
             <Link key={s.slug} to={`/${s.slug}`}>
               <span className="n">0{i + 1}</span>

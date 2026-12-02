@@ -237,3 +237,8 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .btn-wa{display:inline-flex;align-items:center;gap:8px}
 .btn-wa svg{color:#25D366}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* slide-in on scroll (odd rows from the left, even from the right); only after JS adds .reveal-ready */
+.reveal-ready>*{opacity:0;transform:translateX(-72px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.2,1)}
+.reveal-ready>*:nth-child(even){transform:translateX(72px)}
+.reveal-ready>*.in{opacity:1;transform:none}
+.reveal-ready{overflow-x:clip}
