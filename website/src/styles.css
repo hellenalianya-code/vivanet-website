@@ -242,3 +242,15 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .reveal-ready>*:nth-child(even){transform:translateX(72px)}
 .reveal-ready>*.in{opacity:1;transform:none}
 .reveal-ready{overflow-x:clip}
+/* AV scene: live meeting */
+@keyframes av-on{0%,19%{opacity:1}21%,98%{opacity:0}100%{opacity:1}}
+@keyframes av-off{0%,19%{opacity:0}21%,98%{opacity:1}100%{opacity:0}}
+@keyframes av-bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+@keyframes av-wave{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1.15)}}
+@keyframes av-kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.av-on{animation:av-on 15s linear infinite}
+.av-off{animation:av-off 15s linear infinite}
+.av-bar,.av-wave{transform-box:fill-box;transform-origin:center;animation:av-bar .7s ease-in-out infinite}
+.av-wave{animation-name:av-wave;animation-duration:.9s}
+.av-kb{transform-box:fill-box;transform-origin:center;animation:av-kb 9s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.av-on,.av-off,.av-bar,.av-wave,.av-kb{animation:none!important}}
