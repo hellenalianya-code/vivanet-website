@@ -259,3 +259,8 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .av-on2{animation:av-on2 9s linear infinite}
 .av-off2{animation:av-off2 9s linear infinite}
 @media (prefers-reduced-motion:reduce){.av-on2,.av-off2{animation:none!important}.av-vid{display:none}}
+/* AV meeting: the speaker is chosen by Showcase.tsx (is-spk); only their video plays */
+.av-tile .av-on,.av-tile .av-off{animation:none;transition:opacity .25s ease}
+.av-tile .av-on{opacity:0}.av-tile.is-spk .av-on{opacity:1}
+.av-tile .av-off{opacity:1}.av-tile.is-spk .av-off{opacity:0}
+.av-tile .av-vid{opacity:0;transition:opacity .2s ease}.av-tile.is-spk .av-vid{opacity:1}

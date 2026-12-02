@@ -33,6 +33,52 @@ export default function Showcase() {
     tabs.current[next]?.focus();
   };
 
+  // Video-meeting scene: people take turns to speak. Only the speaker's video plays; everyone else
+  // holds a frame with their mouth closed, as listeners do in a real call.
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Look the tiles up fresh each turn: React may redraw the scene's markup (e.g. after Pause).
+    const tilesNow = () => {
+      const svg = stage.current?.querySelector('svg');
+      const t = svg ? (Array.from(svg.querySelectorAll('[data-turn]')) as SVGGElement[]) : [];
+      return t.sort((a, b) => Number(a.dataset.turn) - Number(b.dataset.turn));
+    };
+    if (!tilesNow().length) return;
+    const speak = (i: number) =>
+      tilesNow().forEach((t, j) => {
+        t.classList.toggle('is-spk', j === i);
+        const v = t.querySelector('video');
+        if (!v) return;
+        if (j === i) {
+          v.muted = true;
+          void v.play().catch(() => undefined);
+        } else v.pause(); // listeners: a still of them with their mouth closed shows instead (CSS)
+      });
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      tilesNow().forEach((t, j) => {
+        t.classList.toggle('is-spk', j === 0);
+        t.querySelector('video')?.pause();
+      });
+      return;
+    }
+    let turn = 0;
+    speak(0);
+    const id = window.setInterval(() => {
+      turn = (turn + 1) % tilesNow().length;
+      speak(turn);
+    }, 2700);
+    // a redraw (e.g. Pause) puts fresh paused videos in place: re-apply the current speaker straight away
+    const obs = new MutationObserver(() => speak(turn));
+    if (stage.current) obs.observe(stage.current, { childList: true, subtree: false });
+    const svgEl = stage.current?.querySelector('svg');
+    if (svgEl) obs.observe(svgEl, { childList: true });
+    return () => {
+      window.clearInterval(id);
+      obs.disconnect();
+      tilesNow().forEach((t) => t.querySelector('video')?.pause());
+    };
+  }, [index]);
+
   const scene = SCENES[index];
   const still = paused || hover;
 
@@ -68,7 +114,7 @@ export default function Showcase() {
             </span>
           </div>
         ) : (
-          <div className="sc-stage">
+          <div className="sc-stage" ref={stage}>
             <svg viewBox="0 0 560 400" role="img" aria-label={scene.label} dangerouslySetInnerHTML={{ __html: scene.svg }} />
           </div>
         )}
