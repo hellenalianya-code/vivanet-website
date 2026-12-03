@@ -4,7 +4,6 @@ import Showcase from '../components/Showcase';
 import { CtaBand } from '../components/Blocks';
 import FindUs from '../components/FindUs';
 import WorkGallery from '../components/WorkGallery';
-import CareScene from '../components/CareScene';
 import { useReveal } from '../components/useReveal';
 
 
@@ -66,9 +65,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap block" id="care">
-        <div className="care">
-          <div>
+      <section className="care-hero" id="care">
+        <div className="care-hero-img" style={{ backgroundImage: 'url(/care-engineer.webp)' }} role="img" aria-label="A Vivanet engineer checking a room's systems on a monitoring screen" />
+        <div className="wrap care-hero-body">
+          <div className="care-hero-text">
             <p className="eyebrow">VIVANET CARE</p>
             <h2 style={{ marginTop: 10 }}>Your AV department, without hiring one.</h2>
             <p className="muted" style={{ marginTop: 16 }}>
@@ -80,7 +80,6 @@ export default function Home() {
               </Link>
             </p>
           </div>
-          <CareScene />
         </div>
       </section>
 

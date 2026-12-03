@@ -380,19 +380,17 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 @media (max-width:900px){.ws-main{grid-template-columns:1fr}.ws-info{padding:18px}.ws-count{font-size:30px}.ws-progress{margin-top:6px}}
 @media (max-width:560px){.ws-stage{border-radius:16px}.ws-arrow{display:none}.ws-filters{flex-wrap:nowrap;overflow-x:auto;margin-left:-4px;padding:2px 4px}.ws-filters button{white-space:nowrap}.ws-thumbs button{width:72px;height:54px}.ws-ctrl .ws-view{font-size:13px}}
 @media (max-width:560px){.ws-stage{aspect-ratio:4/3}}
-/* Vivanet Care illustration */
-.care-scene{--cs-wall1:#F2F5F9;--cs-wall2:#E4E9F0;--cs-floor:#CBD3DD;--cs-skirt:#B7C1CD;--cs-panel:#D9C2A5;--cs-chip:#fff;--cs-chip-line:#E1E6EC;--cs-chip-text:#16202B;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -26px rgba(15,23,42,.4);background:var(--cs-wall2)}
-[data-theme=dark] .care-scene{--cs-wall1:#1A222C;--cs-wall2:#141B23;--cs-floor:#0F151C;--cs-skirt:#222C37;--cs-panel:#3A2E22;--cs-chip:#131A22;--cs-chip-line:#2C3642;--cs-chip-text:#E6EBF0}
-.care-scene svg{display:block;width:100%;height:auto}
-.cs-check{opacity:0;animation:cs-check 7s ease infinite}
-@keyframes cs-check{0%{opacity:0;transform:translateX(-6px)}6%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
-.cs-led{animation:cs-blink 2s ease-in-out infinite}
-@keyframes cs-blink{50%{opacity:.35}}
-.cs-arm{transform-origin:384px 192px;animation:cs-arm 2.4s ease-in-out infinite}
-@keyframes cs-arm{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.2deg)}}
-.cs-chip{animation:cs-float 6s ease-in-out infinite}
-.cs-chip2{animation-delay:-2s}.cs-chip3{animation-delay:-4s}
-@keyframes cs-float{50%{transform:translateY(-5px)}}
-.cs-glow{animation:cs-glow 4s ease-in-out infinite}
-@keyframes cs-glow{50%{stroke-opacity:.15}}
-@media (prefers-reduced-motion:reduce){.cs-check{animation:none;opacity:1}.cs-led,.cs-arm,.cs-chip,.cs-glow{animation:none}}
+/* Vivanet Care banner: photo on the right fading into the page behind the text */
+.care-hero{position:relative;overflow:hidden;background:var(--bg);min-height:520px;display:flex;align-items:center}
+.care-hero-img{position:absolute;top:0;right:0;bottom:0;width:62%;background:center/cover no-repeat}
+.care-hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 16%,transparent 42%)}
+.care-hero-body{position:relative;width:100%;padding-top:100px;padding-bottom:100px}
+.care-hero-text{max-width:min(520px,44%)}
+.care-hero-text h2{font-size:clamp(32px,3.6vw,52px);line-height:1.08}
+@media (max-width:900px){
+  .care-hero{display:block;min-height:0}
+  .care-hero-img{position:relative;width:100%;height:clamp(240px,56vw,420px);background-position:62% center}
+  .care-hero-img::after{background:linear-gradient(180deg,transparent 55%,var(--bg) 100%)}
+  .care-hero-body{padding-top:8px;padding-bottom:72px}
+  .care-hero-text{max-width:none}
+}
