@@ -1,9 +1,10 @@
 import { Link } from '../router';
 import { SERVICES } from '../content';
 import Showcase from '../components/Showcase';
-import { CtaBand, Photo } from '../components/Blocks';
+import { CtaBand } from '../components/Blocks';
 import FindUs from '../components/FindUs';
 import WorkGallery from '../components/WorkGallery';
+import CareScene from '../components/CareScene';
 import { useReveal } from '../components/useReveal';
 
 
@@ -79,7 +80,7 @@ export default function Home() {
               </Link>
             </p>
           </div>
-          <Photo label="a Vivanet engineer at work" style={{ minHeight: 340 }} />
+          <CareScene />
         </div>
       </section>
 
