@@ -3,9 +3,9 @@ import { SERVICES } from '../content';
 import Showcase from '../components/Showcase';
 import { CtaBand, Photo } from '../components/Blocks';
 import FindUs from '../components/FindUs';
+import WorkGallery from '../components/WorkGallery';
 import { useReveal } from '../components/useReveal';
 
-const PROJECT_TAGS = ['AV & video conferencing', 'CCTV & surveillance', 'Event AV'];
 
 export default function Home() {
   const svcRef = useReveal<HTMLDivElement>();
@@ -54,21 +54,14 @@ export default function Home() {
 
       <section className="band" id="work">
         <div className="wrap block">
-          <h2>Recent installations</h2>
-          <div className="cards">
-            {PROJECT_TAGS.map((tag) => (
-              <div className="card" key={tag}>
-                <Photo label="project photo" />
-                <div className="body">
-                  <div className="tag">{tag}</div>
-                  <h3 style={{ marginTop: 8 }}>[Client name]</h3>
-                  <p className="muted" style={{ fontSize: 15, marginTop: 6 }}>
-                    [What we installed, in one line]
-                  </p>
-                </div>
-              </div>
-            ))}
+          <div className="wk-head">
+            <div>
+              <p className="eyebrow">OUR WORK</p>
+              <h2 style={{ marginTop: 10 }}>Recent installations</h2>
+            </div>
+            <p className="muted">Boardrooms, Teams Rooms, training rooms and video walls we have installed. Tap a photo to see it full size.</p>
           </div>
+          <WorkGallery />
         </div>
       </section>
 

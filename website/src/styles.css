@@ -297,3 +297,45 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .uc-spin{transform-box:fill-box;transform-origin:center;animation:uc-spin 1s linear infinite}
 .uc-flow{animation:uc-flow 1.6s linear infinite}
 @media (prefers-reduced-motion:reduce){[class*="uc-"]{animation:none!important}.uc-connect,.uc-pk1,.uc-pk2,.uc-pk3,.uc-burst,.uc-win1,.uc-win2,.uc-win2b{opacity:0}.uc-win3b,.uc-win4,.uc-dot2,.uc-dot3,.uc-dot4{opacity:1}}
+/* video layer behind the scene drawing; videos show through the drawing's cut-out windows */
+.sc-stage{position:relative}
+.sc-stage svg{position:relative;z-index:1}
+.sc-vlayer{position:absolute;inset:0;z-index:0;pointer-events:none}
+.sc-vlayer video{position:absolute;object-fit:cover;background:#1B2A44;display:block}
+.av-tile .av-poster{transition:opacity .2s ease}
+.sc-vready .av-tile.is-spk .av-poster{opacity:0}
+/* phones: give the scene (almost) the full screen width */
+@media (max-width:640px){.showcase.wrap,.showcase{padding-left:10px;padding-right:10px}.sc-box{padding:12px;border-radius:22px;gap:14px}.sc-stage{padding:4px;border-radius:16px}}
+/* Our work: installation photos, shown whole (never cropped) */
+.wk-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.wk-head>p{max-width:420px}
+.wk-grid{columns:3 300px;column-gap:20px}
+.wk-card{break-inside:avoid;margin:0 0 20px;background:var(--bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 30px -14px rgba(15,23,42,.22);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.wk-card:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(15,23,42,.05),0 22px 44px -18px rgba(15,23,42,.32)}
+.wk-img{display:block;position:relative;width:100%;padding:0;border:0;background:#0f172a;cursor:zoom-in;overflow:hidden}
+.wk-img img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .35s}
+.wk-card:hover .wk-img img{transform:scale(1.025)}
+.wk-zoom{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#0f172a;opacity:0;transform:scale(.85);transition:opacity .25s,transform .25s}
+.wk-card:hover .wk-zoom,.wk-img:focus-visible .wk-zoom{opacity:1;transform:none}
+.wk-card figcaption{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.wk-card figcaption strong{font-size:16px}
+.wk-card figcaption>span:last-child{font-size:14px;color:var(--muted)}
+.wk-tag{align-self:flex-start;font-weight:600;font-size:11px;line-height:1;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft, rgba(37,99,235,.1));padding:5px 8px;border-radius:999px;margin-bottom:4px}
+.wk-ready>.wk-card{opacity:0;transform:translateY(28px)}
+.wk-ready>.wk-card.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.2,1)}
+.wk-ready>.wk-card.in:hover{transform:translateY(-4px);transition-delay:0s!important}
+@media (max-width:560px){.wk-grid{columns:1}.wk-card{border-radius:16px}}
+/* full-size viewer */
+.wk-box{position:fixed;inset:0;z-index:120;background:rgba(8,12,22,.92);display:flex;align-items:center;justify-content:center;padding:56px 72px;animation:wk-fade .2s ease}
+@keyframes wk-fade{from{opacity:0}}
+.wk-full{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.wk-full img{max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.wk-full figcaption{color:#e2e8f0;font-size:14px;text-align:center;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.wk-full .wk-tag{margin:0;color:#93c5fd;background:rgba(147,197,253,.15)}
+.wk-count{color:#94a3b8;margin-left:6px}
+.wk-close,.wk-nav{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.wk-close{top:14px;right:14px;width:42px;height:42px;font-size:18px}
+.wk-nav{top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:30px;line-height:1}
+.wk-prev{left:14px}.wk-next{right:14px}
+.wk-close:hover,.wk-nav:hover{background:rgba(255,255,255,.22)}
+@media (max-width:640px){.wk-box{padding:56px 10px 20px}.wk-nav{top:auto;bottom:16px;transform:none;width:44px;height:44px}.wk-prev{left:calc(50% - 56px)}.wk-next{right:calc(50% - 56px)}.wk-full img{max-height:calc(100vh - 190px)}}
