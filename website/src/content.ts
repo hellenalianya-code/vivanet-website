@@ -361,15 +361,16 @@ export const SCENES: Scene[] = [
   }
 ];
 
-/** Photos of installations (public/work). Shown whole and unedited; captions describe what is in the photo. */
-export const WORK: { src: string; w: number; h: number; tag: string; title: string; line: string }[] = [
-  { src: '/work/executive-boardroom.jpg', w: 1280, h: 1280, tag: 'Video conferencing', title: 'Executive boardroom', line: 'Conferencing display, table connectivity and a long-table layout.' },
-  { src: '/work/teams-room-feature-wall.jpg', w: 1280, h: 960, tag: 'Microsoft Teams Room', title: 'Teams Room feature wall', line: 'Video bar above the display on a backlit wall.' },
-  { src: '/work/boardroom-table.jpg', w: 721, h: 1280, tag: 'Microsoft Teams Room', title: 'Boardroom table', line: 'Touch controller and table boxes, with the room screen ready to join.' },
-  { src: '/work/video-wall.jpg', w: 1280, h: 1280, tag: 'Displays', title: '3 × 2 video wall', line: 'Six screens working as one large display.' },
-  { src: '/work/teams-room-display.jpg', w: 1280, h: 960, tag: 'Microsoft Teams Room', title: 'Teams Room display', line: 'Video bar mounted under the screen, room shown as available.' },
-  { src: '/work/training-room.jpg', w: 1280, h: 1280, tag: 'AV & conferencing', title: 'Training room', line: 'Large display for a full training room.' },
-  { src: '/work/meeting-room.jpg', w: 1280, h: 721, tag: 'Video conferencing', title: 'Meeting room', line: 'Touch panel and table hub, with the wall screen.' },
-  { src: '/work/video-bar-display.jpg', w: 1280, h: 960, tag: 'Microsoft Teams Room', title: 'Video bar and display', line: 'Camera, microphones and speakers in one bar above the screen.' },
-  { src: '/work/wall-display.jpg', w: 1280, h: 960, tag: 'Displays', title: 'Wall-mounted display', line: 'Display with a video bar for calls.' },
+/** Photos of installations (public/work, colour-corrected copies; untouched originals in media-originals/work). */
+export const WORK_GROUPS = ['Teams Rooms', 'Boardrooms & training', 'Video walls & displays'] as const;
+export const WORK: { src: string; w: number; h: number; group: (typeof WORK_GROUPS)[number]; tag: string; title: string; line: string }[] = [
+  { src: '/work/executive-boardroom.webp', w: 1280, h: 1280, group: 'Boardrooms & training', tag: 'Video conferencing', title: 'Executive boardroom', line: 'Conferencing display, table connectivity and a long-table layout for senior meetings.' },
+  { src: '/work/teams-room-feature-wall.webp', w: 1280, h: 960, group: 'Teams Rooms', tag: 'Microsoft Teams Room', title: 'Teams Room feature wall', line: 'Video bar above the display on a backlit feature wall, ready to join with one tap.' },
+  { src: '/work/video-wall.webp', w: 1280, h: 1280, group: 'Video walls & displays', tag: 'Video wall', title: '3 × 2 video wall', line: 'Six narrow-bezel screens working as one large display.' },
+  { src: '/work/boardroom-table.webp', w: 721, h: 1280, group: 'Teams Rooms', tag: 'Microsoft Teams Room', title: 'Boardroom table', line: 'Touch controller and table connectivity, with the room screen ready to join.' },
+  { src: '/work/training-room.webp', w: 1280, h: 1280, group: 'Boardrooms & training', tag: 'AV & conferencing', title: 'Training room', line: 'A large display that the whole training room can see.' },
+  { src: '/work/teams-room-display.webp', w: 1280, h: 960, group: 'Teams Rooms', tag: 'Microsoft Teams Room', title: 'Teams Room display', line: 'Video bar mounted under the screen, with the room shown as available.' },
+  { src: '/work/meeting-room.webp', w: 1280, h: 721, group: 'Boardrooms & training', tag: 'Video conferencing', title: 'Meeting room', line: 'Touch panel and table hub, with the wall screen.' },
+  { src: '/work/video-bar-display.webp', w: 1280, h: 960, group: 'Teams Rooms', tag: 'Microsoft Teams Room', title: 'Video bar and display', line: 'Camera, microphones and speakers in one bar above the screen.' },
+  { src: '/work/wall-display.webp', w: 1280, h: 960, group: 'Video walls & displays', tag: 'Displays', title: 'Wall-mounted display', line: 'A clean wall install with a video bar for calls.' },
 ];

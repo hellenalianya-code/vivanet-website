@@ -59,7 +59,7 @@ export default function Home() {
               <p className="eyebrow">OUR WORK</p>
               <h2 style={{ marginTop: 10 }}>Recent installations</h2>
             </div>
-            <p className="muted">Boardrooms, Teams Rooms, training rooms and video walls we have installed. Tap a photo to see it full size.</p>
+            <p className="muted">Boardrooms, Teams Rooms, training rooms and video walls we have installed. Filter by room type, or swipe through them.</p>
           </div>
           <WorkGallery />
         </div>
