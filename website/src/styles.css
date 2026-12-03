@@ -346,7 +346,7 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .ws-filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .ws-filters button.on span{opacity:.8}
 .ws-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:stretch}
-.ws-stage{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#0f172a;box-shadow:0 24px 50px -24px rgba(15,23,42,.45);touch-action:pan-y}
+.ws-stage{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0f172a;box-shadow:0 24px 50px -24px rgba(15,23,42,.45);touch-action:pan-y}
 .ws-slide{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none}
 .ws-slide.on{opacity:1;pointer-events:auto}
 .ws-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(28px) saturate(1.1) brightness(.6)}
@@ -379,7 +379,7 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .ws-thumbs button.on{opacity:1;border-color:var(--accent);transform:translateY(-2px)}
 @media (max-width:900px){.ws-main{grid-template-columns:1fr}.ws-info{padding:18px}.ws-count{font-size:30px}.ws-progress{margin-top:6px}}
 @media (max-width:560px){.ws-stage{border-radius:16px}.ws-arrow{display:none}.ws-filters{flex-wrap:nowrap;overflow-x:auto;margin-left:-4px;padding:2px 4px}.ws-filters button{white-space:nowrap}.ws-thumbs button{width:72px;height:54px}.ws-ctrl .ws-view{font-size:13px}}
-@media (max-width:560px){.ws-stage{aspect-ratio:4/3}}
+@media (max-width:560px){.ws-stage{aspect-ratio:3/2}}
 /* Vivanet Care banner: photo on the right fading into the page behind the text */
 .care-hero{position:relative;overflow:hidden;background:var(--bg);min-height:520px;display:flex;align-items:center}
 .care-hero-img{position:absolute;top:0;right:0;bottom:0;width:62%;background:center/cover no-repeat}
