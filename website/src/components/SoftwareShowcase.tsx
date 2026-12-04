@@ -36,8 +36,8 @@ function Product({ p }: { p: SoftwareProduct }) {
                 Try the live demo ↗
               </a>
             )}
-            <Link className="btn btn-soft" to="/contact">
-              Request a walkthrough
+            <Link className={p.demo ? 'btn btn-soft' : 'btn btn-primary'} to="/contact">
+              {p.demo ? 'Request a walkthrough' : 'Request a demo'}
             </Link>
           </div>
           {p.note && <p className="sw-note">{p.note}</p>}

@@ -458,4 +458,27 @@ export const SOFTWARE: SoftwareProduct[] = [
     demo: 'https://hellenalianya-code.github.io/learn/',
     note: 'The live demo uses sample learners and figures.',
   },
+  {
+    name: 'Enterprise Fund Portal',
+    tagline: 'Funding, repayments and business growth in one portal',
+    intro:
+      'A web portal for business-funding programmes that give entrepreneurs funding, growth training and support. The programme team tracks every business it has funded, records repayments and follows each project step by step. Entrepreneurs sign in on a phone or computer to see what they owe, tick off their goals and watch their business grow.',
+    chips: ['Programme team & entrepreneurs', 'M-Pesa, bank & cash', 'Email & SMS reminders', 'Works like an app on phones'],
+    screens: [
+      { src: '/software/efp/admin-overview.webp', label: 'Programme overview' },
+      { src: '/software/efp/projects.webp', label: 'Projects' },
+      { src: '/software/efp/beneficiary-profile.webp', label: "A business's page" },
+      { src: '/software/efp/sign-in.webp', label: 'Sign-in' },
+    ],
+    phone: '/software/efp/phone-home.webp',
+    features: [
+      { title: 'Repayments and arrears', body: 'Record M-Pesa, bank, cash or cheque payments with automatic receipts, see who is behind, and rate each repayment record from A+ to D.' },
+      { title: 'Automatic reminders', body: 'A daily job reminds anyone whose instalment is due within five days, or who is in arrears, by email and SMS.' },
+      { title: 'Projects step by step', body: 'Goals and milestones, budget against spending, monthly sales, jobs for women and youth, and site visits with ratings.' },
+      { title: 'Growth you can see', body: 'A growth tree for the steps completed, coin stacks for monthly sales, and business health using Kenya\'s MSME size bands.' },
+      { title: 'Designed for phones', body: 'On a phone it works like an app: a bottom tab bar, tables shown as cards and steps as a timeline.' },
+      { title: 'Secure and audited', body: 'Strong passwords with lockout, single-use invite links, staff-only fields and an audit log of every sign-in, payment and change.' },
+    ],
+    note: 'Screens show sample businesses.',
+  },
 ];
