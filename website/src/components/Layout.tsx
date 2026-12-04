@@ -36,7 +36,7 @@ function SectionNav() {
 export function Logo() {
   return (
     <>
-      vivanet<span>.</span>
+      Vivanet Solutions<span>.</span>
     </>
   );
 }

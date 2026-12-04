@@ -31,7 +31,7 @@ export default function Shell({ page, title, actions, children }: { page: PageId
     <div className="shell">
       <aside className="side">
         <a className="brand" href="#/overview">
-          vivanet<span>.</span> <small>admin</small>
+          Vivanet Solutions<span>.</span> <small>admin</small>
         </a>
         <nav aria-label="Admin">
           {PAGES.map((p) => (

@@ -36,7 +36,7 @@ export default function Login() {
     <div className="login">
       <form className="login-card" onSubmit={submit}>
         <div className="brand big">
-          vivanet<span>.</span> <small>admin</small>
+          Vivanet Solutions<span>.</span> <small>admin</small>
         </div>
         <h1>Sign in</h1>
         <label className="field">
