@@ -74,7 +74,10 @@ export default function Home() {
         <ul className="pt-grid">
           {PARTNERS.map((p) => (
             <li key={p.name} className="pt-card">
-              {p.logo ? <img src={p.logo} alt={p.name} title={p.name} loading="lazy" /> : <span className="pt-name">{p.name}</span>}
+              <span className="pt-logo">
+                {p.logo ? <img src={p.logo} alt={`${p.name} logo`} width={p.w} height={p.h} style={{ width: p.w, maxWidth: "100%", height: "auto" }} loading="lazy" /> : <span className="pt-name">{p.name}</span>}
+              </span>
+              {p.logo && <span className="pt-label">{p.name}</span>}
             </li>
           ))}
         </ul>

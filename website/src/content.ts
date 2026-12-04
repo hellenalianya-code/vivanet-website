@@ -403,14 +403,14 @@ export const SERVICE_PHOTOS: Record<string, { hero: SvcPhoto; projects?: SvcPhot
   },
 };
 
-/** Technology partners. Logo files go in public/partners/ (official files from each brand); a brand without a file shows its name. */
-export const PARTNERS: { name: string; logo?: string }[] = [
-  { name: 'HP' },
-  { name: 'Logitech' },
-  { name: 'Specktron' },
-  { name: 'Yealink' },
-  { name: 'Poly' },
-  { name: 'Hikvision' },
-  { name: 'Barco' },
-  { name: 'ITC' },
+/** Technology partners: official logos (public/partners), shown at sizes that give each a similar visual weight. */
+export const PARTNERS: { name: string; logo?: string; w?: number; h?: number }[] = [
+  { name: 'HP', logo: '/partners/hp.webp', w: 56, h: 56 },
+  { name: 'Logitech', logo: '/partners/logitech.webp', w: 142, h: 44 },
+  { name: 'Specktron', logo: '/partners/specktron.webp', w: 180, h: 22 },
+  { name: 'Yealink', logo: '/partners/yealink.webp', w: 168, h: 37 },
+  { name: 'Poly', logo: '/partners/poly.webp', w: 117, h: 53 },
+  { name: 'Hikvision', logo: '/partners/hikvision.webp', w: 180, h: 25 },
+  { name: 'Barco', logo: '/partners/barco.webp', w: 139, h: 44 },
+  { name: 'ITC', logo: '/partners/itc.webp', w: 76, h: 56 },
 ];
