@@ -381,7 +381,7 @@ const workPhoto = (file: string, caption: string): SvcPhoto => {
   const w = WORK.find((x) => x.src === `/work/${file}.webp`)!;
   return { src: w.src, w: w.w, h: w.h, caption };
 };
-export const SERVICE_PHOTOS: Record<string, { hero: SvcPhoto; projects?: [SvcPhoto, SvcPhoto] }> = {
+export const SERVICE_PHOTOS: Record<string, { hero: SvcPhoto; projects?: SvcPhoto[] }> = {
   'av-video-conferencing': {
     hero: workPhoto('executive-boardroom', 'Executive boardroom'),
     projects: [workPhoto('training-room', 'Training room'), workPhoto('meeting-room', 'Meeting room')],
@@ -392,6 +392,7 @@ export const SERVICE_PHOTOS: Record<string, { hero: SvcPhoto; projects?: [SvcPho
   },
   'cctv-surveillance': {
     hero: { src: '/work/cctv-entrance.webp', w: 1672, h: 941, caption: 'CCTV at an office entrance and gate' },
+    projects: [{ src: '/work/cctv-reception.webp', w: 1672, h: 941, caption: 'Dome camera and live view at reception' }],
   },
   'vivanet-care': {
     hero: { src: '/care-engineer.webp', w: 1077, h: 808, caption: 'Vivanet engineer on a room check' },

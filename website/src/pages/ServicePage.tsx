@@ -56,14 +56,11 @@ export default function ServicePage({ service: s }: { service: Service }) {
           <h2>How a project runs</h2>
           <Steps />
           <div className="two">
-            {ph?.projects ? (
-              ph.projects.map((p) => <ShowPhoto key={p.src} {...p} />)
-            ) : (
-              <>
-                <Photo label={`recent ${s.name.toLowerCase()} project`} />
-                <Photo label="second project" />
-              </>
-            )}
+            {(ph?.projects ?? []).slice(0, 2).map((p) => (
+              <ShowPhoto key={p.src} {...p} />
+            ))}
+            {(ph?.projects?.length ?? 0) < 1 && <Photo label={`recent ${s.name.toLowerCase()} project`} />}
+            {(ph?.projects?.length ?? 0) < 2 && <Photo label="second project" />}
           </div>
         </div>
       </section>
