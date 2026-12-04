@@ -251,7 +251,7 @@ export const SERVICES: Service[] = [
         "body": "Updates, fixes and hosting after launch."
       }
     ],
-    "note": "[Add one or two real software projects here.]",
+    "note": "We build systems around how your organisation works. Our own platform, LearnReach, is below.",
     "related": [
       "unified-communications",
       "av-video-conferencing",
@@ -397,6 +397,10 @@ export const SERVICE_PHOTOS: Record<string, { hero: SvcPhoto; projects?: SvcPhot
       { src: '/work/cctv-corridor.webp', w: 1478, h: 853, caption: 'Live camera view of a production corridor' },
     ],
   },
+  'software-digital': {
+    hero: { src: '/software/learnreach/lesson-picture.webp', w: 1280, h: 800, caption: 'LearnReach: a lesson on the classroom screen' },
+    projects: [],
+  },
   'vivanet-care': {
     hero: { src: '/care-engineer.webp', w: 1077, h: 808, caption: 'Vivanet engineer on a room check' },
     projects: [workPhoto('video-wall', '3 × 2 video wall'), workPhoto('teams-room-display', 'Teams Room display')],
@@ -413,4 +417,44 @@ export const PARTNERS: { name: string; logo?: string; w?: number; h?: number }[]
   { name: 'Hikvision', logo: '/partners/hikvision.webp', w: 180, h: 25 },
   { name: 'Barco', logo: '/partners/barco.webp', w: 139, h: 44 },
   { name: 'ITC', logo: '/partners/itc.webp', w: 76, h: 56 },
+];
+
+/** Software we have built. Add more products to this list; each gets its own showcase on the Software page. */
+export type SoftwareProduct = {
+  name: string;
+  tagline: string;
+  intro: string;
+  chips: string[];
+  screens: { src: string; label: string }[];
+  phone?: string;
+  features: { title: string; body: string }[];
+  demo?: string;
+  note?: string;
+};
+export const SOFTWARE: SoftwareProduct[] = [
+  {
+    name: 'LearnReach',
+    tagline: 'Offline-first, audio-visual learning and wellbeing platform',
+    intro:
+      'LearnReach brings lessons and essential health information to adolescent girls in underserved communities. It works offline or on a weak connection and runs on solar-powered TVs, projectors and radios, so a teacher can run a full girls\' club session anywhere.',
+    chips: ['Grades 1–6', 'English & Kiswahili', 'Works offline', 'Open source (MIT)'],
+    screens: [
+      { src: '/software/learnreach/lesson-picture.webp', label: 'Classroom screen' },
+      { src: '/software/learnreach/portal-class.webp', label: 'My class' },
+      { src: '/software/learnreach/module-journey.webp', label: 'Term journey' },
+      { src: '/software/learnreach/gradebook-open.webp', label: 'Gradebook' },
+      { src: '/software/learnreach/dashboard.webp', label: 'Programme dashboard' },
+    ],
+    phone: '/software/learnreach/portal-mobile.webp',
+    features: [
+      { title: 'Audio-visual lessons', body: 'Every lesson becomes narrated, full-screen slides for a TV or projector, with a Listen button for radio, in English and Kiswahili.' },
+      { title: 'Works offline', body: 'The portal opens without internet, saves on the device and uploads changes when the connection comes back.' },
+      { title: 'Five subjects, Grades 1–6', body: 'Maths, English, Kiswahili and Science on the CBC levels, plus Life Skills, with lessons matched to each girl\'s class.' },
+      { title: 'Exams and report cards', body: 'End-of-term exams on a tablet (marked automatically) or on paper, feeding a report card per term with PDF and CSV downloads.' },
+      { title: 'Teacher analytics', body: 'Attendance by week, subject results, girls who need attention and questions to reteach.' },
+      { title: 'Girls\' wellbeing', body: 'Menstrual health, mental wellbeing and personal safety, never graded, with reproductive health for girls aged 15 and over.' },
+    ],
+    demo: 'https://hellenalianya-code.github.io/learn/',
+    note: 'The live demo uses sample learners and figures.',
+  },
 ];

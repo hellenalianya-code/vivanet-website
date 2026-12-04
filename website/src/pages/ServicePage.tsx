@@ -2,6 +2,7 @@ import { Link } from '../router';
 import { COMPANY, SERVICE_PHOTOS, type Service } from '../content';
 import { Check, CtaBand, Photo, ShowPhoto, Steps } from '../components/Blocks';
 import ServiceSwitcher, { ServicePager } from '../components/ServiceSwitcher';
+import SoftwareShowcase from '../components/SoftwareShowcase';
 
 export default function ServicePage({ service: s }: { service: Service }) {
   const ph = SERVICE_PHOTOS[s.slug];
@@ -51,10 +52,13 @@ export default function ServicePage({ service: s }: { service: Service }) {
         </div>
       </section>
 
+      {s.slug === 'software-digital' && <SoftwareShowcase />}
+
       <section className="band">
         <div className="wrap" style={{ paddingTop: 88, paddingBottom: 88 }}>
           <h2>How a project runs</h2>
           <Steps />
+          {!(ph?.projects && ph.projects.length === 0) && (
           <div className="two">
             {(ph?.projects ?? []).slice(0, 2).map((p) => (
               <ShowPhoto key={p.src} {...p} />
@@ -62,6 +66,7 @@ export default function ServicePage({ service: s }: { service: Service }) {
             {(ph?.projects?.length ?? 0) < 1 && <Photo label={`recent ${s.name.toLowerCase()} project`} />}
             {(ph?.projects?.length ?? 0) < 2 && <Photo label="second project" />}
           </div>
+          )}
         </div>
       </section>
 
