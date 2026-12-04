@@ -56,7 +56,7 @@ export default function ServicePage({ service: s }: { service: Service }) {
           <h2>How a project runs</h2>
           <Steps />
           <div className="two">
-            {ph ? (
+            {ph?.projects ? (
               ph.projects.map((p) => <ShowPhoto key={p.src} {...p} />)
             ) : (
               <>
