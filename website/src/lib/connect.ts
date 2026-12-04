@@ -120,3 +120,34 @@ export async function submitLead(lead: LeadInput) {
   });
   if (!res.ok) throw new Error(`Could not save (${res.status})`);
 }
+
+/**
+ * Email alert for a new request, sent to the company inbox through FormSubmit (free, no keys).
+ * The first alert sends FormSubmit's one-time "activate" email to that inbox; after it is
+ * clicked, every request arrives as an email. Failures are ignored: the request is already
+ * saved in the admin.
+ */
+export async function emailAlert(to: string, lead: LeadInput) {
+  try {
+    await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        _subject: `New website request: ${lead.service || 'site survey'} (${lead.name})`,
+        _template: 'table',
+        _captcha: 'false',
+        _replyto: lead.email,
+        Name: lead.name,
+        Organisation: lead.organisation || '-',
+        Email: lead.email,
+        Phone: lead.phone || '-',
+        Service: lead.service || '-',
+        Message: lead.message || '-',
+        'Also saved in': 'Admin dashboard > Leads (vivanetsolutions.co.ke/admin/)',
+      }),
+    });
+  } catch {
+    /* ignore */
+  }
+}

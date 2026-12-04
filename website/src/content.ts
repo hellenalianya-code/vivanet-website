@@ -18,7 +18,7 @@ export const COMPANY = {
   phoneHref: 'tel:+254769404537',
   /** WhatsApp chat with a greeting already typed (wa.me works on phones and WhatsApp Web). */
   whatsapp: `https://wa.me/254769404537?text=${encodeURIComponent('Hello Vivanet, I found you on your website and would like to ask about ')}`,
-  email: 'hellenalianya@gmail.com',
+  email: 'info@vivanetsolutions.com',
   instagram: 'https://www.instagram.com/vivanetsolutions/',
   platforms: 'Microsoft Teams · Zoom · Google Meet · Webex',
   /** Google Maps: Vivanet's own business listing (Third Floor, Madonna House, Westlands Rd). */
@@ -374,3 +374,24 @@ export const WORK: { src: string; w: number; h: number; group: (typeof WORK_GROU
   { src: '/work/video-bar-display.webp', w: 1280, h: 960, group: 'Teams Rooms', tag: 'Microsoft Teams Room', title: 'Video bar and display', line: 'Camera, microphones and speakers in one bar above the screen.' },
   { src: '/work/wall-display.webp', w: 1280, h: 960, group: 'Video walls & displays', tag: 'Displays', title: 'Wall-mounted display', line: 'A clean wall install with a video bar for calls.' },
 ];
+
+/** Real photos for service pages: a hero photo and two project photos. Pages not listed keep their placeholders. */
+type SvcPhoto = { src: string; w: number; h: number; caption: string };
+const workPhoto = (file: string, caption: string): SvcPhoto => {
+  const w = WORK.find((x) => x.src === `/work/${file}.webp`)!;
+  return { src: w.src, w: w.w, h: w.h, caption };
+};
+export const SERVICE_PHOTOS: Record<string, { hero: SvcPhoto; projects: [SvcPhoto, SvcPhoto] }> = {
+  'av-video-conferencing': {
+    hero: workPhoto('executive-boardroom', 'Executive boardroom'),
+    projects: [workPhoto('training-room', 'Training room'), workPhoto('meeting-room', 'Meeting room')],
+  },
+  'unified-communications': {
+    hero: workPhoto('teams-room-feature-wall', 'Microsoft Teams Room'),
+    projects: [workPhoto('video-bar-display', 'Video bar and display'), workPhoto('boardroom-table', 'Teams Room touch controller')],
+  },
+  'vivanet-care': {
+    hero: { src: '/care-engineer.webp', w: 1077, h: 808, caption: 'Vivanet engineer on a room check' },
+    projects: [workPhoto('video-wall', '3 × 2 video wall'), workPhoto('teams-room-display', 'Teams Room display')],
+  },
+};

@@ -11,6 +11,17 @@ export function Photo({ label, className = 'photo', style }: { label: string; cl
   );
 }
 
+/** A real photo shown whole (never cropped) on a soft blurred copy of itself, with a caption chip. */
+export function ShowPhoto({ src, w, h, caption, eager = false, style }: { src: string; w: number; h: number; caption: string; eager?: boolean; style?: CSSProperties }) {
+  return (
+    <figure className="sp" style={style}>
+      <img className="sp-bg" src={src} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} />
+      <img className="sp-img" src={src} width={w} height={h} alt={caption} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
 export function CtaBand({ title, body, button = 'Book a free site survey', id }: { title: string; body: string; button?: string; id?: string }) {
   return (
     <section className="wrap" id={id} style={{ paddingBottom: 96 }}>

@@ -2,11 +2,11 @@ import { useState, type FormEvent } from 'react';
 import { COMPANY, SERVICES } from '../content';
 import { MapFrame } from '../components/FindUs';
 import PhoneActions from '../components/PhoneActions';
-import { connected, submitLead } from '../lib/connect';
+import { connected, emailAlert, submitLead } from '../lib/connect';
 
 /**
  * Site-survey request form. When the admin is connected (Supabase keys set), a request is saved
- * straight into the admin's Leads inbox. Otherwise, or if saving fails, it opens the visitor's
+ * straight into the admin's Leads inbox and an email alert goes to the company inbox. Otherwise, or if saving fails, it opens the visitor's
  * email app with the details filled in, so no request is ever lost.
  */
 export default function Contact() {
@@ -28,7 +28,9 @@ export default function Contact() {
 
     setState('sending');
     try {
-      await submitLead({ name: v('name'), organisation: v('org'), email: v('email'), phone: v('phone'), service: v('service'), message: v('message') });
+      const lead = { name: v('name'), organisation: v('org'), email: v('email'), phone: v('phone'), service: v('service'), message: v('message') };
+      await submitLead(lead);
+      void emailAlert(COMPANY.email, lead);
       form.reset();
       setState('saved');
     } catch {

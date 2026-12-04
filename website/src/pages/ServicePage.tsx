@@ -1,9 +1,10 @@
 import { Link } from '../router';
-import { COMPANY, type Service } from '../content';
-import { Check, CtaBand, Photo, Steps } from '../components/Blocks';
+import { COMPANY, SERVICE_PHOTOS, type Service } from '../content';
+import { Check, CtaBand, Photo, ShowPhoto, Steps } from '../components/Blocks';
 import ServiceSwitcher, { ServicePager } from '../components/ServiceSwitcher';
 
 export default function ServicePage({ service: s }: { service: Service }) {
+  const ph = SERVICE_PHOTOS[s.slug];
   return (
     <>
       <ServiceSwitcher current={s} />
@@ -29,7 +30,7 @@ export default function ServicePage({ service: s }: { service: Service }) {
             </a>
           </div>
         </div>
-        <Photo label={s.photo} style={{ minHeight: 440 }} />
+        {ph ? <ShowPhoto {...ph.hero} eager style={{ minHeight: 440 }} /> : <Photo label={s.photo} style={{ minHeight: 440 }} />}
       </section>
 
       <section className="wrap" style={{ paddingTop: 56, paddingBottom: 96 }}>
@@ -55,8 +56,14 @@ export default function ServicePage({ service: s }: { service: Service }) {
           <h2>How a project runs</h2>
           <Steps />
           <div className="two">
-            <Photo label={`recent ${s.name.toLowerCase()} project`} />
-            <Photo label="second project" />
+            {ph ? (
+              ph.projects.map((p) => <ShowPhoto key={p.src} {...p} />)
+            ) : (
+              <>
+                <Photo label={`recent ${s.name.toLowerCase()} project`} />
+                <Photo label="second project" />
+              </>
+            )}
           </div>
         </div>
       </section>

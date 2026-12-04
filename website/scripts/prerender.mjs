@@ -11,9 +11,15 @@ const { render, ROUTES } = await import(pathToFileURL(join(root, 'dist-ssr', 'en
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
+const SITE_URL = 'https://vivanetsolutions.co.ke';
 const page = (path) => {
   const { html, meta } = render(path);
+  const url = SITE_URL + (path === '/' || path.startsWith('/__') ? '/' : path + '/');
   return template
+    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`)
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`)
+    .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(meta.title)}">`)
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(meta.description)}">`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(meta.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(meta.description)}">`)
     .replace('<!--app-->', html);
