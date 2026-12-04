@@ -435,3 +435,4 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 [data-theme=dark] .pt-card{background:#fff;border-color:#fff}
 [data-theme=dark] .pt-card .pt-label{color:#475569}
 @media (max-width:900px){.pt-logo{height:52px}}
+.theme button{display:grid;place-items:center;min-width:36px;padding-left:9px!important;padding-right:9px!important}
