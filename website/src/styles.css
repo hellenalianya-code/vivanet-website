@@ -403,3 +403,19 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 /* tablets and small laptops: logo + buttons on the first row, menu on a tidy second row */
 @media (min-width:761px) and (max-width:1180px){.site-header .wrap{display:grid;grid-template-columns:1fr auto;gap:10px 16px;padding-top:14px;padding-bottom:12px}.site-header .actions{grid-column:2;grid-row:1}.site-header .nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap;gap:24px}.nav a{white-space:nowrap}}
 .logo{white-space:nowrap}
+/* brand logo (images cut from the Vivanet Solutions logo) */
+.logo{display:inline-flex;align-items:center}
+.brand{display:inline-flex;align-items:center;gap:10px;line-height:0}
+.brand img{display:block;height:auto}
+.brand-mark{height:38px!important;width:auto!important}
+.brand-words{display:flex;flex-direction:column;gap:7px}
+.brand-name{height:20px!important;width:auto!important}
+.brand-tag{height:11px!important;width:auto!important}
+.brand-full .brand-mark{height:62px!important}
+.brand-full .brand-name{height:23px!important}
+.brand-full{gap:12px}
+.on-dark{display:none!important}
+[data-theme=dark] .on-dark{display:block!important}
+[data-theme=dark] .on-light{display:none!important}
+@media (max-width:760px){.brand-mark{height:32px!important}.brand-name{height:17px!important}}
+[data-theme=dark] .brand-mark{filter:brightness(1.75) saturate(1.05)}

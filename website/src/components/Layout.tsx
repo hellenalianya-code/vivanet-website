@@ -33,11 +33,22 @@ function SectionNav() {
   );
 }
 
-export function Logo() {
+/** Vivanet Solutions logo (mark + name; the footer adds the tagline). Light/dark versions of the name swap with the theme. */
+export function Logo({ tagline = false }: { tagline?: boolean }) {
   return (
-    <>
-      Vivanet Solutions<span>.</span>
-    </>
+    <span className={'brand' + (tagline ? ' brand-full' : '')}>
+      <img className="brand-mark" src="/brand/mark.webp" width={119} height={141} alt="" />
+      <span className="brand-words">
+        <img className="brand-name on-light" src="/brand/name.webp" width={398} height={38} alt="Vivanet Solutions" />
+        <img className="brand-name on-dark" src="/brand/name-dark.webp" width={398} height={38} alt="" aria-hidden="true" />
+        {tagline && (
+          <>
+            <img className="brand-tag on-light" src="/brand/tag.webp" width={269} height={18} alt="Delivering global solutions locally" />
+            <img className="brand-tag on-dark" src="/brand/tag-dark.webp" width={269} height={18} alt="" aria-hidden="true" />
+          </>
+        )}
+      </span>
+    </span>
   );
 }
 
@@ -86,10 +97,8 @@ function Footer() {
       <div className="wrap">
         <div className="grid">
           <div>
-            <span className="logo">
-              <Logo />
-            </span>
-            <p style={{ marginTop: 8 }}>Audiovisual supply, installation and integration in Nairobi since {COMPANY.since}.</p>
+            <Logo tagline />
+            <p style={{ marginTop: 14 }}>Audiovisual supply, installation and integration in Nairobi since {COMPANY.since}.</p>
           </div>
           <div>
             <strong>Services</strong>
