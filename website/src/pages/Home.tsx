@@ -1,5 +1,5 @@
 import { Link } from '../router';
-import { SERVICES } from '../content';
+import { SERVICES, PARTNERS } from '../content';
 import Showcase from '../components/Showcase';
 import { CtaBand } from '../components/Blocks';
 import FindUs from '../components/FindUs';
@@ -63,6 +63,22 @@ export default function Home() {
           </div>
           <WorkGallery />
         </div>
+      </section>
+
+      <section className="wrap block" id="partners">
+        <div className="pt-head">
+          <p className="eyebrow">OUR PARTNERS</p>
+          <h2 style={{ marginTop: 10 }}>Brands we supply, install and support</h2>
+          <p className="muted">We work with leading manufacturers, so you get genuine equipment, proper warranties and support after installation.</p>
+        </div>
+        <ul className="pt-grid">
+          {PARTNERS.map((p) => (
+            <li key={p.name} className="pt-card">
+              {p.logo ? <img src={p.logo} alt={p.name} loading="lazy" /> : <span className="pt-name">{p.name}</span>}
+              <span className="pt-what">{p.what}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="care-hero" id="care">

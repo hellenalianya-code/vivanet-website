@@ -399,3 +399,15 @@ export const SERVICE_PHOTOS: Record<string, { hero: SvcPhoto; projects?: SvcPhot
     projects: [workPhoto('video-wall', '3 × 2 video wall'), workPhoto('teams-room-display', 'Teams Room display')],
   },
 };
+
+/** Technology partners. Add `logo: '/partners/<file>.svg'` (official file from the brand's partner portal) to show the logo instead of the name. */
+export const PARTNERS: { name: string; what: string; logo?: string }[] = [
+  { name: 'HP', what: 'Computers & displays' },
+  { name: 'Logitech', what: 'Video conferencing' },
+  { name: 'Specktron', what: 'Interactive displays' },
+  { name: 'Yealink', what: 'Video & voice' },
+  { name: 'Poly', what: 'Video & audio' },
+  { name: 'Hikvision', what: 'CCTV & security' },
+  { name: 'Barco', what: 'ClickShare & visualisation' },
+  { name: 'ITC', what: 'Conference & PA audio' },
+];
