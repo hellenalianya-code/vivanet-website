@@ -392,7 +392,10 @@ export const SERVICE_PHOTOS: Record<string, { hero: SvcPhoto; projects?: SvcPhot
   },
   'cctv-surveillance': {
     hero: { src: '/work/cctv-entrance.webp', w: 1672, h: 941, caption: 'CCTV at an office entrance and gate' },
-    projects: [{ src: '/work/cctv-reception.webp', w: 1672, h: 941, caption: 'Dome camera and live view at reception' }],
+    projects: [
+      { src: '/work/cctv-reception.webp', w: 1672, h: 941, caption: 'Dome camera and live view at reception' },
+      { src: '/work/cctv-corridor.webp', w: 1478, h: 853, caption: 'Live camera view of a production corridor' },
+    ],
   },
   'vivanet-care': {
     hero: { src: '/care-engineer.webp', w: 1077, h: 808, caption: 'Vivanet engineer on a room check' },
