@@ -459,3 +459,10 @@ html[data-nav=back]::view-transition-new(root){animation-name:vt-in-back}
 .sw-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .sw-features{margin-top:30px}
 @media (max-width:900px){.sw-product{padding:20px;border-radius:20px}.sw-top{grid-template-columns:1fr;gap:28px}.sw-devices{order:-1;padding-right:36px}.sw-tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.sw-tabs button{white-space:nowrap}.sw-phone{min-width:84px;border-width:4px;border-radius:14px}}
+/* What we do: LearnReach scene (software) */
+.lr-s{opacity:0;animation:lr-fade 9s linear infinite}
+.lr-s1{animation-delay:0s}.lr-s2{animation-delay:3s}.lr-s3{animation-delay:6s}
+@keyframes lr-fade{0%{opacity:0}4%{opacity:1}33%{opacity:1}37%{opacity:0}100%{opacity:0}}
+.lr-dot{animation:cs-blink 2s ease-in-out infinite}
+@keyframes cs-blink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.lr-s{animation:none}.lr-s1{opacity:1}.lr-dot{animation:none}}
