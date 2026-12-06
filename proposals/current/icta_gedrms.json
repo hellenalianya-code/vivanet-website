@@ -1,0 +1,103 @@
+{
+ "tender_id": "beb03521d59a50a8",
+ "research_date": "2026-12-06",
+ "short_name": "ICTA_GEDRMS",
+ "fit": "Strong",
+ "summary": "World Bank-funded (KDEAP) Government Electronic Document and Records Management System (GEDRMS) and digitisation of manual records, in 6 lots. Systems, records digitisation and data migration fit Vivanet's software and digital-transformation work. Closes 12 Jan 2027; reference, lots and bid security still to be confirmed from the notice.",
+ "buyer": "ICT Authority (Kenya Digital Economy Acceleration Project)",
+ "title": "Government Electronic Document and Records Management System (GEDRMS) and digitisation of manual records, in 6 lots",
+ "doc_title": "Technical Proposal",
+ "reference": "[KE-ICTA-... confirm from the specific procurement notice]",
+ "posted": "[not confirmed]",
+ "closes": "12 Jan 2027 [confirm time]",
+ "submission_short": "As set out in the RFP [confirm whether physical or electronic; other current KDEAP RFPs require physical delivery to Telposta Towers]",
+ "why_bid": "It combines a records-management system build with digitisation and data migration, the core of digital transformation work. Bidding only for the lots Vivanet can deliver keeps the scale manageable, and records centres often also need scanning rooms, training rooms and support that Vivanet Care can provide.",
+ "submission": [
+  "Download the specific procurement notice and RFP for GEDRMS from icta.go.ke/tenders (also advertised on gaa.go.ke). [Confirm the reference number and lot list.]",
+  "Deadline **12 January 2027** [confirm the time; other KDEAP RFPs close at 10:00 AM EAT].",
+  "World Bank Procurement Regulations for IPF Borrowers apply to KDEAP tenders. Check whether this RFP has a pre-proposal conference and the last date for clarification requests [confirm].",
+  "The related KDEAP IGRP RFP (KE-ICTA-571739-NC-RFP) does not allow electronic submission and needs physical delivery to the 12th Floor, Telposta Towers. [Confirm whether GEDRMS uses the same rule.]",
+  "Enquiries: procurement@ict.go.ke (Deputy Director, Supply Chain Management) [confirm for this RFP]."
+ ],
+ "fees": [
+  "Proposal security per lot: [confirm amount in the RFP]. For comparison, IGRP lots need KES 7M to 12M, so budget for a bank guarantee early.",
+  "Women Enterprise Fund bid-bond loans may help if the security is within its limits."
+ ],
+ "decisions": [
+  "Which of the 6 lots to bid for (digitisation and records lots versus the core EDRMS platform).",
+  "Bid alone or in a joint venture with an EDRMS platform vendor; World Bank RFPs allow JVs [confirm the maximum members and lead-partner rules].",
+  "Turnover and experience thresholds per lot [confirm in Section III] — do we meet them alone?",
+  "Key staff: project manager, records management specialist, solution architect, digitisation supervisor."
+ ],
+ "documents": [
+  "Certificate of incorporation and CR12",
+  "KRA PIN and valid tax compliance certificate",
+  "RFP forms (technical proposal forms, CVs, work plan, methodology)",
+  "Proposal security for each lot (bank guarantee)",
+  "Audited accounts for the years the RFP asks for",
+  "References and completion certificates for similar records, EDRMS or digitisation projects",
+  "OEM or manufacturer authorisation (for software platform and scanners)",
+  "Joint venture agreement or letter of intent (if bidding with a partner)",
+  "Debarment and conflict-of-interest declarations"
+ ],
+ "rules": [
+  "World Bank sanctions and conflict-of-interest rules apply; firms debarred by the Bank are not eligible.",
+  "Late proposals are rejected. [Confirm other rules in the ITP.]"
+ ],
+ "sources": [
+  "gaa.go.ke all-tenders listing: ICTA (KDEAP) specific procurement notice for GEDRMS and digitisation of manual records in six lots, closing 12 Jan 2027",
+  "icta.go.ke/tenders; tenders.go.ke (KDEAP IGRP RFP KE-ICTA-571739-NC-RFP for submission rules and contacts)"
+ ],
+ "addressee": "Deputy Director, Supply Chain Management",
+ "buyer_address": "ICT Authority, Telposta Towers, 12th Floor, Kenyatta Avenue, P.O. Box 27150-00100, Nairobi",
+ "re_line": "Request for Proposals: Government Electronic Document and Records Management System (GEDRMS) and Digitisation of Manual Records [Lot numbers]",
+ "understanding": "The ICT Authority, under the World Bank-funded Kenya Digital Economy Acceleration Project, wants to give government a single electronic document and records management system and to convert manual paper records into searchable digital records. We understand the work covers the system itself, scanning and indexing of existing files, migration of the digital records into the new system, integration with existing government platforms, training of records officers, and support after go-live. [Confirm the exact scope of each lot from the RFP.]",
+ "categories": [
+  {
+   "name": "[Lot: EDRMS platform supply, configuration and integration]",
+   "scope": "Supply or configure the EDRMS platform, design file plans and retention schedules with the records teams, set up workflows and access controls, and integrate with other government systems through APIs.",
+   "approach": "Start with a records survey in pilot ministries, configure in short cycles that users test, then roll out ministry by ministry with training and a help desk."
+  },
+  {
+   "name": "[Lot: Digitisation of manual records]",
+   "scope": "Prepare, scan, index and quality-check paper records; capture metadata; load images and metadata into the EDRMS; return or archive the paper as agreed.",
+   "approach": "Set up secure scanning stations on site, use double-check quality control on a sample of every batch, and report progress daily against agreed volumes."
+  },
+  {
+   "name": "[Lot: Training, change management and support]",
+   "scope": "Train records officers and users, run train-the-trainer sessions, provide user guides and a support desk, and deliver hybrid training rooms where needed.",
+   "approach": "Combine classroom and virtual sessions; Vivanet can equip training rooms with cameras, displays and conferencing so sessions reach county and regional offices."
+  }
+ ],
+ "experience": [
+  [
+   "Company A [public body]",
+   "Document management system and workflow automation",
+   "EDRMS",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "Company B",
+   "Scanning and indexing of [number] files with metadata capture",
+   "Digitisation",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "Company C",
+   "Custom management information system with API integrations",
+   "Integration",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "Company D",
+   "Hybrid training rooms with video conferencing",
+   "Training",
+   "[year]",
+   "[value]"
+  ]
+ ],
+ "price_note": "Use the RFP's financial proposal forms. World Bank two-envelope RFPs keep the financial proposal sealed separately from the technical proposal [confirm for this RFP]."
+}

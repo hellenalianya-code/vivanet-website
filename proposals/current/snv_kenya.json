@@ -1,0 +1,90 @@
+{
+ "tender_id": "7ad031d95502d13f",
+ "research_date": "2026-12-06",
+ "short_name": "SNV_Kenya",
+ "fit": "Good",
+ "summary": "SNV Kenya (international NGO) is prequalifying suppliers for 2027–2028. Goods categories include ICT equipment (2), IT equipment and accessories supply and maintenance (3) and electronic appliances (4); services categories are behind TenderSure. KES 3,000 per category. Closes 11 Dec 2026, 10 PM — only 5 days, so decide on Monday.",
+ "buyer": "SNV Kenya",
+ "title": "Supplier Prequalification 2027/2028",
+ "doc_title": "Application for Supplier Prequalification 2027–2028",
+ "reference": "[No reference given in the public notice]",
+ "posted": "25 Nov 2026",
+ "closes": "11 Dec 2026, 10:00 PM EAT",
+ "submission_short": "Online via TenderSure (tendersure.africa → Open Bids) [confirm on the notice]",
+ "why_bid": "SNV runs donor-funded programmes across Kenya with offices, training and workshops that need ICT equipment, meeting-room AV and support. A two-year supplier listing gives Vivanet repeat RFQs from an NGO that pays in line with donor rules.",
+ "submission": [
+  "The public listing names **TenderSure** as the route for the category fee; the full submission instructions are members-only. [Confirm on tendersure.africa → Open Bids that the whole application is online.]",
+  "Goods categories visible in the notice: **2** Supply of ICT equipment (laptops, computers); **3** Supply and maintenance of photocopiers, printers, scanners, cameras, IT accessories and equipment; **4** Supply and maintenance of electronic appliances and accessories. [Check the services list on TenderSure for software, website, CCTV, event AV or conferencing categories.]",
+  "Deadline **11 December 2026, 10:00 PM EAT**. Aim to submit by **10 December**.",
+  "TenderSure help: help@tendersure.africa | +254 709 557 000 [confirm these are still current]."
+ ],
+ "fees": [
+  "KES 3,000 per category, paid through TenderSure (per the notice description).",
+  "Core plan (2, 3, 4): KES 9,000. Add any services categories that fit (software, AV, CCTV, events) at KES 3,000 each."
+ ],
+ "decisions": [
+  "Which categories: 2, 3 and 4 at minimum; add services categories only where we have real references.",
+  "Which NGO or donor-funded clients to cite first, with referee contacts.",
+  "Who signs (a director) and who is SNV's contact person."
+ ],
+ "documents_note": "The public listing does not show SNV's document list; TenderSure shows it per category. Prepare these as clear PDF scans:",
+ "rules": [
+  "Follow the instructions on TenderSure exactly; late or off-portal submissions are usually rejected. [Confirm SNV's rules on the portal.]",
+  "Prequalification does not guarantee business. [Confirm wording.]"
+ ],
+ "sources": [
+  "tenderyetu.com — SNV Kenya Tender for Supplier Prequalification Notice 2027/2028 (posted 25 Nov 2026)"
+ ],
+ "addressee": "Procurement Manager",
+ "buyer_address": "SNV Kenya, Nairobi [confirm address]",
+ "re_line": "Supplier Prequalification 2027/2028: application by Vivanet Solutions Limited",
+ "cover_intro": "We refer to your Supplier Prequalification Notice 2027/2028. Vivanet Solutions Limited is pleased to apply for prequalification in the following categories:",
+ "why_us": "We are a women-led Nairobi company that has supplied, installed and supported ICT and audiovisual systems since 2013. For an NGO, we keep things simple: clear quotations, equipment that is configured and ready to use on delivery, and one support line under our Vivanet Care programme.",
+ "understanding": "SNV wants a pool of pre-approved suppliers it can invite to quote for goods and services during 2027 and 2028. For the ICT and electronics categories this means reliable supply of laptops, computers, printers, cameras and accessories, correctly configured, delivered on time to SNV offices and project sites, and maintained afterwards.",
+ "categories": [
+  {
+   "name": "Category 2: Supply of ICT Equipment (laptops, computers)",
+   "scope": "Laptops, desktops, monitors and accessories from authorised channels, imaged and set up with Microsoft 365 and security software, delivered with warranty documentation.",
+   "brands": "[HP, Dell, Lenovo, as applicable]"
+  },
+  {
+   "name": "Category 3: Supply and Maintenance of Photocopiers, Printers, Scanners, Cameras, IT Accessories and Equipment",
+   "scope": "Printers, scanners, cameras (including meeting-room and conference cameras), networking accessories and UPS units, with preventive maintenance visits and repairs.",
+   "brands": "[HP, Epson, Canon, Logitech, as applicable]"
+  },
+  {
+   "name": "Category 4: Supply and Maintenance of Electronic Appliances and Accessories",
+   "scope": "Displays and TVs for meeting rooms, projectors, sound and conference speakerphones, and their installation and maintenance. [Confirm that SNV's category 4 covers these items.]"
+  },
+  {
+   "name": "[Services category for software, website, CCTV or event AV — add if listed on TenderSure]",
+   "scope": "[Fill in only if SNV's services list includes a matching category.]"
+  }
+ ],
+ "experience": [
+  [
+   "Company A [NGO / donor programme]",
+   "Laptops and accessories for project staff, imaged and delivered",
+   "2",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "Company B",
+   "Printers, scanners and UPS supply with maintenance contract",
+   "3",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "Company C",
+   "Meeting-room displays and speakerphones installed in field offices",
+   "4",
+   "[year]",
+   "[value]"
+  ]
+ ],
+ "extra_declarations": [
+  "We accept that prequalification does not guarantee business."
+ ]
+}

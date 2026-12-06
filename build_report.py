@@ -10,7 +10,7 @@ import os
 from datetime import date
 
 # Update RESEARCH_DATE whenever the opportunities below are refreshed.
-RESEARCH_DATE = os.environ.get("RESEARCH_DATE", "30 November 2026")
+RESEARCH_DATE = os.environ.get("RESEARCH_DATE", "6 December 2026")
 GENERATED = date.today().strftime("%d %B %Y").lstrip("0")
 OUTPUT = "Vivanet_Funding_and_Tenders_Report.pdf"
 
@@ -164,15 +164,17 @@ s.append(P(
     "audiovisual (AV) tenders. Most of the funding currently on offer in Kenya targets "
     "startups, climate or agriculture, so the strongest openings for an established "
     "integrator are women-led programmes and supplier contracts paid for by donors, the UN "
-    "and government. Deadlines come from public notices and should be confirmed with the "
+    "and government. This week's new openings are mostly in software and security systems "
+    "(Kenya Power, KenGen, EACC and several NGO supplier lists). Deadlines come from public notices and should be confirmed with the "
     "buyer or funder before you apply."))
 
 s.append(callout(
-    "Act today: Jhpiego Kenya supplier tender closes 30 Nov 2026 at 5:00 PM",
-    "This one notice covers AV and video conferencing (NAI-A13), CCTV (NAI-A8), IT equipment "
-    "and software licences (NAI-A14) and event management (NAI-A3). The contract runs "
-    "1 Jan 2027 to 31 Dec 2028. The public listing does not give submission details, so "
-    "contact Jhpiego Kenya procurement directly this morning. See Section 4."))
+    "Act Monday: Kenya Power security systems maintenance, mandatory pre-bid 8 Dec, 9:00 AM",
+    "Tender KP1/9A.2/OT/042/SS/26-27 is a two-year service and maintenance contract for "
+    "electronic security systems (CCTV and related) in the Northeastern and Mt. Kenya regions. "
+    "The pre-bid meeting at Stima Plaza Auditorium on Tuesday 8 Dec, 9:00 to 10:00 AM is "
+    "mandatory, and bids close Thursday 10 Dec at 10:00 AM. Download the documents from "
+    "kplc.co.ke today. See Section 4."))
 s.append(Spacer(1, 6))
 
 # ---------------- Section 1
@@ -205,7 +207,7 @@ s.append(table(
         ["Kenya Catalytic Jobs Fund: Scaling Innovative Tech and Digital Startups",
          "UK FCDO",
          "GBP 5,000 to 25,000 grants plus technical assistance",
-         "Apply by 2 Dec 2026 for first review; call stays open to 18 Dec 2026",
+         "18 Dec 2026 (the 2 Dec first-review date has passed)",
          "<b>Moderate.</b> Open to Kenyan-registered tech businesses that create jobs. Pitch a "
          "Vivanet software or Vivanet Care product that can scale and hire young people."],
         ["Africa Tech Summit Nairobi Investment Showcase",
@@ -316,6 +318,29 @@ s.append(table(
          "licences and HA firewalls in the same notice",
          ("not confirmed", "8 Dec 2026, 2:00 PM (others to 10 Dec)"),
          "<b>Good:</b> M365/Teams licensing fits the unified communications offer."],
+        ["Ethics and Anti-Corruption Commission (EACC)",
+         "Intelligent Case Management System (ICMS), 2 lots: investigations and chain of "
+         "custody modules (EACC/183/RFP/0081/2026-27); core and reporting modules "
+         "(EACC/183/RFP/0082/2026-27). Extended EOI",
+         ("10 Nov 2026", "<b>9 Dec 2026</b> (new closing date)"),
+         "<b>Strong:</b> custom software build. Submit on the e-GP portal; queries to "
+         "supply-chain@integrity.go.ke."],
+        ["Kenya Power",
+         "Air-gapped backup solution (KP1/9A.2/OT/044/ICT/26-27) and cyber security devices "
+         "(KP1/9A.2/OT/045/ICT/26-27)",
+         ("4 Dec 2026", "18 Dec 2026, 10:00 AM (devices 10:30 AM)"),
+         "<b>Possible:</b> supply and integration with an OEM partner. Documents on kplc.co.ke."],
+        ["KenGen",
+         "Dell server and storage maintenance (KGN-ICT-029-2026), Red Hat licences (030), "
+         "air-gap backup upgrade (031), VMware licences (032), backup support (039)",
+         ("1 Dec 2026", "14 Dec 2026, 10:00 AM (032 and 039 at 2:00 PM)"),
+         "<b>Possible:</b> licensing and support; 030 and 039 are for citizen contractors. "
+         "Confirm on kengen.co.ke."],
+        ["Buyer not shown on listing",
+         "Enterprise digital forensic acquisition, imaging and evidence management solution, "
+         "3-year framework",
+         ("2 Dec 2026", "11 Dec 2026"),
+         "<b>Possible:</b> partner-led. Identify the buyer via tenderskenya.co.ke."],
     ],
     [34, 66, 34, 40]))
 
@@ -328,15 +353,20 @@ s.append(table(
          ("10 Nov 2026", "22 Dec 2026"), "Good: portal development"],
         ["KE-ICTA-571739-NC-RFP",
          "Integrated government resource platform, in 3 lots",
-         ("11 Nov 2026", "23 Dec 2026"), "Good, bidding by lot"],
+         ("11 Nov 2026", "23 Dec 2026, 10:00 AM"),
+         "Large: physical submission only; bid security KES 7M to 12M per lot. Partner or JV"],
         ["KE-ICTA-571743-NC-RFP",
          "Hardware, analyst compute and SOC security software for the Government Security "
          "Operations Centre",
-         ("not confirmed", "7 Jan 2027"), "Bid with a partner (joint venture)"],
+         ("18 Nov 2026", "7 Jan 2027, 10:00 AM"), "Bid with a partner (joint venture)"],
         ["KE-ICTA-580413-NC-RFB",
          "Automation of marriage registration, divorce case management and adoption services "
          "for the Attorney General, integrated with eCitizen",
-         ("17 Nov 2026", "14 Jan 2027"), "Strong: custom software build"],
+         ("17 Nov 2026", "14 Jan 2027, 10:00 AM"),
+         "Strong: custom software build. A notice copy is marked cancelled; confirm status"],
+        ["KE-ICTA-580395-GO-RFB",
+         "Four 100G enterprise bandwidth managers and a high-capacity NAT router",
+         ("17 Nov 2026", "11 Jan 2027, 10:00 AM"), "Possible: network supply with an OEM"],
     ],
     [40, 70, 32, 32]))
 
@@ -349,17 +379,27 @@ s.append(table(
     [
         ["National Fund for the Disabled of Kenya",
          "Computers, computer software and accessories (ADM/2/2026)",
-         ("not confirmed", "8 Dec 2026, 12:00 noon"), "Prequalification 2027-2029"],
+         ("27 Nov 2026", "8 Dec 2026, 12:00 noon"), "Prequalification 2027-2029; fee KES 2,000"],
         ["Mwito DT Sacco",
          "Supply and maintenance of software: core banking, ERP, HR, Microsoft Office, antivirus "
          "(MWS/06); software and licences (MWS/08)",
          ("not confirmed", "9 Dec 2026, 12:00 noon"), "Fee KES 2,000"],
+        ["HIAS Kenya (NGO)",
+         "ICT equipment supply and maintenance (HIAS/01/2027); security equipment installation "
+         "and maintenance (HIAS/05/2027)",
+         ("not confirmed", "6 Dec 2026"), "KES 2,000 per category; request the form by email (address in the HIAS notice)"],
         ["SNV Kenya (NGO)",
          "Supplier prequalification 2027-2028; check the ICT categories",
-         ("not confirmed", "11 Dec 2026, 10:00 PM"), "KES 3,000 per category via TenderSure"],
+         ("25 Nov 2026", "11 Dec 2026, 10:00 PM"), "KES 3,000 per category via TenderSure"],
         ["K-Unity Sacco",
          "Supplier prequalification for 2027; categories on k-unity website",
          ("not confirmed", "14 Dec 2026, 5:00 PM"), "Fee KES 1,000"],
+        ["BOMA (NGO)",
+         "Supplier prequalification 2027-2029, 41 categories; check for ICT and events",
+         ("2 Dec 2026", "15 Dec 2026, 10:00 PM"), "KES 3,000 per category via TenderSure"],
+        ["School Equipment Production Unit (SEPU)",
+         "Registration of suppliers 2026/27 to 2028/29; categories not shown on listing",
+         ("not confirmed", "15 Dec 2026, 10:00 AM"), "See tenderyetu.com listing"],
         ["Strathmore University",
          "119 categories of goods and services, 2027-2029; check ICT and software",
          ("not confirmed", "17 Dec 2026, 10:00 PM"), "Online prequalification"],
@@ -372,8 +412,12 @@ s += bullets([
     "closed 10 Nov) and Ardhi Sacco (core banking system, closed 20 Nov). Saccos are an "
     "active, fast-deciding buyer group for core banking, ERP and mobile apps.",
     "<b>State corporations:</b> KEBS (laboratory information management system and Sage X3 "
-    "ERP upgrade, closed 20 Nov) and EACC (intelligent case management system EOI, closed "
-    "25 Nov). Ask for the shortlist and watch for re-tenders.",
+    "ERP upgrade, closed 20 Nov) and the Women Enterprise Fund (lending management system: "
+    "supply, integration, hosting and support, closed 3 Dec). Ask for the shortlist and "
+    "watch for re-tenders.",
+    "<b>Apps and LMS:</b> Kenya Ports Authority (mobile application maintenance and support, "
+    "closed 3 Dec) and Amref Health Africa (LMS restoration and upgrade consultancy, closed "
+    "2 Dec). Ask both who won and offer support capacity.",
     "<b>Counties:</b> Nyamira County has advertised its revenue collection and management "
     "system twice (Sep and Nov 2026), a sign it may come back again.",
 ])
@@ -391,15 +435,15 @@ s.append(P(
 s.append(table(
     ["Buyer", "Requirement", "Closes", "Fit / action"],
     [
-        ["Kenya Ports Authority",
-         "Mobile application maintenance and support services",
-         ("not confirmed", "3 Dec 2026"),
-         "<b>Good:</b> app support contract. Get documents today."],
-        ["Amref Health Africa (PEP Uganda project)",
-         "Consultancy to assess, restore, upgrade and strengthen the Amref learning "
-         "management system (LMS)",
-         ("not confirmed", "2 Dec 2026 (per tender listing; confirm on amref.org/tenders)"),
-         "<b>Strong LMS fit.</b> Very short deadline."],
+        ["Buyer not shown on listing",
+         "Expression of interest: ERP system solution and implementation services",
+         ("4 Dec 2026", "11 Dec 2026"),
+         "<b>Good:</b> ERP implementation. Find the buyer via tenderskenya.co.ke."],
+        ["Buyer not shown on listing (political parties register)",
+         "Upgrade and enhancement of the Integrated Political Parties Management System (IPPMS) "
+         "ahead of the 2027 General Elections (RFP)",
+         ("4 Dec 2026", "17 Dec 2026"),
+         "<b>Good:</b> MIS upgrade with a hard election deadline."],
         ["ICT Authority (KDEAP)",
          "Government Electronic Document and Records Management System (GEDRMS) and "
          "digitisation of manual records, in 6 lots",
@@ -430,11 +474,16 @@ s.append(P("Open now", h2))
 s.append(table(
     ["Buyer", "Requirement", "Closes", "Action"],
     [
-        ["Jhpiego Kenya",
-         "Supplier list for 2027 to 2028: AV and telepresence/video conferencing (A13), "
-         "CCTV (A8), IT equipment and software licences (A14), event management (A3)",
-         ("18 Nov 2026", "<b>30 Nov 2026, 5:00 PM</b>"),
-         "Submit today. Contact procurement for submission details."],
+        ["Kenya Power",
+         "Two years' service and maintenance of electronic security systems, Northeastern and "
+         "Mt. Kenya regions (KP1/9A.2/OT/042/SS/26-27)",
+         ("2 Dec 2026", "<b>10 Dec 2026, 10:00 AM</b>"),
+         "<b>Strong CCTV fit.</b> Mandatory pre-bid 8 Dec, 9:00 AM, Stima Plaza."],
+        ["Buyer not shown on listing",
+         "Comprehensive maintenance of an Alcatel UC IP PABX (Release 100.1), one year, "
+         "renewable up to three years",
+         ("30 Nov 2026", "11 Dec 2026"),
+         "<b>Good:</b> unified communications support. Find buyer via tenderskenya.co.ke."],
         ["Kenyatta International Convention Centre (KICC)",
          "Comprehensive servicing and maintenance of ICT, network, data centre and AV "
          "equipment",
@@ -451,6 +500,10 @@ s.append(P("Buyers who come back regularly (track for the next round)", h2))
 s.append(table(
     ["Buyer", "Recent requirement", "Reference"],
     [
+        ["Jhpiego Kenya",
+         "Supplier list 2027-2028: AV and video conferencing, CCTV, IT and software licences, "
+         "events (closed 30 Nov 2026)",
+         "NAI-A13, A8, A14, A3"],
         ["State House (Executive Office of the President)",
          "Framework agreement for audio visual and sound services, used as and when "
          "required, 2026 to 2028",
@@ -484,31 +537,40 @@ s.append(P(
 s.append(Spacer(1, 6))
 s.append(KeepTogether([callout(
     "Next steps, by priority",
-    "1. Submit the Jhpiego bid today.<br/>"
-    "2. Get the Nairobi County asset management system tender (closes 7 Dec) and confirm "
-    "Makueni's CRMIS closing date.<br/>"
-    "3. File supplier registrations: NFDK (8 Dec), Mwito Sacco (9 Dec), SNV (11 Dec), "
-    "K-Unity (14 Dec), DTB (16 Dec), Strathmore (17 Dec).<br/>"
-    "4. Decide on KenGen M365 (8 Dec) and Kenya Power SOAR (15 Dec); register on UNGM.<br/>"
-    "5. Choose which ICTA software tenders to bid on (22 Dec to 14 Jan) and apply to the "
-    "Kenya Catalytic Jobs Fund by 2 Dec.",
+    "1. Mon 7 Dec: download Kenya Power security systems tender; attend the mandatory pre-bid "
+    "on 8 Dec, 9:00 AM; bid by 10 Dec, 10:00 AM.<br/>"
+    "2. By 8 Dec: decide on EACC ICMS (9 Dec, e-GP) and file NFDK (8 Dec noon) and Mwito "
+    "Sacco (9 Dec).<br/>"
+    "3. By 11 Dec: SNV prequalification, the ERP EOI and the Alcatel PABX tender; then "
+    "K-Unity (14 Dec), BOMA (15 Dec), DTB (16 Dec), Strathmore (17 Dec).<br/>"
+    "4. By 14 Dec: decide on KenGen licensing and support (14 Dec) and the IPPMS upgrade "
+    "(17 Dec); apply to the Kenya Catalytic Jobs Fund by 18 Dec.<br/>"
+    "5. Before 22 Dec: submit the ICTA Smart Academy proposal and choose GEDRMS lots "
+    "(12 Jan); register on UNGM.",
     bg=LIGHT, line=TEAL)]))
 
 s.append(P("Sources", h2))
 src = ParagraphStyle("src", parent=small, textColor=GREY, spaceAfter=2)
 for line in [
+    "Kenya Power (security systems, backup, cyber devices), KenGen ICT and EACC ICMS notices: MyGov "
+    "weekly of 1 Dec 2026 on gaa.go.ke; kplc.co.ke; kengen.co.ke",
+    "ERP EOI, IPPMS, Alcatel PABX and digital forensics listings: tenderskenya.co.ke (IT category)",
+    "BOMA, SEPU, SNV and NFDK prequalifications: tenderyetu.com; HIAS Kenya: freehire.me listing",
+    "ICTA IGRP RFP (KE-ICTA-571739-NC-RFP): tenders.go.ke; ICTA notices: MyGov 17 Nov 2026 on gaa.go.ke",
     "Jhpiego Kenya tender listing: tenderyetu.com (posted 18 Nov 2026)",
     "ICT Authority open tenders: icta.go.ke/tenders; KDEAP notices: tenderyetu.com",
     "Nairobi County asset management system: tenderskenya.co.ke; Makueni CRMIS: makueni.go.ke",
     "Kenya Power SOAR and KenGen M365 tenders: tenderyetu.com (posted 24 Nov 2026)",
     "Supplier prequalifications (NFDK, Mwito Sacco, SNV, K-Unity, DTB, Strathmore): tenderyetu.com",
-    "Recently closed (Mhasibu, Ardhi Sacco, KEBS, EACC, Nyamira): tenderyetu.com; tenderskenya.co.ke",
+    "Recently closed (Mhasibu, Ardhi Sacco, KEBS, Women Enterprise Fund, Nyamira): tenderyetu.com; "
+    "tenderskenya.co.ke; gaa.go.ke",
     "Amref LMS consultancy: tenderimpulse.com listing; amref.org/tenders",
     "KPA mobile app support: tenderskenya.co.ke; ICTA GEDRMS: gaa.go.ke; Kenya Re AI/RPA: kenyare.co.ke",
     "LMS and e-learning buyers: kipi.go.ke/tenders; techreviewafrica.com; ngojobsinafrica.com",
     "Women in Tech Accelerator Kenya Cohort 9: opportunitydesk.org; msmeafricaonline.com",
     "Women Enterprise Fund: grantedai.com listing (Government of Kenya)",
-    "Bayer Foundation Women Entrepreneurs Award 2027: africanfundingbestie.substack.com; bayerfoundation-wea.com",
+    "Bayer Foundation Women Entrepreneurs Award 2027: africanfundingbestie.substack.com; "
+    "bayerfoundation-wea.com; globalsouthopportunities.com (6 Dec 2026)",
     "Kenya Catalytic Jobs Fund call: ACDI/VOCA RFP (Nov 2026); fundsforngos.org",
     "UNON conference facilities project: unon.org; the-star.co.ke; news.un.org",
     "UNON AV RFI: un.org/Depts/ptd (RFI 22472); UNEA EOI: ungm.org notice 306493",
