@@ -31,7 +31,7 @@ export function CtaBand({ title, body, button = 'Book a free site survey', id }:
           <p>{body}</p>
         </div>
         <div className="btns">
-          <Link className="btn btn-primary" to="/contact">
+          <Link className="btn btn-primary" to="/contact/">
             {button}
           </Link>
           <a className="btn btn-panel" href={COMPANY.phoneHref}>

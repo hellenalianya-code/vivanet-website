@@ -2,6 +2,8 @@
 export type ServiceItem = { title: string; body: string };
 export type Service = {
   slug: string; nav: string; name: string; headline: string; intro: string; photo: string;
+  /** Search-result description (about 150 characters). Falls back to `intro`. */
+  description?: string;
   items: ServiceItem[]; note: string; related: string[];
   cta: { title: string; body: string; button: string };
 };
@@ -18,7 +20,7 @@ export const COMPANY = {
   phoneHref: 'tel:+254769404537',
   /** WhatsApp chat with a greeting already typed (wa.me works on phones and WhatsApp Web). */
   whatsapp: `https://wa.me/254769404537?text=${encodeURIComponent('Hello Vivanet, I found you on your website and would like to ask about ')}`,
-  email: 'info@vivanetsolutions.com',
+  email: 'hellenalianya@gmail.com',
   instagram: 'https://www.instagram.com/vivanetsolutions/',
   platforms: 'Microsoft Teams · Zoom · Google Meet · Webex',
   /** Google Maps: Vivanet's own business listing (Third Floor, Madonna House, Westlands Rd). */
@@ -40,6 +42,7 @@ export const STEPS = [
 export const SERVICES: Service[] = [
   {
     "slug": "av-video-conferencing",
+    "description": "Video conferencing for boardrooms and meeting rooms in Nairobi: cameras, microphones, displays and control for Teams and Zoom, installed and supported.",
     "nav": "AV & conferencing",
     "name": "AV & video conferencing",
     "headline": "Boardrooms and meeting rooms that start on time.",
@@ -85,6 +88,7 @@ export const SERVICES: Service[] = [
   },
   {
     "slug": "unified-communications",
+    "description": "Unified communications in Kenya: phone systems, Microsoft Teams and Zoom set up as one system so your people can reach each other from any room or device.",
     "nav": "Unified comms",
     "name": "Unified communications",
     "headline": "Calls, chat and meetings working as one system.",
@@ -130,6 +134,7 @@ export const SERVICES: Service[] = [
   },
   {
     "slug": "cctv-surveillance",
+    "description": "CCTV installation in Nairobi: security camera systems designed for your site, installed cleanly and kept recording, with live and recorded viewing.",
     "nav": "CCTV",
     "name": "CCTV & surveillance",
     "headline": "Eyes on your premises, around the clock.",
@@ -175,6 +180,7 @@ export const SERVICES: Service[] = [
   },
   {
     "slug": "event-av-rental",
+    "description": "Event AV hire in Nairobi: sound, screens, microphones and on-site technicians for corporate conferences, launches, trainings and special occasions.",
     "nav": "Event AV",
     "name": "Event AV & equipment rental",
     "headline": "Sound, screens and crew for events of any size.",
@@ -220,6 +226,7 @@ export const SERVICES: Service[] = [
   },
   {
     "slug": "software-digital",
+    "description": "Custom software and digital transformation in Kenya: we design digital processes for your organisation and build the software that runs them.",
     "nav": "Software",
     "name": "Software & digital transformation",
     "headline": "From video conferencing to custom software.",
@@ -265,6 +272,7 @@ export const SERVICES: Service[] = [
   },
   {
     "slug": "vivanet-care",
+    "description": "Vivanet Care: ongoing AV support in Nairobi. Our engineers look after your meeting rooms, cameras and systems so every meeting starts on time.",
     "nav": "Vivanet Care",
     "name": "Vivanet Care",
     "headline": "Your own AV department, without hiring one.",

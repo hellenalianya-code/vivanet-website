@@ -36,7 +36,7 @@ function Product({ p }: { p: SoftwareProduct }) {
                 Try the live demo ↗
               </a>
             )}
-            <Link className={p.demo ? 'btn btn-soft' : 'btn btn-primary'} to="/contact">
+            <Link className={p.demo ? 'btn btn-soft' : 'btn btn-primary'} to="/contact/">
               {p.demo ? 'Request a walkthrough' : 'Request a demo'}
             </Link>
           </div>

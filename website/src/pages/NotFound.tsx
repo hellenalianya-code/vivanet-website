@@ -12,7 +12,7 @@ export default function NotFound() {
         <Link className="btn btn-primary" to="/">
           Go to the homepage
         </Link>
-        <Link className="btn btn-soft" to="/contact">
+        <Link className="btn btn-soft" to="/contact/">
           Contact us
         </Link>
       </div>

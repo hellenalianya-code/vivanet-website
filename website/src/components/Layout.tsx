@@ -82,7 +82,7 @@ function Header() {
         )}
         <div className="actions">
           <ThemeSwitch />
-          <Link className="btn btn-primary btn-sm" to="/contact">
+          <Link className="btn btn-primary btn-sm" to="/contact/">
             Book a site survey
           </Link>
         </div>
@@ -103,7 +103,7 @@ function Footer() {
           <div>
             <strong>Services</strong>
             {SERVICES.map((s) => (
-              <Link key={s.slug} to={`/${s.slug}`}>
+              <Link key={s.slug} to={`/${s.slug}/`}>
                 {s.name}
               </Link>
             ))}

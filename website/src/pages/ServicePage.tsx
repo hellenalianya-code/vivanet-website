@@ -23,7 +23,7 @@ export default function ServicePage({ service: s }: { service: Service }) {
             {s.intro}
           </p>
           <div className="btns" style={{ marginTop: 32 }}>
-            <Link className="btn btn-primary" to="/contact">
+            <Link className="btn btn-primary" to="/contact/">
               {s.cta.button}
             </Link>
             <a className="btn btn-soft" href={COMPANY.phoneHref}>

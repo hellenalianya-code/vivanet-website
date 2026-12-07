@@ -168,7 +168,7 @@ export default function Showcase() {
           </p>
           <h2>{scene.title}</h2>
           <p>{scene.line}</p>
-          <Link to={`/${scene.slug}`}>Explore {scene.title} →</Link>
+          <Link to={`/${scene.slug}/`}>Explore {scene.title} →</Link>
         </div>
         {scene.photo ? (
           <div className="sc-photo">

@@ -19,7 +19,7 @@ export default function Home() {
             Video conferencing, unified communications, CCTV and event AV, designed, installed and supported by one Kenyan team.
           </p>
           <div className="btns">
-            <Link className="btn btn-primary" to="/contact">
+            <Link className="btn btn-primary" to="/contact/">
               Book a free site survey
             </Link>
             <Link className="btn btn-soft" to="#work">
@@ -40,7 +40,7 @@ export default function Home() {
         </div>
         <div className="svc-list" ref={svcRef}>
           {SERVICES.map((s, i) => (
-            <Link key={s.slug} to={`/${s.slug}`}>
+            <Link key={s.slug} to={`/${s.slug}/`}>
               <span className="n">0{i + 1}</span>
               <span className="t">{s.name}</span>
               <span className="d">{s.headline}</span>
@@ -93,7 +93,7 @@ export default function Home() {
               After installation, our engineers keep your rooms, cameras and systems working.
             </p>
             <p style={{ marginTop: 24 }}>
-              <Link to="/vivanet-care" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>
+              <Link to="/vivanet-care/" style={{ color: 'var(--accent)', fontWeight: 600, textDecoration: 'none' }}>
                 How Vivanet Care works →
               </Link>
             </p>

@@ -40,7 +40,7 @@ export default function ServiceSwitcher({ current }: { current: Service }) {
         </Link>
         <div className="row" ref={row}>
           {SERVICES.map((s, n) => (
-            <Link key={s.slug} to={`/${s.slug}`} className={s.slug === current.slug ? 'on' : undefined}>
+            <Link key={s.slug} to={`/${s.slug}/`} className={s.slug === current.slug ? 'on' : undefined}>
               {s.slug === current.slug && <span className="ind" aria-hidden="true" />}
               <span className="n">0{n + 1}</span>
               {s.nav}
@@ -59,11 +59,11 @@ export function ServicePager({ current }: { current: Service }) {
   const next = SERVICES[(i + 1) % SERVICES.length];
   return (
     <nav className="wrap svc-pager" aria-label="More services">
-      <Link className="prev" to={`/${prev.slug}`}>
+      <Link className="prev" to={`/${prev.slug}/`}>
         <small>← Previous service</small>
         <strong>{prev.name}</strong>
       </Link>
-      <Link className="next" to={`/${next.slug}`}>
+      <Link className="next" to={`/${next.slug}/`}>
         <small>Next service →</small>
         <strong>{next.name}</strong>
       </Link>

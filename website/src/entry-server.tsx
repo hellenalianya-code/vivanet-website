@@ -14,3 +14,4 @@ export function render(path: string) {
   );
   return { html, meta: resolve(path).meta };
 }
+export { COMPANY, SERVICES, serviceBySlug } from './content';
