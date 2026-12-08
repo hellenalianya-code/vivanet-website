@@ -9,7 +9,7 @@ import { addDays, iso, today } from './dates';
 import report from './demo-tenders.json';
 
 type Store = { [K in TableName]: TableMap[K][] };
-const KEY = 'vivanet-admin-demo-v3';
+const KEY = 'vivanet-admin-demo-v4';
 
 const ts = (day: string, h = 10, m = 0) => new Date(`${day}T${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:00`).toISOString();
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
@@ -94,7 +94,10 @@ function seed(): Store {
       }
     }
   }
-  return { leads, lead_activity: activity, tenders, tasks, events };
+  const software_projects: TableMap['software_projects'][] = [
+    { id: uid(), slug: 'sample-portal', name: 'Sample portal', tagline: 'A made-up project for demo mode', status: 'in_progress', summary: 'Real projects and their screenshots are only shown with the real database.', features: [{ title: 'Example feature', body: 'What it does, in one line.' }], live_url: null, repo_url: null, notes: null, sort: 1, created_at: ts(t), updated_at: ts(t) },
+  ];
+  return { leads, lead_activity: activity, tenders, tasks, events, software_projects };
 }
 
 let store: Store | null = null;

@@ -358,3 +358,30 @@ table.list{width:100%;border-collapse:collapse}
 .confirm-what{display:flex;flex-direction:column;gap:2px;background:var(--surface);border-radius:10px;padding:10px 12px;font-size:14px}
 .confirm-what span{color:var(--muted)}
 .confirm-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+/* Software projects (private) */
+.sw-private{margin:-4px 0 14px}
+.sw-nav{gap:6px;margin-bottom:18px;padding-bottom:2px;border-bottom:1px solid var(--border)}
+.sw-nav a{flex:none;padding:10px 14px;font-weight:700;font-size:15px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.sw-nav a:hover{color:var(--text)}
+.sw-nav a[aria-current=page]{color:var(--accent);border-bottom-color:var(--accent)}
+.sw-view{display:flex;flex-direction:column;gap:16px}
+.sw-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sw-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sw-title h2{font-size:24px}
+.sw-tagline{color:var(--muted);margin-top:4px}
+.sw-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sw-para{line-height:1.6;color:var(--text)}.sw-para+.sw-para{margin-top:10px}
+.sw-features{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.sw-feature h3{font-size:15px;font-weight:800;margin-bottom:6px}
+.sw-feature p{color:var(--muted);font-size:14px;line-height:1.5}
+.sw-upload{cursor:pointer;font-size:14px;padding:8px 14px}
+.sw-upload.disabled{opacity:.5;cursor:not-allowed}
+.sw-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.sw-shot{margin:0}
+.sw-shot button{display:block;width:100%;padding:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface2);cursor:zoom-in;aspect-ratio:16/10}
+.sw-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.sw-shot figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-transform:capitalize}
+.sw-lightbox{position:fixed;inset:0;z-index:200;background:rgba(8,12,22,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
+.sw-lightbox img{max-width:100%;max-height:calc(100vh - 120px);border-radius:10px;background:#fff}
+.sw-lb-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;color:#e2e8f0;font-size:14px}
+.sw-lb-bar span{padding:0 8px;text-transform:capitalize}

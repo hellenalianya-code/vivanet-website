@@ -182,6 +182,48 @@ export async function dismissTender(t: { id: string; proposal_path: string | nul
   await rest('rpc/dismiss_tender', { method: 'POST', body: JSON.stringify({ tid: t.id }) });
 }
 
+const objPath = (path: string) => path.split('/').map(encodeURIComponent).join('/');
+
+/** Private file storage (admins only): list, upload and delete files in a bucket folder. */
+export const files = {
+  async list(bucket: string, folder: string): Promise<{ name: string; path: string; size: number; created_at: string }[]> {
+    if (DEMO) return [];
+    const token = await freshToken();
+    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/list/${bucket}`, {
+      method: 'POST',
+      headers: { apikey: ANON_KEY!, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prefix: folder.replace(/\/?$/, '/'), limit: 200, sortBy: { column: 'name', order: 'asc' } }),
+    });
+    if (!res.ok) throw new ApiError(`Could not list files (${res.status})`, res.status);
+    const rows: { name: string; id: string | null; created_at: string; metadata: { size?: number } | null }[] = await res.json();
+    return rows
+      .filter((r) => r.id && r.name !== '.emptyFolderPlaceholder')
+      .map((r) => ({ name: r.name, path: `${folder.replace(/\/$/, '')}/${r.name}`, size: r.metadata?.size ?? 0, created_at: r.created_at }));
+  },
+  async upload(bucket: string, path: string, file: Blob): Promise<void> {
+    if (DEMO) throw new ApiError('Uploads need the real database.', 0);
+    const token = await freshToken();
+    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${objPath(path)}`, {
+      method: 'POST',
+      headers: { apikey: ANON_KEY!, Authorization: `Bearer ${token}`, 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'true' },
+      body: file,
+    });
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new ApiError(body.message || `Upload failed (${res.status})`, res.status);
+    }
+  },
+  async remove(bucket: string, path: string): Promise<void> {
+    if (DEMO) return;
+    const token = await freshToken();
+    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${objPath(path)}`, {
+      method: 'DELETE',
+      headers: { apikey: ANON_KEY!, Authorization: `Bearer ${token}` },
+    });
+    if (!res.ok) throw new ApiError(`Could not delete (${res.status})`, res.status);
+  },
+};
+
 export const db = {
   async list<T extends TableName>(table: T, opts?: ListOptions): Promise<TableMap[T][]> {
     if (DEMO) return demoStore.list(table, opts);

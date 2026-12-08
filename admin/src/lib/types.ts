@@ -76,12 +76,37 @@ export interface SiteEvent {
   device: 'mobile' | 'tablet' | 'desktop' | null;
 }
 
+export type SoftwareStatus = 'idea' | 'in_progress' | 'pilot' | 'live' | 'paused';
+export interface SoftwareProject {
+  id: string;
+  slug: string;
+  name: string;
+  tagline: string | null;
+  status: SoftwareStatus;
+  summary: string | null;
+  features: { title: string; body: string }[];
+  live_url: string | null;
+  repo_url: string | null;
+  notes: string | null;
+  sort: number;
+  created_at: string;
+  updated_at: string;
+}
+export const SOFTWARE_STATUS: { id: SoftwareStatus; label: string }[] = [
+  { id: 'idea', label: 'Idea' },
+  { id: 'in_progress', label: 'In progress' },
+  { id: 'pilot', label: 'Pilot' },
+  { id: 'live', label: 'Live' },
+  { id: 'paused', label: 'Paused' },
+];
+
 export interface TableMap {
   leads: Lead;
   lead_activity: Activity;
   tenders: Tender;
   tasks: Task;
   events: SiteEvent;
+  software_projects: SoftwareProject;
 }
 export type TableName = keyof TableMap;
 

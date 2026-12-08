@@ -7,6 +7,7 @@ import Tenders from './pages/Tenders';
 import FollowUps from './pages/FollowUps';
 import Proposals from './pages/Proposals';
 import Visitors from './pages/Visitors';
+import Software from './pages/Software';
 import type { PageId } from './components/Shell';
 
 /** Hash routes: #/leads, #/leads/<id>, #/tenders?tab=closing, … */
@@ -60,6 +61,8 @@ export default function App() {
       return <Proposals />;
     case 'followups':
       return <FollowUps />;
+    case 'software':
+      return <Software slug={id} edit={query.get('edit') === '1'} />;
     case 'visitors':
       return <Visitors />;
     default:
