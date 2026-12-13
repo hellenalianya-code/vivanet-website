@@ -1,0 +1,104 @@
+{
+ "tender_id": "95a8b17be85c3e27",
+ "research_date": "2026-12-13",
+ "short_name": "KenyaRe_CRM",
+ "fit": "Strong",
+ "summary": "Kenya Re wants a CRM system supplied, installed, commissioned and maintained (KRC/2026/3006/600). Custom business-system work that fits Vivanet's software team; tender security KES 600,000, technical pass mark 80/100 then a demo. Closes 22 Dec 2026, 10:00 AM (9 days left).",
+ "buyer": "Kenya Reinsurance Corporation Limited",
+ "title": "Supply, Installation, Commissioning and Maintenance of a Customer Relationship Management (CRM) System",
+ "doc_title": "Technical Proposal",
+ "reference": "KRC/2026/3006/600",
+ "posted": "[not confirmed]",
+ "closes": "22 Dec 2026, 10:00 AM",
+ "submission_short": "As set out in the tender document [confirm: Kenya Re usually tenders through its e-procurement or the national e-GP portal]",
+ "why_bid": "A CRM build or configuration for a state-owned reinsurer is the kind of business system Vivanet's software team delivers, and Kenya Re is an active ICT buyer (RPA, agentic AI, CCTV control room, AML screening). Winning the CRM puts Vivanet inside a client that buys repeatedly and needs ongoing support.",
+ "submission": [
+  "Get the tender document for **KRC/2026/3006/600** from kenyare.co.ke (procurement / tenders page) [or the e-GP portal; confirm where it is published].",
+  "Deadline **22 December 2026, 10:00 AM**. Aim to be ready by **18 December** so the tender security can be issued in time.",
+  "Evaluation (per the kamatatender.co.ke summary): preliminary checks, then a technical score with a **pass mark of 80/100**, then a **system demonstration and reference-site checks**, then the lowest evaluated price among bidders who pass. Prepare a working demo.",
+  "Check kenyare.co.ke for addenda and the clarification deadline [confirm].",
+  "[Confirm submission method: online, physical tender box at Reinsurance Plaza, or both.]"
+ ],
+ "fees": [
+  "Tender security: **KES 600,000**, valid for 154 days (bank guarantee or insurance bond as the document allows) [confirm the acceptable forms].",
+  "Bid validity 120 days. The winner gives a performance security of 10% of the contract price.",
+  "Women Enterprise Fund bid-bond financing may help if the guarantee is within its limits.",
+  "Tender document fee: [confirm; usually free to download]."
+ ],
+ "decisions": [
+  "Build our own CRM or implement an established platform (e.g. Microsoft Dynamics 365, Salesforce, Zoho or an open-source CRM) as a certified partner? The demo stage favours a working product.",
+  "Can we pass 80/100 alone, or do we need a CRM vendor partner for references and certifications?",
+  "Which CRM, portal or business-system projects and referees can we cite (with completion certificates)?",
+  "Can we raise the KES 600,000 tender security in time?",
+  "Hosting: on-premise at Kenya Re or cloud, and how this fits the Data Protection Act [confirm the requirement]."
+ ],
+ "documents": [
+  "Certificate of incorporation and CR12",
+  "KRA PIN and valid tax compliance certificate",
+  "Tender security of KES 600,000 (original)",
+  "Completed tender forms, form of tender, price schedule and confidential business questionnaire",
+  "Audited accounts for the years the tender asks for [confirm]",
+  "References and completion certificates for similar CRM or business-system projects",
+  "CVs of key staff (project manager, solution architect, developers, trainer)",
+  "Manufacturer or partner authorisation for the CRM platform, if not our own product",
+  "Data Protection Commissioner registration certificate [confirm if required]",
+  "Signed declarations (anti-corruption, debarment, conflict of interest)"
+ ],
+ "rules": [
+  "Canvassing or offering inducements leads to disqualification.",
+  "Late bids are rejected.",
+  "Only bidders who pass the technical stage go on to the demonstration and price comparison."
+ ],
+ "sources": [
+  "kamatatender.co.ke listing T280320 (Kenya Re CRM, KRC/2026/3006/600, closes 22 Dec 2026, 10:00 AM; tender security, evaluation summary), read 13 Dec 2026",
+  "kenyare.co.ke (procurement pages; earlier Kenya Re ICT tenders)"
+ ],
+ "addressee": "Manager, Supply Chain Management",
+ "buyer_address": "Kenya Reinsurance Corporation Limited, Reinsurance Plaza, Taifa Road, Nairobi [confirm postal address from the tender document]",
+ "re_line": "Tender No. KRC/2026/3006/600: Supply, Installation, Commissioning and Maintenance of a Customer Relationship Management (CRM) System",
+ "cover_intro": "We refer to your Tender No. KRC/2026/3006/600. Vivanet Solutions Limited is pleased to submit our bid for the supply, installation, commissioning and maintenance of a Customer Relationship Management (CRM) system for Kenya Reinsurance Corporation.",
+ "why_us": "We build and support business systems for Kenyan organisations and stay with them after go-live. For Kenya Re we would deliver a CRM that your underwriting, business development and client-service teams actually use, with clear data protection controls, training for every user group and a maintenance agreement with agreed response times.",
+ "understanding": "Kenya Re wants one system to manage its relationships with cedants, brokers, retrocessionaires and other partners: contacts and accounts, interactions and meetings, business opportunities, service requests and reporting. We understand the work covers supplying the CRM software and licences, installing and configuring it, migrating existing client data, integrating it with Kenya Re's core systems and email, training users, commissioning, and maintaining and supporting it afterwards. [Confirm the modules, user numbers, integrations and support period from the tender document.]",
+ "categories": [
+  {
+   "name": "CRM system supply, configuration and commissioning",
+   "scope": "Supply of the CRM software and licences, installation in Kenya Re's chosen environment (on-premise or cloud), configuration of accounts, contacts, opportunities, activities, service cases, dashboards and reports to Kenya Re's processes, user roles and access controls, and acceptance testing.",
+   "approach": "Start with process workshops with each department, agree a configuration document, build in short iterations with demos to the user team, then run user acceptance testing before go-live. Keep a working demonstration environment ready for the evaluation demo.",
+   "brands": "[CRM platform to be confirmed: our own product or a certified partner platform]"
+  },
+  {
+   "name": "Data migration and integration",
+   "scope": "Cleaning and migrating existing client and broker data from spreadsheets and current systems; integration with email and calendar (e.g. Microsoft 365), the core reinsurance system and other systems the tender lists, through documented APIs.",
+   "approach": "Data mapping and a trial migration before the final cut-over, with reconciliation reports signed off by Kenya Re."
+  },
+  {
+   "name": "Training, maintenance and support",
+   "scope": "Role-based training for users and administrators, user guides, and a maintenance and support agreement with response and resolution times, updates and security patches for the period the tender requires.",
+   "approach": "Named support contact, help-desk ticketing, quarterly health checks and usage reviews so the system keeps being used."
+  }
+ ],
+ "experience": [
+  [
+   "[Company A]",
+   "[CRM or client-management system build / implementation]",
+   "[modules, users]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company B]",
+   "[Business system with data migration and integration]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company C]",
+   "[Support and maintenance contract for a business system]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ]
+ ],
+ "price_note": "Use the price schedule in the tender document. Show licences, implementation, data migration, training and annual maintenance as separate lines, inclusive of VAT, so the evaluated price is clear."
+}

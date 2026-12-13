@@ -1,0 +1,104 @@
+{
+ "tender_id": "da48d4f84a7e1587",
+ "research_date": "2026-12-13",
+ "short_name": "Kisii_KTRH",
+ "fit": "Strong",
+ "summary": "Kisii Teaching and Referral Hospital wants a digital patient queue system, biometric staff data capture, time and attendance, and IP CCTV, supplied, integrated and commissioned (KTRH/T/02/2026_2027). CCTV plus software in one bid, reserved for AGPO groups (women qualify). Closes 18 Dec 2026, 11:00 AM; tender document still to be obtained.",
+ "buyer": "Kisii Teaching and Referral Hospital, County Government of Kisii",
+ "title": "Supply, Installation, Configuration, Integration, Testing, Training and Commissioning of a Comprehensive Digital Patient Queue and Flow Management System, Biometric Staff Data Capture, Staff Time and Attendance Management System and IP CCTV Surveillance System",
+ "doc_title": "Technical and Financial Bid",
+ "reference": "KTRH/T/02/2026_2027",
+ "posted": "[not confirmed]",
+ "closes": "18 Dec 2026, 11:00 AM",
+ "submission_short": "[Confirm from the tender document: Kisii County tender box or e-procurement]",
+ "why_bid": "This one tender combines Vivanet's two strongest lines, CCTV surveillance and software, with display screens for patient queues. It is reserved for AGPO groups, so if Vivanet holds a valid AGPO (women) certificate it faces a smaller field. Kisii also has two related ICT tenders closing the same day (KTRH/T/03 network and endpoint security, KTRH/T/04 servers and virtualisation).",
+ "submission": [
+  "Get the tender document for **KTRH/T/02/2026_2027** on Monday 14 Dec from kisii.go.ke (tenders / downloads) or the Kisii County procurement office [confirm where it is issued; it was not found on kisii.go.ke on 13 Dec].",
+  "Deadline **Friday 18 December 2026, 11:00 AM**. Only four working days: decide by Monday evening whether to bid.",
+  "The tender is **reserved for AGPO groups** (youth, women, persons with disability). Attach a valid AGPO certificate for women.",
+  "[Confirm: submission method and address, site visit or pre-bid meeting, opening venue, clarification deadline.]",
+  "Contacts on kisii.go.ke: +254 709 727 000, info@kisii.go.ke, P.O. Box 4550-40200 Kisii (general county contacts) [confirm the procurement contact]."
+ ],
+ "fees": [
+  "Tender security: [confirm; AGPO-reserved tenders usually ask for a tender-securing declaration instead of a bank guarantee].",
+  "Tender document fee: [confirm; usually free to download]."
+ ],
+ "decisions": [
+  "Bid for the full package, or partner with a queue-management or biometric vendor for that part?",
+  "Which CCTV, biometric and queue-management products (and do we have manufacturer authorisation)?",
+  "Who visits the hospital this week to see the buildings, cable routes and server room?",
+  "Also bid KTRH/T/03 (network) or KTRH/T/04 (servers)? The CCTV system depends on the network.",
+  "Is the AGPO certificate valid and in the company's name?"
+ ],
+ "documents": [
+  "Certificate of incorporation and CR12",
+  "Valid AGPO certificate (women)",
+  "KRA PIN and valid tax compliance certificate",
+  "Single business permit (county) [confirm]",
+  "Tender-securing declaration or tender security, as the document requires",
+  "Completed form of tender, price schedule and confidential business questionnaire",
+  "Manufacturer authorisation for CCTV, biometric and queue-system products",
+  "References and completion certificates for similar CCTV and software installations",
+  "CVs and certificates of key technical staff",
+  "Product brochures and technical data sheets"
+ ],
+ "rules": [
+  "Reserved for AGPO-registered firms.",
+  "Canvassing leads to disqualification; late bids are rejected. [Confirm other rules in the tender document.]"
+ ],
+ "sources": [
+  "kamatatender.co.ke listing T282090 (Kisii County Government, KTRH/T/02/2026_2027, closes Fri 18 Dec 2026, 11:00 AM, AGPO reserved), read 13 Dec 2026",
+  "kamatatender.co.ke ICT trade list (related KTRH/T/03 and KTRH/T/04 tenders, closing 18 Dec 2026)",
+  "kisii.go.ke (general county contacts)"
+ ],
+ "addressee": "Head of Supply Chain Management",
+ "buyer_address": "Kisii Teaching and Referral Hospital, County Government of Kisii, P.O. Box 4550-40200, Kisii",
+ "re_line": "Tender No. KTRH/T/02/2026_2027: Digital Patient Queue and Flow Management, Biometric Staff Data Capture, Time and Attendance and IP CCTV Surveillance System",
+ "cover_intro": "We refer to Tender No. KTRH/T/02/2026_2027. Vivanet Solutions Limited, a women-led company [AGPO certificate number], is pleased to submit our bid to supply, install, configure, integrate, test, commission and train users on the patient queue, biometric staff, time and attendance and IP CCTV systems for Kisii Teaching and Referral Hospital.",
+ "why_us": "We design, install and support CCTV, display and software systems, so the hospital gets one accountable contractor for cameras, screens, biometric terminals and the software behind them, not three suppliers blaming each other. Every system is handed over with trained staff, drawings and a support agreement.",
+ "understanding": "The hospital wants patients to move through registration, triage, consultation, pharmacy and billing with less waiting and fewer crowds, using ticketing, call-forward screens and real-time queue reports. It also wants biometric capture of staff data with time and attendance reporting for payroll and rostering, and an IP CCTV system covering entrances, wards, pharmacy, stores and car parks, recorded and viewed from a control point. We understand the work covers supply, installation, configuration, integration with each other and with hospital systems where required, testing, training and commissioning. [Confirm the number of service points, cameras, terminals and integrations from the bill of quantities.]",
+ "categories": [
+  {
+   "name": "Digital patient queue and flow management",
+   "scope": "Ticket kiosks, counter terminals, call-forward display screens and audio announcements at service points; queue software with service-time and waiting-time dashboards.",
+   "approach": "Walk the patient journey with hospital staff, set queues per department, then pilot in outpatients before rolling out.",
+   "brands": "[queue system platform to be confirmed]"
+  },
+  {
+   "name": "Biometric staff data capture and time and attendance",
+   "scope": "Biometric terminals (fingerprint or face) at staff entrances, staff enrolment, time and attendance software with shift rostering and payroll-ready reports.",
+   "approach": "Enrol staff department by department; agree report formats with HR before go-live; protect biometric data under the Data Protection Act.",
+   "brands": "[ZKTeco, Suprema or equivalent, to be confirmed]"
+  },
+  {
+   "name": "IP CCTV surveillance",
+   "scope": "IP cameras (indoor, outdoor, night vision), PoE switches, network video recorders with storage for the required retention period, monitoring screens in a control point, cabling and power backup.",
+   "approach": "Site survey and camera layout agreed with hospital security; tested coverage; training for security staff; preventive maintenance during the warranty.",
+   "brands": "[Hikvision, Dahua, Axis or equivalent, to be confirmed]"
+  }
+ ],
+ "experience": [
+  [
+   "[Company A]",
+   "[IP CCTV installation, number of cameras]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company B]",
+   "[Biometric time and attendance or access control]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company C]",
+   "[Queue management, digital signage or software system]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ]
+ ],
+ "price_note": "Use the bill of quantities in the tender document; price each item inclusive of VAT, with installation, training and warranty shown as the document requires."
+}
