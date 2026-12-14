@@ -23,6 +23,7 @@ drop policy if exists admin_all on public.software_projects;
 create policy admin_all on public.software_projects for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 -- this database starts every table with no access (see schema.sql), so grant it explicitly
+revoke all on public.software_projects from anon, authenticated;
 grant select, insert, update, delete on public.software_projects to authenticated;
 grant all on public.software_projects to service_role;
 
