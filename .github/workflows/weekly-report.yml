@@ -2,11 +2,17 @@ name: Weekly report
 
 # Builds the PDF from build_report.py and saves it to the repo.
 # - Monday about 07:17 Nairobi time (schedule): build, save and EMAIL the report.
+#   GitHub sometimes delays or drops scheduled runs, so three backup runs follow later on Monday
+#   morning. Each one checks report_last_sent.txt and only sends if this week's email has not
+#   gone yet, so the report arrives once, automatically.
 # - Push that changes build_report.py (e.g. the Sunday research update): build and save only.
 # - Manual run from the Actions tab: build, save and email (optionally to a test address).
 on:
   schedule:
-    - cron: "17 4 * * 1" # 04:17 UTC = 07:17 EAT, Mondays
+    - cron: "17 4 * * 1" # 04:17 UTC = 07:17 EAT, Mondays (main run)
+    - cron: "43 5 * * 1" # 08:43 EAT backup, only sends if not sent yet
+    - cron: "11 7 * * 1" # 10:11 EAT backup
+    - cron: "37 9 * * 1" # 12:37 EAT backup
   push:
     branches: [main]
     paths:
@@ -24,8 +30,33 @@ on:
 permissions:
   contents: write
 
+# Never run two report jobs at the same time (e.g. a late main run overlapping a backup).
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
 jobs:
+  # Decides whether a scheduled run still needs to send this week's email.
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: check
+        run: |
+          WEEK=$(date -u +%G-W%V)
+          LAST=$(cat report_last_sent.txt 2>/dev/null || true)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$LAST" = "$WEEK" ]; then
+            echo "This week's report ($WEEK) was already emailed. Nothing to do."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build-and-send:
+    needs: check
+    if: needs.check.outputs.go == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -75,6 +106,7 @@ jobs:
             echo "PDF unchanged."
           else
             git commit -m "Weekly report $(date +'%d %b %Y')"
+            git pull --rebase
             git push
           fi
 
@@ -93,3 +125,14 @@ jobs:
           fi
           python send_report.py --to $RECIPIENTS \
             --subject "Vivanet Funding & Tender Report - $(date +'%d %b %Y')"
+          echo "SENT=yes" >> "$GITHUB_ENV"
+
+      # Record that this week's email went, so the backup runs do not send it again.
+      - name: Record that this week's email was sent
+        if: github.event_name != 'push' && env.SENT == 'yes' && github.event.inputs.to == ''
+        run: |
+          date -u +%G-W%V > report_last_sent.txt
+          git add report_last_sent.txt
+          git commit -m "Report emailed $(date +'%d %b %Y') [skip ci]"
+          git pull --rebase
+          git push
