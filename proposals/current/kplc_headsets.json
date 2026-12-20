@@ -1,0 +1,98 @@
+{
+ "tender_id": "e97c8293be94511f",
+ "research_date": "2026-12-20",
+ "short_name": "KPLC_Headsets",
+ "fit": "Good",
+ "summary": "Kenya Power is buying contact centre headsets and telephony spares (KP1/9A.2/OT/051/ICT/26-27), reserved for youth, women and PWD (AGPO). Fits Vivanet's unified communications and telephony work. Documents from 17 Dec, no pre-bid. Closes 12 Jan 2027, 10:00 AM. Needs a valid AGPO certificate.",
+ "buyer": "The Kenya Power and Lighting Company PLC",
+ "title": "Procurement of Contact Centre Headsets and Telephony Spares (Youth, Women and PWD)",
+ "doc_title": "Technical Proposal",
+ "reference": "KP1/9A.2/OT/051/ICT/26-27",
+ "posted": "15 Dec 2026 (MyGov notice); documents from 17 Dec 2026",
+ "closes": "12 Jan 2027, 10:00 AM",
+ "submission_short": "As set out in the tender document on kplc.co.ke [confirm: Kenya Power e-procurement portal]",
+ "why_bid": "Contact centre headsets and telephony spares are straightforward unified communications supply, and the tender is reserved for AGPO groups, which cuts the field. Kenya Power is one of the most active ICT buyers in Kenya, so a clean delivery here supports later bids for its telephony, security and network work.",
+ "submission": [
+  "Download the tender document for **KP1/9A.2/OT/051/ICT/26-27** from kplc.co.ke (tenders page or e-procurement portal). Documents available from **17 December 2026**.",
+  "No pre-bid meeting.",
+  "Deadline **12 January 2027, 10:00 AM**. [Confirm submission method: Kenya Power normally uses its e-procurement portal.]",
+  "The tender is reserved for **Youth, Women and Persons with Disabilities**: a valid AGPO certificate in the right category is required.",
+  "Check kplc.co.ke for addenda before submitting."
+ ],
+ "fees": [
+  "Tender security: [confirm; AGPO-reserved tenders often require a tender-securing declaration instead of a bank guarantee].",
+  "Document fee: [confirm; usually free to download]."
+ ],
+ "decisions": [
+  "Does Vivanet hold a valid AGPO certificate (women) in Vivanet Solutions Limited's name? If not, this tender cannot be bid.",
+  "Which headset brands and models match the specification (e.g. Jabra, Poly, EPOS) and compatibility with Kenya Power's contact centre platform [confirm in the specification].",
+  "Can we get manufacturer authorisation and price from a distributor before 12 January?",
+  "Delivery lead time over the Christmas period."
+ ],
+ "documents": [
+  "Certificate of incorporation and CR12",
+  "KRA PIN and valid tax compliance certificate",
+  "Valid AGPO certificate (women)",
+  "Completed form of tender, price schedule and confidential business questionnaire",
+  "Tender-securing declaration or tender security as the document requires [confirm]",
+  "Manufacturer or distributor authorisation and product data sheets",
+  "References for similar headset or telephony supply",
+  "Signed declarations (anti-corruption, debarment, conflict of interest)"
+ ],
+ "rules": [
+  "Only AGPO-registered youth, women or PWD firms are eligible.",
+  "Late bids are rejected.",
+  "Canvassing leads to disqualification."
+ ],
+ "sources": [
+  "MyGov weekly, 15 Dec 2026 (gaa.go.ke): Kenya Power invitation to tender KP1/9A.2/OT/051/ICT/26-27, commencement 17 Dec 2026, no pre-bid, closing 12 Jan 2027 10:00 AM",
+  "kamatatender.co.ke T284060 (closes 12 Jan 2027)",
+  "kplc.co.ke/tender"
+ ],
+ "addressee": "General Manager, Supply Chain",
+ "buyer_address": "The Kenya Power and Lighting Company PLC, Stima Plaza, Kolobot Road, Parklands, P.O. Box 30099-00100, Nairobi [confirm from the tender document]",
+ "re_line": "Tender No. KP1/9A.2/OT/051/ICT/26-27: Procurement of Contact Centre Headsets and Telephony Spares (Youth, Women and PWD)",
+ "cover_intro": "We refer to your Tender No. KP1/9A.2/OT/051/ICT/26-27. Vivanet Solutions Limited, a women-led Nairobi company registered under AGPO [confirm certificate number], is pleased to submit our bid for the supply of contact centre headsets and telephony spares.",
+ "why_us": "We supply, install and support unified communications and telephony systems for Kenyan organisations. For Kenya Power we would supply genuine, manufacturer-backed headsets and spares that match your contact centre platform, deliver them on time to the stores you name, and back them with warranty support from a Nairobi team.",
+ "understanding": "Kenya Power wants headsets for its contact centre agents and spares for its telephony system, delivered to its stores with warranty. [Confirm quantities, models, compatibility requirements, delivery locations and warranty period from the specification.]",
+ "categories": [
+  {
+   "name": "Contact centre headsets",
+   "scope": "Supply of professional contact centre headsets (wired or wireless as specified) compatible with Kenya Power's contact centre and softphone platform, with spare ear cushions and cables, and manufacturer warranty.",
+   "brands": "[Jabra / Poly / EPOS, per the specification]"
+  },
+  {
+   "name": "Telephony spares",
+   "scope": "Supply of the telephony spares listed in the price schedule (handsets, cards, power supplies or modules as specified), genuine and new, with warranty.",
+   "brands": "[as per Kenya Power's installed platform]"
+  },
+  {
+   "name": "Delivery, testing and warranty support",
+   "scope": "Delivery to the named stores, joint inspection and testing, and replacement of faulty units within the warranty period."
+  }
+ ],
+ "experience": [
+  [
+   "[Company A]",
+   "[Headset or contact centre equipment supply]",
+   "[quantity]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company B]",
+   "[IP PBX / telephony supply and support]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company C]",
+   "[Unified communications (Teams/Zoom) rollout]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ]
+ ],
+ "price_note": "Use Kenya Power's price schedule; quote unit prices inclusive of VAT and delivery, and state the warranty period per item."
+}

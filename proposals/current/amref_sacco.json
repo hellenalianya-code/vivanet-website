@@ -1,0 +1,93 @@
+{
+ "tender_id": "2cb92e3f1364390c",
+ "research_date": "2026-12-20",
+ "short_name": "Amref_Sacco",
+ "fit": "Good",
+ "summary": "Amref Regulated NWDT Sacco is building its 2027-2029 supplier list (19 categories) on TenderSure; categories listed include website design, development and hosting; event management with sound; and photography/videography. KES 2,500 per category. Closes 31 Dec 2026, 10:00 PM EAT. Check the full category list on TenderSure for ICT, CCTV or AV.",
+ "buyer": "Amref Regulated NWDT Sacco Ltd (Amref Sacco)",
+ "title": "Supplier Prequalification 2027-2029",
+ "doc_title": "Application for Supplier Prequalification 2027-2029",
+ "reference": "[not shown on the notice; see TenderSure]",
+ "posted": "10 Dec 2026",
+ "closes": "31 Dec 2026, 10:00 PM EAT",
+ "submission_short": "Online only via TenderSure (Open Bids tab); pay KES 2,500 per category",
+ "why_bid": "Saccos buy websites, member portals, events and media regularly and often invite only prequalified suppliers. Getting on Amref Sacco's list for 2027-2029 gives Vivanet three years of invitations in web, events/sound and video categories, and a route to later ICT and core-system work.",
+ "submission": [
+  "Go to TenderSure, open the **Open Bids** tab and find the Amref Sacco 2027-2029 prequalification. The full list of 19 categories is shown there.",
+  "Pay **KES 2,500 per category** (non-refundable) online by M-Pesa, Visa or MasterCard; access to the category forms opens on payment.",
+  "Complete and upload everything before **31 December 2026, 10:00 PM EAT**. Do not leave uploads to the last evening; the portal closes automatically.",
+  "Categories seen in listings: website design, development and web domain hosting; event management (decor, tents and chairs, DJ, sound, branding); photography, videography and documentary production; design and printing. [Check TenderSure for ICT equipment, software, CCTV/security or AV categories.]",
+  "[Confirm the helpdesk contact on TenderSure.]"
+ ],
+ "fees": [
+  "KES 2,500 per category, non-refundable, paid online.",
+  "No bid security for prequalification [confirm]."
+ ],
+ "decisions": [
+  "Which categories to enter: website design and hosting is the clearest fit; event management (sound and AV) and photography/video if Vivanet can deliver them directly or with partners.",
+  "Whether any ICT, CCTV or AV category exists on TenderSure that should be added.",
+  "Which references and photos of past work to upload for each category."
+ ],
+ "documents_note": "The notice does not list documents; TenderSure shows the list per category. Prepare these as clear PDF scans:",
+ "documents": [
+  "Certificate of incorporation and CR12",
+  "KRA PIN certificate and valid tax compliance certificate",
+  "Business permit (Nairobi County)",
+  "Company profile with web, events and video work",
+  "Reference letters or LPOs/contracts for similar work",
+  "Audited accounts or bank statements as requested [confirm]",
+  "AGPO certificate, if Vivanet holds one [confirm]"
+ ],
+ "rules": [
+  "Applications are online only; manual submissions are not accepted [confirm on TenderSure].",
+  "Fees are non-refundable.",
+  "Canvassing leads to disqualification [confirm]."
+ ],
+ "sources": [
+  "tenderyetu.com notice: Supplier Prequalification Notice 2027-2029, Amref Regulated NWDT Sacco Ltd, posted 10 Dec 2026, 19 categories, KES 2,500 per category, closes 31 Dec 2026 10:00 PM EAT (read 20 Dec 2026)",
+  "tenderskenya.co.ke/c/amref-sacco (open 8 Dec, close 31 Dec 2026)",
+  "asch.africa tracker listing four Amref Sacco categories via globaltenders.com (website design and hosting; event management with sound; photography/videography; design and printing)"
+ ],
+ "addressee": "The Chief Executive Officer",
+ "buyer_address": "Amref Regulated NWDT Sacco Ltd, Nairobi [confirm address on TenderSure]",
+ "re_line": "Prequalification of Suppliers 2027-2029: [Category numbers and names]",
+ "cover_intro": "We refer to your Supplier Prequalification Notice for 2027-2029. Vivanet Solutions Limited, a women-led Nairobi technology company operating since 2013, is pleased to apply for prequalification in the categories listed below.",
+ "categories": [
+  {
+   "name": "[Category no.]: Website Design, Development and Web Domain Hosting",
+   "scope": "Design and build of the Sacco website and member-facing pages, secure hosting, domain and SSL management, updates, backups and support, with options for member portals and integration with the core banking system and M-Pesa.",
+   "brands": "[CMS and hosting platform]"
+  },
+  {
+   "name": "[Category no.]: Event Management (sound and AV)",
+   "scope": "Sound, PA, microphones, screens, projection, lighting and livestreaming for AGMs, delegates' meetings and member education days, with technicians on site; decor, tents and chairs through partners if the category requires them."
+  },
+  {
+   "name": "[Category no.]: Photography, Videography and Documentary Production",
+   "scope": "Event photography and video, livestream recording, short member-education videos and documentaries, edited and delivered in agreed formats. [Confirm Vivanet delivers this directly or with a partner.]"
+  }
+ ],
+ "experience": [
+  [
+   "[Company A]",
+   "[Website design and hosting]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company B]",
+   "[AGM or conference sound, screens and livestreaming]",
+   "[attendees]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company C]",
+   "[Event video or documentary]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ]
+ ]
+}

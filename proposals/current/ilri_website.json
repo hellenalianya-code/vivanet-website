@@ -1,0 +1,100 @@
+{
+ "tender_id": "daca1171a9d6dc7e",
+ "research_date": "2026-12-20",
+ "short_name": "ILRI_Website",
+ "fit": "Strong",
+ "summary": "ILRI (CGIAR research institute, Nairobi) wants its ilri.org corporate website redesigned, built and launched, with post-launch support (ILRI/RFP-017/2026). Pure web work for Vivanet's development team; email submission, 70% technical / 30% price, with a virtual presentation. Closes 15 Jan 2027, 5:00 PM EAT. The intention-to-bid date (2 Dec) has passed - ask ILRI whether late bidders are still accepted.",
+ "buyer": "International Livestock Research Institute (ILRI)",
+ "title": "Design, Development and Launch of the Transformed ILRI Corporate Website (ilri.org), with Post-Launch Support and Maintenance",
+ "doc_title": "Technical Proposal",
+ "reference": "ILRI/RFP-017/2026",
+ "posted": "23 Nov 2026",
+ "closes": "15 Jan 2027, 5:00 PM EAT",
+ "submission_short": "By email only: technical and financial proposals sent separately [addresses to confirm from the RFP]",
+ "why_bid": "This is a full corporate website project (architecture, design, search, editorial tools, governance and maintenance) for a well-known Nairobi-based international research institute. It shows Vivanet's web and digital-transformation capability, comes with a renewable support contract priced by the hour, and the ILRI campus regularly buys events, AV and ICT services too.",
+ "submission": [
+  "Get the RFP from ilri.org/tenders (RFP PDF dated Nov 2026). Read the evaluation criteria and the mandatory pricing template before writing.",
+  "Submit **by email only** as two separate submissions, both quoting **ILRI/RFP-017/2026**: a technical proposal (PDF; may be zipped) and a financial proposal (signed pricing template in PDF plus the same template in Excel). Hard copies are not accepted. [Confirm the two submission email addresses in the RFP; the EasyGrant summary decodes them as ILRI-TechnicalWebsiteDevTender@cgiar.org and ILRI-FinancialWebsiteDevTender@cgiar.org.]",
+  "The technical proposal must contain **no price information**.",
+  "Attachments over 20 MB go in clearly numbered emails, all sent before the deadline. Quote in **US dollars**.",
+  "Deadline **15 January 2027, 17:00 EAT**. Technical opening 18 Jan; virtual presentations 27-29 Jan; award by 19 Feb; kick-off week of 1 March 2027.",
+  "The intention-to-bid date (2 Dec 2026), pre-bid conference (3 Dec) and clarification deadline (11 Dec) have passed. Email ILRI-ProcurementKenya@cgiar.org now to confirm you may still bid and to get the consolidated clarifications and minutes (issued 18 Dec) [confirm address]."
+ ],
+ "fees": [
+  "No bid security or document fee stated in the summary [confirm in the RFP].",
+  "Design, build and launch: fixed price. Post-launch support: fixed hourly rate, renewable annually."
+ ],
+ "decisions": [
+  "Which CMS to propose (e.g. Drupal, WordPress or a headless CMS) [check whether the RFP states a current or preferred platform].",
+  "Bid alone or as a consortium with a design or content-strategy studio? The RFP welcomes firms or consortia.",
+  "Which three or more similar website projects and referees can we show (reference checks are scored)?",
+  "Who presents at the virtual presentation (20 of the 100 technical points)?",
+  "Hourly rates by role for support, as the pricing template requires hours by role and phase."
+ ],
+ "documents": [
+  "Mandatory/statutory documents as listed in the RFP (certificate of incorporation, CR12, KRA PIN and tax compliance certificate) [confirm list]",
+  "Technical proposal: understanding, methodology, work plan, team, approach to architecture, design, search, accessibility, security, editorial governance and support",
+  "CVs of the project team",
+  "Portfolio with links to live websites, and references",
+  "Signed ILRI pricing template (PDF and Excel), in a separate email",
+  "Declarations on debarment, conflict of interest and beneficial ownership as the RFP requires"
+ ],
+ "rules": [
+  "Stage 1 mandatory requirements are pass/fail.",
+  "Technical score: written proposal 80 points plus virtual presentation 20 points; minimum 75 to have the financial proposal opened. Final ranking 70% technical, 30% financial.",
+  "Bidders must disclose conflicts of interest and must not be debarred by a UN body, the World Bank Group or another international organisation.",
+  "Late or hard-copy submissions are not accepted."
+ ],
+ "sources": [
+  "app.easygrant.io summary of ILRI/RFP-017/2026 (AI-generated from ilri.org; read 20 Dec 2026): dates, submission rules, evaluation, timeline",
+  "asch.africa tender tracker (checked 19 Dec 2026): closes 15 Jan 2027, 17:00; confirmed at ilri.org/tenders",
+  "ilri.org/tenders (official notice and RFP PDF) [read the RFP itself before submitting]"
+ ],
+ "addressee": "Procurement Unit",
+ "buyer_address": "International Livestock Research Institute, Old Naivasha Road, P.O. Box 30709-00100, Nairobi [confirm from the RFP]",
+ "re_line": "RFP No. ILRI/RFP-017/2026: Design, Development and Launch of the Transformed ILRI Corporate Website (ilri.org), with Post-Launch Support and Maintenance",
+ "cover_intro": "We refer to your Request for Proposals No. ILRI/RFP-017/2026. Vivanet Solutions Limited, a Nairobi technology company, is pleased to submit our technical proposal for the design, development and launch of the transformed ILRI corporate website, with post-launch support and maintenance. Our financial proposal is submitted separately, as required.",
+ "why_us": "We design, build and support websites and digital platforms for Kenyan and regional organisations, and we stay with clients after launch. For ILRI we would deliver a site that makes research easy to find, lets your communications team publish without developer help, meets accessibility and security standards, and is supported by a Nairobi team in your time zone.",
+ "understanding": "ILRI wants a transformed corporate website, not just a visual refresh or a CMS migration: a new information architecture, design, search and editorial capability, clear governance, and ongoing maintenance. We understand the work covers discovery with ILRI teams and audiences, content strategy and architecture, UX and visual design, development on a sustainable CMS, migration of priority content, search, integrations with ILRI and CGIAR repositories where required, testing (accessibility, performance, security), training of editors, launch, and post-launch support charged at a fixed hourly rate. [Confirm the exact scope, integrations, languages and content volume from the RFP.]",
+ "categories": [
+  {
+   "name": "Discovery, information architecture and design",
+   "scope": "Stakeholder and audience research, content audit, sitemap and information architecture, wireframes, visual design system and prototypes reviewed with ILRI.",
+   "approach": "Short workshops with communications, research and leadership teams; test prototypes with real users before build."
+  },
+  {
+   "name": "Development, search, content migration and launch",
+   "scope": "Build on the agreed CMS with reusable components, site search, editorial workflows and roles, migration of priority content, integrations [confirm], accessibility (WCAG 2.1 AA) and performance testing, security hardening and launch.",
+   "approach": "Agile sprints with a demo every two weeks, a staging site ILRI can review at any time, and a launch checklist with a rollback plan."
+  },
+  {
+   "name": "Training, governance and post-launch support",
+   "scope": "Editor and administrator training, style and governance guide, documentation, and support and maintenance at a fixed hourly rate (updates, patches, fixes, small enhancements), renewable annually.",
+   "approach": "Named support lead, ticketing with agreed response times, monthly reports on uptime, security updates and hours used."
+  }
+ ],
+ "experience": [
+  [
+   "[Company A]",
+   "[Corporate or institutional website design and build]",
+   "[CMS, pages, integrations]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company B]",
+   "[Website or portal with content migration and search]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company C]",
+   "[Website support and maintenance contract]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ]
+ ],
+ "price_note": "Price only in the separate financial proposal, in US dollars, using ILRI's mandatory pricing template: fixed price for design, build and launch, with hours by role and phase, and a fixed hourly rate for post-launch support."
+}

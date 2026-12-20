@@ -1,30 +1,32 @@
 {
- "tender_id": "beb03521d59a50a8",
- "research_date": "2026-12-13",
+ "tender_id": "bc6cbda038ed48f0",
+ "research_date": "2026-12-20",
  "short_name": "ICTA_GEDRMS",
  "fit": "Strong",
- "summary": "World Bank-funded (KDEAP) Government Electronic Document and Records Management System (GEDRMS) and digitisation of manual records, in 6 lots. Systems, records digitisation and data migration fit Vivanet's software and digital-transformation work. Closes 12 Jan 2027; reference, lots and bid security still to be confirmed from the notice.",
+ "summary": "World Bank-funded (KDEAP) government EDRMS (Lot 1) and digitisation of manual records for PSC, Civil Registration, the Attorney General, ODPC and Correctional Services (Lots 2-6). Fits Vivanet's systems and digitisation work; proposal security KES 1M-2M per lot, 80% quality / 20% cost. Listings differ on closing: 28 Jan 2027 (KE-ICTA-573611-NC-RFP) or 23 Feb 2027 (re-issued as KE-ICTA-574614-NC-RFP, 15 Dec) - confirm.",
  "buyer": "ICT Authority (Kenya Digital Economy Acceleration Project)",
  "title": "Government Electronic Document and Records Management System (GEDRMS) and digitisation of manual records, in 6 lots",
  "doc_title": "Technical Proposal",
- "reference": "[KE-ICTA-... confirm from the specific procurement notice]",
- "posted": "[not confirmed]",
- "closes": "12 Jan 2027 [confirm time]",
- "submission_short": "As set out in the RFP [confirm whether physical or electronic; other current KDEAP RFPs require physical delivery to Telposta Towers]",
+ "reference": "KE-ICTA-573611-NC-RFP [a re-issued notice dated 15 Dec 2026 shows KE-ICTA-574614-NC-RFP; confirm which applies]",
+ "posted": "15 Dec 2026 (re-issued notice)",
+ "closes": "28 Jan 2027, 10:00 AM [re-issued notice shows 23 Feb 2027, 10:00 AM; confirm]",
+ "submission_short": "Physical delivery to ICT Authority as stated in the RFP; electronic submission not permitted",
  "why_bid": "It combines a records-management system build with digitisation and data migration, the core of digital transformation work. Bidding only for the lots Vivanet can deliver keeps the scale manageable, and records centres often also need scanning rooms, training rooms and support that Vivanet Care can provide.",
  "submission": [
-  "Download the specific procurement notice and RFP for GEDRMS from icta.go.ke/tenders (also advertised on gaa.go.ke). [Confirm the reference number and lot list.]",
-  "Deadline **12 January 2027** [confirm the time; other KDEAP RFPs close at 10:00 AM EAT].",
-  "World Bank Procurement Regulations for IPF Borrowers apply to KDEAP tenders. Check whether this RFP has a pre-proposal conference and the last date for clarification requests [confirm].",
-  "The related KDEAP IGRP RFP (KE-ICTA-571739-NC-RFP) does not allow electronic submission and needs physical delivery to the 12th Floor, Telposta Towers. [Confirm whether GEDRMS uses the same rule.]",
-  "Enquiries: procurement@ict.go.ke (Deputy Director, Supply Chain Management) [confirm for this RFP]."
+  "Download the RFP free from icta.go.ke/tenders or tenders.go.ke. Documents can also be inspected at ICTA between 09:00 and 16:00 EAT.",
+  "**Electronic procurement is not permitted** and late proposals are rejected. Deliver the sealed proposal to the address in the RFP [confirm; other KDEAP RFPs use 12th Floor, Telposta Towers].",
+  "Closing date: listings differ. The World Bank notice (KE-ICTA-573611-NC-RFP) shows **28 January 2027, 10:00 AM**; a notice issued **15 December 2026** (KE-ICTA-574614-NC-RFP) shows **23 February 2027, 10:00 AM**. Plan for 28 January until ICTA confirms.",
+  "Selection: rated criteria 80%, cost 20%, under the World Bank Procurement Regulations for IPF Borrowers (Sept 2023). Loan/Credit 7289-KE and 7290-KE.",
+  "Each lot has an estimated contract duration of 12 months.",
+  "Enquiries: Deputy Director, Supply Chain Management, ICT Authority [confirm email in the RFP]."
  ],
  "fees": [
-  "Proposal security per lot: [confirm amount in the RFP]. For comparison, IGRP lots need KES 7M to 12M, so budget for a bank guarantee early.",
-  "Women Enterprise Fund bid-bond loans may help if the security is within its limits."
+  "Proposal security per lot: Lot 1 (EDRMS, ICTA) KES 1,000,000; Lot 2 (PSC) KES 2,000,000; Lot 3 (Civil Registration/NRB) KES 1,500,000; Lot 4 (Attorney General) KES 1,500,000; Lot 5 (ODPC) KES 2,000,000; Lot 6 (Correctional Services) KES 1,500,000.",
+  "RFP document: free to download.",
+  "Women Enterprise Fund bid-bond loans may help for a smaller lot if within its limits."
  ],
  "decisions": [
-  "Which of the 6 lots to bid for (digitisation and records lots versus the core EDRMS platform).",
+  "Which lots to bid for: Lot 1 (EDRMS platform, KES 1M security) and/or one or two digitisation lots (KES 1.5M-2M security each).",
   "Bid alone or in a joint venture with an EDRMS platform vendor; World Bank RFPs allow JVs [confirm the maximum members and lead-partner rules].",
   "Turnover and experience thresholds per lot [confirm in Section III] — do we meet them alone?",
   "Key staff: project manager, records management specialist, solution architect, digitisation supervisor."
@@ -45,26 +47,27 @@
   "Late proposals are rejected. [Confirm other rules in the ITP.]"
  ],
  "sources": [
-  "gaa.go.ke all-tenders listing: ICTA (KDEAP) specific procurement notice for GEDRMS and digitisation of manual records in six lots, closing 12 Jan 2027",
-  "icta.go.ke/tenders; tenders.go.ke (KDEAP IGRP RFP KE-ICTA-571739-NC-RFP for submission rules and contacts)"
+  "tenderyetu.com: ICTA (KDEAP) EDRMS and digitisation of manual records in six lots, KE-ICTA-574614-NC-RFP, issued 15 Dec 2026, closes 23 Feb 2027 10:00 AM, lot securities, 80/20 evaluation (read 20 Dec 2026)",
+  "asch.africa tracker citing projects.worldbank.org notice OP00481439: KE-ICTA-573611-NC-RFP, closes 28 Jan 2027 10:00, security KES 500,000 to 6 million per lot (checked 19 Dec 2026)",
+  "kamatatender.co.ke T285968 (closes 28 Jan 2027); gaa.go.ke all-tenders list"
  ],
  "addressee": "Deputy Director, Supply Chain Management",
  "buyer_address": "ICT Authority, Telposta Towers, 12th Floor, Kenyatta Avenue, P.O. Box 27150-00100, Nairobi",
- "re_line": "Request for Proposals: Government Electronic Document and Records Management System (GEDRMS) and Digitisation of Manual Records [Lot numbers]",
+ "re_line": "Request for Proposals KE-ICTA-573611-NC-RFP [confirm reference]: Government EDRMS and Digitisation of Manual Records, [Lot numbers]",
  "understanding": "The ICT Authority, under the World Bank-funded Kenya Digital Economy Acceleration Project, wants to give government a single electronic document and records management system and to convert manual paper records into searchable digital records. We understand the work covers the system itself, scanning and indexing of existing files, migration of the digital records into the new system, integration with existing government platforms, training of records officers, and support after go-live. [Confirm the exact scope of each lot from the RFP.]",
  "categories": [
   {
-   "name": "[Lot: EDRMS platform supply, configuration and integration]",
+   "name": "Lot 1: Government-wide EDRMS (ICT Authority)",
    "scope": "Supply or configure the EDRMS platform, design file plans and retention schedules with the records teams, set up workflows and access controls, and integrate with other government systems through APIs.",
    "approach": "Start with a records survey in pilot ministries, configure in short cycles that users test, then roll out ministry by ministry with training and a help desk."
   },
   {
-   "name": "[Lot: Digitisation of manual records]",
+   "name": "Lots 2-6: Digitisation of manual records (PSC, Civil Registration/NRB, Attorney General, ODPC, Correctional Services) [choose lots]",
    "scope": "Prepare, scan, index and quality-check paper records; capture metadata; load images and metadata into the EDRMS; return or archive the paper as agreed.",
    "approach": "Set up secure scanning stations on site, use double-check quality control on a sample of every batch, and report progress daily against agreed volumes."
   },
   {
-   "name": "[Lot: Training, change management and support]",
+   "name": "Training, change management and support (all lots)",
    "scope": "Train records officers and users, run train-the-trainer sessions, provide user guides and a support desk, and deliver hybrid training rooms where needed.",
    "approach": "Combine classroom and virtual sessions; Vivanet can equip training rooms with cameras, displays and conferencing so sessions reach county and regional offices."
   }
