@@ -9,13 +9,6 @@
    "last_checked": "2026-12-24"
   },
   {
-   "buyer": "CGIAR (procurement for its Nairobi centres)",
-   "url": "https://www.cgiar.org/careers/procurement/",
-   "why": "research centres in Nairobi buy websites, systems and AV; url failed on 24 Dec 2026 (client error) - find the current procurement page",
-   "verified": false,
-   "last_checked": "2026-12-24"
-  },
-  {
    "buyer": "CIFOR-ICRAF (World Agroforestry), Gigiri",
    "url": "https://www.cifor-icraf.org/",
    "why": "no tenders link on the home page (24 Dec 2026); search for CIFOR-ICRAF procurement notices on developmentaid.org",
@@ -44,31 +37,10 @@
    "last_checked": "2026-12-24"
   },
   {
-   "buyer": "Kenya Power (KPLC)",
-   "url": "https://www.kplc.co.ke/category/view/50/tenders",
-   "why": "security systems, telephony, data systems; caught 12 days late. Own page failed on 24 Dec 2026 (client error); use kamatatender.co.ke/trades/ict and MyGov meanwhile",
-   "verified": false,
-   "last_checked": "2026-12-24"
-  },
-  {
-   "buyer": "KenGen",
-   "url": "https://www.kengen.co.ke/index.php/tenders.html",
-   "why": "state corporation, recurring ICT and AV buyer. Own page failed on 24 Dec 2026 (client error); use kamatatender.co.ke/trades/ict meanwhile",
-   "verified": false,
-   "last_checked": "2026-12-24"
-  },
-  {
    "buyer": "Amref Health Africa",
    "url": "https://amref.org/tenders/",
    "why": "NGO; Amref Sacco prequalification caught 10 days late",
    "verified": true,
-   "last_checked": "2026-12-24"
-  },
-  {
-   "buyer": "Amref Sacco",
-   "url": "https://www.tenderyetu.com/",
-   "why": "own site unreachable on 24 Dec 2026; it posts prequalifications on TenderSure and tenderyetu.com",
-   "verified": false,
    "last_checked": "2026-12-24"
   },
   {
@@ -156,13 +128,6 @@
    "last_checked": "2026-12-24"
   },
   {
-   "buyer": "Strathmore University",
-   "url": "https://www.tenderskenya.co.ke/c/strathmore-university",
-   "why": "no tenders page on strathmore.edu; prequalification 2027-2029 (closed 19 Dec 2026) was listed on tenderskenya and TenderSure",
-   "verified": false,
-   "last_checked": "2026-12-24"
-  },
-  {
    "buyer": "USIU-Africa",
    "url": "https://www.usiu.ac.ke/tender-opportunities/",
    "why": "find tenders page",
@@ -202,13 +167,6 @@
    "url": "https://ksg.ac.ke/tenders/",
    "why": "virtual classrooms, AV",
    "verified": true,
-   "last_checked": "2026-12-24"
-  },
-  {
-   "buyer": "Nairobi City County",
-   "url": "https://nairobi.go.ke/tenders",
-   "why": "tenders page linked from home page; returned a server error on 24 Dec 2026",
-   "verified": false,
    "last_checked": "2026-12-24"
   },
   {
@@ -353,7 +311,7 @@
   {
    "buyer": "kamatatender.co.ke ICT trade list",
    "url": "https://kamatatender.co.ke/trades/ict",
-   "why": "full government ICT list with references and closing dates (Kenya Power, KenGen, CBK, KNH, ICTA)",
+   "why": "full government ICT list with references and closing dates (Kenya Power, KenGen, CBK, KNH, ICTA); also covers Kenya Power and KenGen, whose own tender pages fail (removed 24 Dec 2026)",
    "verified": true,
    "last_checked": "2026-12-24"
   },
