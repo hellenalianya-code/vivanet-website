@@ -1,6 +1,6 @@
 {
  "tender_id": "bc6cbda038ed48f0",
- "research_date": "2026-12-20",
+ "research_date": "2026-12-24",
  "short_name": "ICTA_GEDRMS",
  "fit": "Strong",
  "summary": "World Bank-funded (KDEAP) government EDRMS (Lot 1) and digitisation of manual records for PSC, Civil Registration, the Attorney General, ODPC and Correctional Services (Lots 2-6). Fits Vivanet's systems and digitisation work; proposal security KES 1M-2M per lot, 80% quality / 20% cost. Listings differ on closing: 28 Jan 2027 (KE-ICTA-573611-NC-RFP) or 23 Feb 2027 (re-issued as KE-ICTA-574614-NC-RFP, 15 Dec) - confirm.",
@@ -49,7 +49,8 @@
  "sources": [
   "tenderyetu.com: ICTA (KDEAP) EDRMS and digitisation of manual records in six lots, KE-ICTA-574614-NC-RFP, issued 15 Dec 2026, closes 23 Feb 2027 10:00 AM, lot securities, 80/20 evaluation (read 20 Dec 2026)",
   "asch.africa tracker citing projects.worldbank.org notice OP00481439: KE-ICTA-573611-NC-RFP, closes 28 Jan 2027 10:00, security KES 500,000 to 6 million per lot (checked 19 Dec 2026)",
-  "kamatatender.co.ke T285968 (closes 28 Jan 2027); gaa.go.ke all-tenders list"
+  "kamatatender.co.ke T285968 (closes 28 Jan 2027); gaa.go.ke all-tenders list",
+  "kamatatender.co.ke ICT list (read 24 Dec 2026): KE-ICTA-573611-NC-RFP still listed, closing 28 Jan 2027"
  ],
  "addressee": "Deputy Director, Supply Chain Management",
  "buyer_address": "ICT Authority, Telposta Towers, 12th Floor, Kenyatta Avenue, P.O. Box 27150-00100, Nairobi",

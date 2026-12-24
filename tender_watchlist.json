@@ -5,277 +5,420 @@
    "buyer": "ILRI (International Livestock Research Institute)",
    "url": "https://www.ilri.org/tenders",
    "why": "posted the ilri.org website RFP only here and on easygrant.io; caught 27 days late in Dec 2026",
-   "verified": true
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "CGIAR (procurement for its Nairobi centres)",
    "url": "https://www.cgiar.org/careers/procurement/",
-   "why": "research centres in Nairobi buy websites, systems and AV",
-   "verified": false
+   "why": "research centres in Nairobi buy websites, systems and AV; url failed on 24 Dec 2026 (client error) - find the current procurement page",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "CIFOR-ICRAF (World Agroforestry), Gigiri",
    "url": "https://www.cifor-icraf.org/",
-   "why": "find its procurement/tenders page",
-   "verified": false
+   "why": "no tenders link on the home page (24 Dec 2026); search for CIFOR-ICRAF procurement notices on developmentaid.org",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Ethics and Anti-Corruption Commission (EACC)",
    "url": "https://eacc.go.ke/en/default/tenders/",
-   "why": "case management system tender caught 26 days late",
-   "verified": false
+   "why": "case management system tender caught 26 days late; CCTV and access control tender EACC/183/0011/2026-27",
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Office of the Registrar of Political Parties (ORPP)",
-   "url": "https://orpp.or.ke/",
+   "url": "https://orpp.or.ke/tenders/",
    "why": "IPPMS upgrade caught 9 days late; find its tenders page",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "ICT Authority (ICTA) and KDEAP",
    "url": "https://icta.go.ke/tenders",
    "why": "main government ICT buyer; KDEAP World Bank items caught 19 days late",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Kenya Power (KPLC)",
    "url": "https://www.kplc.co.ke/category/view/50/tenders",
-   "why": "security systems, telephony, data systems; caught 12 days late",
-   "verified": false
+   "why": "security systems, telephony, data systems; caught 12 days late. Own page failed on 24 Dec 2026 (client error); use kamatatender.co.ke/trades/ict and MyGov meanwhile",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "KenGen",
    "url": "https://www.kengen.co.ke/index.php/tenders.html",
-   "why": "state corporation, recurring ICT and AV buyer",
-   "verified": false
+   "why": "state corporation, recurring ICT and AV buyer. Own page failed on 24 Dec 2026 (client error); use kamatatender.co.ke/trades/ict meanwhile",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Amref Health Africa",
    "url": "https://amref.org/tenders/",
    "why": "NGO; Amref Sacco prequalification caught 10 days late",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Amref Sacco",
-   "url": "https://amrefsacco.co.ke/",
-   "why": "find tenders/prequalification page",
-   "verified": false
+   "url": "https://www.tenderyetu.com/",
+   "why": "own site unreachable on 24 Dec 2026; it posts prequalifications on TenderSure and tenderyetu.com",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "UNGM (all UN agencies in Kenya)",
    "url": "https://www.ungm.org/Public/Notice",
-   "why": "filter country Kenya; UNON, UNEP, UNDP, UN-Habitat, UNOPS, WFP, UNHCR, IOM, UNICEF",
-   "verified": false
+   "why": "filter country Kenya; UNON, UNEP, UNDP, UN-Habitat, UNOPS, WFP, UNHCR, IOM, UNICEF. UPU website RFP (notice 325544) caught 13 days late on 2026-12-24; also search UNGM by keyword 'website' and 'content management' with no country filter",
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "UNDP procurement notices",
    "url": "https://procurement-notices.undp.org/",
-   "why": "filter Kenya",
-   "verified": false
+   "why": "filter Kenya; the static page is stale (2024) - open in a browser",
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "UNICEF Kenya supply",
-   "url": "https://www.unicef.org/kenya/",
-   "why": "find procurement notices",
-   "verified": false
+   "url": "https://www.ungm.org/Public/Notice",
+   "why": "UNICEF Kenya has no tenders page (work-with-us links only to jobs); it posts on UNGM",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Kenya Revenue Authority (KRA)",
-   "url": "https://www.kra.go.ke/",
-   "why": "find tenders page",
-   "verified": false
+   "url": "https://www.kra.go.ke/tenders",
+   "why": "DAM solution tender caught 9 days late on 2026-12-24; first posted on kra.go.ke/tenders (released 15 Dec 2026)",
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Kenya Bureau of Standards (KEBS)",
    "url": "https://www.kebs.org/",
    "why": "events, display hire, systems; find tenders page",
-   "verified": false
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Central Bank of Kenya (CBK)",
    "url": "https://www.centralbank.go.ke/tenders/",
-   "why": "AV and systems",
-   "verified": false
+   "why": "AV and systems; use the 2026-2027 filter in a browser",
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Kenyatta International Convention Centre (KICC)",
-   "url": "https://kicc.co.ke/",
+   "url": "https://kicc.co.ke/tenders/",
    "why": "AV and event equipment; find tenders page",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Kenya Ports Authority (KPA)",
-   "url": "https://www.kpa.co.ke/",
-   "why": "find tenders page",
-   "verified": false
+   "url": "https://www.kpa.co.ke/Procurement",
+   "why": "Microsoft licences tender KPA/060/2026-27/ICT caught 31 days late on 2026-12-24; first posted on kpa.co.ke/Procurement (23 Nov 2026)",
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Konza Technopolis",
-   "url": "https://konza.go.ke/",
+   "url": "https://konza.go.ke/tenders/",
    "why": "ICT and smart-city systems; find tenders page",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "University of Nairobi",
-   "url": "https://procurement.uonbi.ac.ke/",
+   "url": "https://procurement.uonbi.ac.ke/index.php/featured-articles",
    "why": "LMS, lecture capture, AV",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Kenyatta University",
-   "url": "https://www.ku.ac.ke/",
+   "url": "https://www.ku.ac.ke/services/svc-procurement",
    "why": "find tenders page",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "JKUAT",
-   "url": "https://www.jkuat.ac.ke/",
+   "url": "https://www.jkuat.ac.ke/tenders-2026/",
    "why": "find tenders page",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Strathmore University",
-   "url": "https://strathmore.edu/",
-   "why": "past proposal; find tenders/prequalification page",
-   "verified": false
+   "url": "https://www.tenderskenya.co.ke/c/strathmore-university",
+   "why": "no tenders page on strathmore.edu; prequalification 2027-2029 (closed 19 Dec 2026) was listed on tenderskenya and TenderSure",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "USIU-Africa",
-   "url": "https://www.usiu.ac.ke/",
+   "url": "https://www.usiu.ac.ke/tender-opportunities/",
    "why": "find tenders page",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Aga Khan University (Nairobi)",
    "url": "https://www.aku.edu/",
-   "why": "find procurement notices for East Africa",
-   "verified": false
+   "why": "no tenders link on aku.edu home page (24 Dec 2026); search developmentaid.org for AKU Nairobi notices",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "KEMRI",
-   "url": "https://www.kemri.go.ke/",
+   "url": "https://www.kemri.go.ke/procurement",
    "why": "find tenders page",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Open University of Kenya",
-   "url": "https://ouk.ac.ke/",
+   "url": "https://ouk.ac.ke/tenders",
    "why": "e-learning, studios, LMS",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "KICD (Kenya Institute of Curriculum Development)",
-   "url": "https://kicd.ac.ke/",
+   "url": "https://kicd.ac.ke/kicd-tenders/",
    "why": "e-learning, media production",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Kenya School of Government (KSG)",
-   "url": "https://www.ksg.ac.ke/",
+   "url": "https://ksg.ac.ke/tenders/",
    "why": "virtual classrooms, AV",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Nairobi City County",
-   "url": "https://nairobi.go.ke/",
-   "why": "find tenders page",
-   "verified": false
+   "url": "https://nairobi.go.ke/tenders",
+   "why": "tenders page linked from home page; returned a server error on 24 Dec 2026",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Public Procurement Information Portal",
    "url": "https://tenders.go.ke/",
-   "why": "all government tenders; search ICT, website, CCTV, audio visual",
-   "verified": false
+   "why": "all government tenders; search ICT, website, CCTV, audio visual. Loads by script - open in a browser",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Government e-procurement (eGP)",
    "url": "https://egpkenya.go.ke/",
-   "why": "newer government tenders",
-   "verified": false
+   "why": "newer government tenders; loads by script - open in a browser",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "African Development Bank (procurement)",
    "url": "https://www.afdb.org/en/projects-and-operations/procurement",
-   "why": "Kenya projects",
-   "verified": false
+   "why": "Kenya projects; filter by country",
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "KCB Group",
-   "url": "https://ke.kcbgroup.com/",
+   "url": "https://ke.kcbgroup.com/suppliers",
    "why": "supplier registration windows",
-   "verified": false
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Equity Bank",
    "url": "https://equitygroupholdings.com/",
-   "why": "supplier registration windows",
-   "verified": false
+   "why": "no tenders or supplier page found on equitygroupholdings.com (24 Dec 2026)",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Safaricom",
    "url": "https://www.safaricom.co.ke/",
-   "why": "supplier portal / tenders",
-   "verified": false
+   "why": "supplier portal / tenders; no link found in the home page text (24 Dec 2026)",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "globaltenders.com: Kenya software tenders (all buyer types)",
    "url": "https://www.globaltenders.com/kenya/ke-software-tenders",
    "why": "listing with posted dates, updated daily; open each 'View Detail' for buyer and reference",
-   "verified": true
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "globaltenders.com: Kenya sector index",
    "url": "https://www.globaltenders.com/kenya/",
-   "why": "find and add the Kenya category pages for website development, IT/ICT, CCTV/security systems, audio visual, events and conferences",
-   "verified": true
+   "why": "category pages added below as their own entries (24 Dec 2026); there is no separate Kenya website, audio visual or events category",
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "EABL / Kenya Breweries (FMCG)",
    "url": "https://www.eabl.com/",
-   "why": "FMCG; events, AV, CCTV, digital; find supplier/tender page",
-   "verified": false
+   "why": "FMCG; no supplier/tender page on eabl.com (24 Dec 2026); watch tenderyetu and TenderSure",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Bidco Africa (FMCG)",
    "url": "https://www.bidcoafrica.com/",
-   "why": "FMCG; find supplier registration/tenders",
-   "verified": false
+   "why": "FMCG; no supplier page on bidcoafrica.com (24 Dec 2026); contact happy@bidcoafrica.com",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Unilever Kenya (FMCG)",
    "url": "https://www.unilever-ewa.com/",
-   "why": "FMCG; supplier onboarding usually via a portal; find it",
-   "verified": false
+   "why": "FMCG; unilever-ewa.com redirects to unilevernigeria.com (24 Dec 2026); find the Kenya supplier portal",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Nestle Kenya / East Africa (FMCG)",
    "url": "https://www.nestle-esar.com/",
-   "why": "FMCG; find supplier page",
-   "verified": false
+   "why": "FMCG; no supplier page found on nestle-esar.com (24 Dec 2026)",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Coca-Cola Beverages Africa Kenya / Almasi (FMCG)",
-   "url": "https://www.ccbagroup.com/",
-   "why": "FMCG; find supplier/tender page",
-   "verified": false
+   "url": "https://www.ccbagroup.com/suppliers/",
+   "why": "FMCG; SAP Ariba sourcing by invitation; supplier queries to procurementexcellencesupport@ccbagroup.com",
+   "verified": true,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Brookside Dairy (FMCG)",
    "url": "https://www.brookside.co.ke/",
-   "why": "FMCG; find tenders/supplier page",
-   "verified": false
+   "why": "FMCG; no supplier page on brookside.co.ke (24 Dec 2026)",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "BAT Kenya (FMCG)",
    "url": "https://www.batkenya.com/",
-   "why": "FMCG; find supplier page",
-   "verified": false
+   "why": "FMCG; no supplier page on batkenya.com (24 Dec 2026)",
+   "verified": false,
+   "last_checked": "2026-12-24"
   },
   {
    "buyer": "Pwani Oil, Kapa Oil, Menengai Oil, Kenafric, Haco, Del Monte Kenya (FMCG)",
    "url": "https://www.google.com/search?q=supplier+prequalification+Kenya+FMCG",
    "why": "FMCG group; find each company's supplier/prequalification notices",
    "verified": false
+  },
+  {
+   "buyer": "GROOTS Kenya (NGO)",
+   "url": "https://www.developmentaid.org/tenders/view/1852789/expression-of-interest-eoi-prequalification-of-suppliers-and-service-providers-for-groots-kenya-fina",
+   "why": "prequalification caught 9 days late on 2026-12-24; first posted on developmentaid.org (15 Dec 2026); also check developmentaid.org Kenya tenders in a browser",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "Britam Holdings (insurer)",
+   "url": "https://ke.britam.com/about-us/open-tenders",
+   "why": "insurance management system RFP caught 8 days late on 2026-12-24; first posted on its own open-tenders page (16 Dec 2026)",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "Science for Africa Foundation (SFA Foundation)",
+   "url": "https://scienceforafrica.foundation/tenders",
+   "why": "Nairobi foundation; SharePoint intranet and DMS RFP (closes 29 Jan 2027) posted on its own site and TenderSure",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "TenderSure (Saccos, NGOs, companies' prequalifications)",
+   "url": "https://www.tendersure.africa/tenders",
+   "why": "Amref Sacco, De Heus, SNV and SFA run bids here; open-bids page loads by script - use the tender bulletin",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "kamatatender.co.ke ICT trade list",
+   "url": "https://kamatatender.co.ke/trades/ict",
+   "why": "full government ICT list with references and closing dates (Kenya Power, KenGen, CBK, KNH, ICTA)",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "kenyatenders.com CCTV tenders",
+   "url": "https://www.kenyatenders.com/products-services/cctv-tenders/",
+   "why": "CCTV tenders with published dates on detail pages (Nyeri Water, NIA found 24 Dec 2026)",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "kenyatenders.com events tenders",
+   "url": "https://www.kenyatenders.com/keywords/events-tenders/",
+   "why": "event management and PA system tenders",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "globaltenders.com: Kenya information technology tenders",
+   "url": "https://www.globaltenders.com/kenya/ke-information-technology-tenders",
+   "why": "IT, CCTV, AV production and telecoms notices with posted dates; open 'View Detail' for buyer",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "globaltenders.com: Kenya security services tenders",
+   "url": "https://www.globaltenders.com/kenya/ke-security-tenders",
+   "why": "CCTV / security systems (no separate CCTV category)",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "globaltenders.com: Kenya fire safety and security tenders",
+   "url": "https://www.globaltenders.com/kenya/ke-fire-safety-tenders",
+   "why": "security systems",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "globaltenders.com: Kenya access control and smart cards tenders",
+   "url": "https://www.globaltenders.com/kenya/ke-access-control-smart-cards-tenders",
+   "why": "access control and CCTV",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "globaltenders.com: Kenya entertainment and media tenders",
+   "url": "https://www.globaltenders.com/kenya/ke-entertainment-media-tenders",
+   "why": "nearest category to audio visual and events/conferences (event management, PA, photography/video)",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "globaltenders.com: Kenya technology hardware tenders",
+   "url": "https://www.globaltenders.com/kenya/ke-technology-hardware-tenders",
+   "why": "ICT hardware, screens and equipment",
+   "verified": true,
+   "last_checked": "2026-12-24"
+  },
+  {
+   "buyer": "asch.africa tender tracker",
+   "url": "https://asch.africa/tenders/",
+   "why": "communications, web and AV tenders with closing dates, checked twice a week",
+   "verified": true,
+   "last_checked": "2026-12-24"
   }
  ]
 }

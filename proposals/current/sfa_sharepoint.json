@@ -1,0 +1,95 @@
+{
+ "tender_id": "638dc45270807d8f",
+ "research_date": "2026-12-24",
+ "short_name": "SFA_SharePoint",
+ "fit": "Strong",
+ "summary": "The Science for Africa Foundation (Nairobi) wants a consultant to design and implement a SharePoint intranet and a governed document management system in Microsoft 365, and migrate priority content from shared drives. A contained Microsoft 365 build that fits Vivanet's software and digital-transformation work, and could lead to collaboration/Teams and meeting-room work. Apply online on TenderSure; closes 29 Jan 2027, 10:00 PM EAT.",
+ "buyer": "Science for Africa Foundation (SFA Foundation)",
+ "title": "Consultancy to Design and Implement a SharePoint Intranet, Document Management System and Data Migration",
+ "doc_title": "Technical Proposal",
+ "reference": "[not shown on the listing; confirm in the RFP on TenderSure]",
+ "posted": "21 Dec 2026 (globaltenders.com listing) [confirm on the RFP]",
+ "closes": "29 Jan 2027, 10:00 PM EAT",
+ "submission_short": "Online only, through TenderSure (tendersure.africa/open-bids/science-for-africa-foundation-tender-2027)",
+ "why_bid": "This is a Microsoft 365 project with a clear scope (intranet, document management, migration) for a Nairobi-based foundation that already uses SharePoint. It suits Vivanet's software and digital-transformation team, can be delivered and supported locally, and opens the door to related work such as Microsoft Teams collaboration, meeting-room video conferencing and ongoing Vivanet Care support.",
+ "submission": [
+  "Open the SFA Foundation tender page (scienceforafrica.foundation/tenders) and click **APPLY HERE**, which goes to TenderSure: tendersure.africa/open-bids/science-for-africa-foundation-tender-2027.",
+  "Register Vivanet on TenderSure if not already registered, download the full RFP and read the terms of reference, evaluation criteria and required formats before writing.",
+  "Deadline **Friday 29 January 2027, 10:00 PM EAT** (as stated on the SFA tender page). Submit well before the deadline; TenderSure closes automatically.",
+  "[Confirm in the RFP whether technical and financial proposals are uploaded separately, the currency, and any clarification deadline.]"
+ ],
+ "fees": [
+  "TenderSure access or document fee: [not shown; confirm on TenderSure].",
+  "Bid security: [not shown; confirm in the RFP]."
+ ],
+ "decisions": [
+  "Who leads the project: name a Microsoft 365 / SharePoint lead with relevant certifications [confirm who in Vivanet holds them].",
+  "Bid alone or with a Microsoft partner for licensing and migration tooling?",
+  "Which migration tool to propose (e.g. Microsoft SharePoint Migration Tool or a third-party tool) and how much content is in scope [confirm volume in the RFP].",
+  "Which two or three similar SharePoint, intranet or document-management projects and referees can we show?",
+  "Fee model: fixed price per phase, or days by role, as the RFP requires."
+ ],
+ "documents": [
+  "Certificate of incorporation, CR12, KRA PIN and valid tax compliance certificate [confirm the RFP's list]",
+  "Technical proposal: understanding, methodology, work plan, information architecture approach, governance, migration plan, training and handover",
+  "CVs of the project team (SharePoint architect, developer, migration specialist, trainer)",
+  "Portfolio of similar intranet / DMS work with references",
+  "Financial proposal in the RFP's format",
+  "Any declarations the RFP requires (conflict of interest, anti-fraud, sanctions)"
+ ],
+ "rules": [
+  "Applications are accepted only online through TenderSure, as stated on the SFA tender page.",
+  "[Confirm the evaluation criteria and weights in the RFP.]"
+ ],
+ "sources": [
+  "scienceforafrica.foundation/tenders and the tender detail page (read 24 Dec 2026): title, scope summary, deadline 29 Jan 2027 10:00 PM EAT, TenderSure link, SFA address and phone",
+  "globaltenders.com detail page (GT ref. 153109479): posted 21 Dec 2026, contract type consultancy"
+ ],
+ "addressee": "The Procurement Team",
+ "buyer_address": "Science for Africa Foundation, P.O. Box 50877-00100, Nairobi. Tel: +254 705 199 199 [confirm the physical address from the RFP]",
+ "re_line": "Request for Proposals: Consultancy to Design and Implement a SharePoint Intranet, Document Management System and Data Migration",
+ "cover_intro": "We refer to your Request for Proposals for a consultancy to design and implement a SharePoint intranet, a document management system and data migration. Vivanet Solutions Limited, a Nairobi technology company, is pleased to submit our technical proposal.",
+ "why_us": "We design, build and support digital platforms for Kenyan and regional organisations, and we stay with our clients after go-live. For the SFA Foundation we would deliver an intranet your staff actually use, a document management system with clear structure, permissions and retention, and a careful migration from shared drives, all within your existing Microsoft 365 environment and supported by a Nairobi team in your time zone.",
+ "understanding": "The SFA Foundation already uses SharePoint and wants to (1) design and implement a SharePoint intranet that brings news, policies, resources and collaboration into one place, (2) set up a governed document management system with a clear structure, metadata, permissions and retention, and (3) migrate priority content from shared drives into the new structure. We understand the work includes discovery with SFA teams, information architecture, configuration and build, migration, testing, training and handover, with governance that SFA can maintain itself. [Confirm the number of users, content volume, languages, integrations and any retention or compliance requirements from the RFP.]",
+ "categories": [
+  {
+   "name": "Discovery, information architecture and governance",
+   "scope": "Workshops with SFA teams, content and shared-drive audit, intranet sitemap, document library structure, metadata and naming conventions, permission model, retention labels and a governance plan.",
+   "approach": "Short workshops per department; agree the structure on a clickable prototype before build."
+  },
+  {
+   "name": "SharePoint intranet and document management build",
+   "scope": "Configure the intranet home and department sites (news, policies, events, resources, staff directory), document libraries, content types and metadata, version control, approval workflows with Power Automate where needed, search and Teams integration.",
+   "approach": "Build in a staging site SFA can review every two weeks; use out-of-the-box Microsoft 365 features first to keep it easy to maintain."
+  },
+  {
+   "name": "Data migration, training and handover",
+   "scope": "Migration plan, clean-up rules, pilot migration, full migration of priority content from shared drives with permissions mapped, validation reports, admin and end-user training, user guides and a handover pack; optional post-go-live support.",
+   "approach": "Migrate in waves by department with a sign-off after each wave; keep the old shares read-only until SFA confirms the migration."
+  }
+ ],
+ "experience": [
+  [
+   "[Client A]",
+   "[SharePoint or Microsoft 365 intranet]",
+   "[scope, users]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Client B]",
+   "[Document management / records system]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Client C]",
+   "[Data migration from file shares]",
+   "[scope, volume]",
+   "[year]",
+   "[value]"
+  ]
+ ],
+ "price_note": "Price only in the financial proposal, in the format the RFP requires [confirm currency and format]: fixed price by phase (discovery and design, build, migration, training and handover), with day rates for any optional support."
+}
