@@ -1,0 +1,95 @@
+{
+ "tender_id": "d4ebc6aa7a2e8a24",
+ "research_date": "2026-12-27",
+ "short_name": "SAF_Website",
+ "fit": "Good",
+ "summary": "The Sports, Arts and Social Development Fund wants its website designed, developed, deployed and maintained. Open to all, no bid security, submitted on the government e-GP portal. A small website build with a maintenance tail; very short window: closes 6 Jan 2027, 11:00 AM [confirm the date on e-GP, as one clause of the notice says 2026].",
+ "buyer": "Sports, Arts and Social Development Fund (SAF)",
+ "title": "Design, Development, Deployment and Maintenance of the Sports and Arts Fund (SAF) Website",
+ "doc_title": "Technical Proposal",
+ "reference": "[not shown in the notice; confirm on egpkenya.go.ke]",
+ "posted": "22 Dec 2026 (MyGov weekly notice)",
+ "closes": "6 Jan 2027, 11:00 AM [confirm on e-GP]",
+ "submission_short": "Online through the government e-GP portal (egpkenya.go.ke)",
+ "why_bid": "A website design, build and maintenance job for a national fund is squarely within Vivanet's web development work. It is open to all with no bid security, so the cost of bidding is low, and maintenance keeps the relationship going. Sports and arts events may also need event AV and livestreaming later.",
+ "submission": [
+  "Find the tender on **egpkenya.go.ke** (search for Sports, Arts and Social Development Fund) and download the document.",
+  "Vivanet must be registered on e-GP with a valid tax compliance certificate before it can submit.",
+  "Deadline **6 January 2027, 11:00 AM** [the notice shows 2026 in one clause; confirm the year and time on e-GP].",
+  "No pre-bid meeting was listed. [Confirm the clarification deadline.]"
+ ],
+ "fees": [
+  "Bid security: none required (per the notice).",
+  "Document fee: [confirm; e-GP documents are usually free]."
+ ],
+ "decisions": [
+  "Which CMS to propose (e.g. WordPress or Drupal) and who hosts it [confirm the hosting requirement in the document].",
+  "Can the team produce a proposal, design mock-ups (if required) and price over the holidays by 6 January?",
+  "Maintenance period and service levels we will commit to.",
+  "Which two or three similar websites we show as references."
+ ],
+ "documents": [
+  "Certificate of incorporation and CR12",
+  "KRA PIN and valid tax compliance certificate",
+  "Completed form of tender and price schedule",
+  "Technical proposal: understanding, sitemap, design approach, CMS, hosting, security, accessibility, content migration, training and maintenance",
+  "CVs of the web team (project lead, designer, developer)",
+  "Portfolio of similar websites with links and references",
+  "Signed declarations required by the document"
+ ],
+ "rules": [
+  "Submission only through e-GP; late bids are rejected.",
+  "[Confirm evaluation criteria and any eligibility requirements in the document.]"
+ ],
+ "sources": [
+  "MyGov weekly, 22 Dec 2026 (gaa.go.ke): Sports, Arts and Social Development Fund notice, item 6, website design, development, deployment and maintenance; open to all; no bid security; e-GP; closes 6th January, 11:00 AM (read from a partial summary of the PDF; confirm)"
+ ],
+ "addressee": "The Chief Executive Officer",
+ "buyer_address": "Sports, Arts and Social Development Fund, Nairobi [confirm the address from the tender document]",
+ "re_line": "Tender for the Design, Development, Deployment and Maintenance of the Sports and Arts Fund (SAF) Website",
+ "cover_intro": "We refer to your tender for the design, development, deployment and maintenance of the SAF website. Vivanet Solutions Limited, a Nairobi technology company, is pleased to submit our technical proposal.",
+ "why_us": "We design, build and support websites and digital platforms for Kenyan organisations, and we stay with our clients after launch. For SAF we would deliver a fast, secure and accessible website that staff can update themselves, with clear information for applicants and the public, and maintenance from a Nairobi team.",
+ "understanding": "SAF wants a new website designed, developed, deployed and maintained, presenting the Fund's mandate, programmes, funding calls, news and documents to athletes, artists, partners and the public. [Confirm the required pages and features, CMS, hosting, integrations (e.g. application portal, social media), content migration, languages, accessibility and the maintenance period from the tender document.]",
+ "categories": [
+  {
+   "name": "Discovery, sitemap and design",
+   "scope": "Workshops with SAF, content audit, sitemap, wireframes and visual design in SAF branding, approved before build."
+  },
+  {
+   "name": "Development and content",
+   "scope": "Build on a maintainable CMS, responsive and accessible pages, news, downloads and calls sections, search, contact forms and social media links; migration of existing content."
+  },
+  {
+   "name": "Deployment, security and training",
+   "scope": "Hosting set-up or deployment to SAF's host, SSL, backups, security hardening, analytics, testing and training of SAF content editors."
+  },
+  {
+   "name": "Maintenance and support",
+   "scope": "Updates, security patches, backups, uptime monitoring and content support for the maintenance period [confirm period]."
+  }
+ ],
+ "experience": [
+  [
+   "[Company A]",
+   "[Website design and development]",
+   "[scope, link]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company B]",
+   "[Website maintenance / hosting]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company C]",
+   "[Portal or CMS build]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ]
+ ],
+ "price_note": "Use the price schedule in the tender; separate the build price from the annual maintenance and hosting price, inclusive of VAT."
+}

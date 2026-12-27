@@ -1,0 +1,108 @@
+{
+ "tender_id": "539c7998f0d92801",
+ "research_date": "2026-12-27",
+ "short_name": "KPLC_IESR_CCTV",
+ "fit": "Strong",
+ "summary": "Kenya Power wants an IP-CCTV and biometric access control system designed, supplied, installed, integrated, commissioned and maintained at its IESR complex (KP Training School, Ruaraka) and Liveline phase 2 (KP1/1/3A/4/1/OT/003/26-27). One Nairobi site and core Vivanet security-systems work with a maintenance tail. Site visit Wed 6 Jan 2027, 10:30 AM; closes Tue 19 Jan 2027, 10:00 AM.",
+ "buyer": "The Kenya Power and Lighting Company PLC",
+ "title": "Design, Supply, Installation, Configuration, Integration, Testing, Commissioning and Service Maintenance of IP-CCTV and Biometric Access Control System for IESR Complex and Liveline Phase 2",
+ "doc_title": "Technical Proposal",
+ "reference": "KP1/1/3A/4/1/OT/003/26-27",
+ "posted": "22 Dec 2026 (MyGov weekly notice)",
+ "closes": "19 Jan 2027, 10:00 AM",
+ "submission_short": "As set out in the tender document on kplc.co.ke [confirm: Kenya Power e-procurement portal or tender box]",
+ "why_bid": "This is a complete security-systems job at one site in Nairobi: design, IP cameras, biometric access control, integration, commissioning and maintenance. It matches Vivanet's CCTV and access control work exactly, keeps installation close to our base, and the service maintenance part gives recurring income and a reference with Kenya Power, which is buying several more CCTV and access control systems this season (stores and key offices, OT/025, closes 26 Jan).",
+ "submission": [
+  "Download the tender document for **KP1/1/3A/4/1/OT/003/26-27** from kplc.co.ke (tenders page or e-procurement portal).",
+  "**Site visit: Wednesday 6 January 2027, 10:30 AM, KP Training School, Ruaraka (IESR).** [Confirm in the tender document whether attendance is mandatory and whether a site visit certificate must be attached.]",
+  "Deadline **Tuesday 19 January 2027, 10:00 AM**. [Confirm submission method: Kenya Power normally uses its e-procurement portal.]",
+  "Check kplc.co.ke for addenda and clarification deadlines before submitting."
+ ],
+ "fees": [
+  "Tender security: [not shown in the notice; confirm amount and form in the tender document].",
+  "Document fee: [confirm; Kenya Power documents are usually free to download]."
+ ],
+ "decisions": [
+  "Which CCTV platform (cameras, NVR/VMS) and which biometric access control platform to offer, and do we hold manufacturer authorisation for both? [confirm brands against the specification]",
+  "Who attends the site visit on 6 January and who designs the camera and door layout from it?",
+  "Bid alone, or with a partner for civil works, cabling or fibre if the scope needs it?",
+  "Maintenance period and response times we can commit to (Vivanet Care model).",
+  "Do we also bid the larger Kenya Power stores CCTV and access control tender (OT/025, mandatory pre-bid 5 Jan, closes 26 Jan)? The design work overlaps."
+ ],
+ "documents": [
+  "Certificate of incorporation and CR12",
+  "KRA PIN and valid tax compliance certificate",
+  "Completed form of tender, price schedule and confidential business questionnaire",
+  "Tender security in the form the document requires [confirm]",
+  "Site visit certificate or attendance record [if required]",
+  "Manufacturer authorisation letters and data sheets for cameras, VMS/NVR and access control hardware",
+  "Technical proposal: design, system architecture, work plan, testing and commissioning, training, maintenance plan",
+  "CVs and certifications of the project engineer and technicians",
+  "References for similar CCTV and access control installations",
+  "Signed declarations (anti-corruption, debarment, conflict of interest)"
+ ],
+ "rules": [
+  "Late bids are rejected.",
+  "Canvassing leads to disqualification.",
+  "[Confirm evaluation criteria, eligibility and any mandatory requirements in the tender document.]"
+ ],
+ "sources": [
+  "MyGov weekly, 22 Dec 2026 (gaa.go.ke): Kenya Power invitation to tender KP1/1/3A/4/1/OT/003/26-27, site visit 6 Jan 2027 10:30 AM at KP Training School Ruaraka (IESR), closing 19 Jan 2027 10:00 AM",
+  "kplc.co.ke/tender"
+ ],
+ "addressee": "General Manager, Supply Chain",
+ "buyer_address": "The Kenya Power and Lighting Company PLC, Stima Plaza, Kolobot Road, Parklands, P.O. Box 30099-00100, Nairobi [confirm from the tender document]",
+ "re_line": "Tender No. KP1/1/3A/4/1/OT/003/26-27: IP-CCTV and Biometric Access Control System for IESR Complex and Liveline Phase 2",
+ "cover_intro": "We refer to your Tender No. KP1/1/3A/4/1/OT/003/26-27. Vivanet Solutions Limited, a Nairobi technology company, is pleased to submit our bid for the design, supply, installation, configuration, integration, testing, commissioning and service maintenance of an IP-CCTV and biometric access control system for the IESR complex and Liveline phase 2.",
+ "why_us": "We design, install and support CCTV and access control systems for Kenyan organisations, and we stay with them after handover. For Kenya Power we would deliver one integrated system at IESR, designed from the site survey, commissioned and documented properly, and maintained by a Nairobi team that can reach Ruaraka quickly.",
+ "understanding": "Kenya Power wants an IP-based CCTV system and a biometric access control system at its Institute of Energy Studies and Research (IESR) complex in Ruaraka and the Liveline phase 2 facility, designed, supplied, installed, configured, integrated, tested and commissioned, then maintained for a service period. We understand the work covers design from a site survey, equipment supply, cabling and installation, integration of cameras and access control with a central management system, testing, training of Kenya Power staff and maintenance. [Confirm the number of cameras and doors, storage and retention, integration with existing Kenya Power systems, the maintenance period and service levels from the specification.]",
+ "categories": [
+  {
+   "name": "Site survey and system design",
+   "scope": "Survey of the IESR complex and Liveline phase 2, camera and door layout, network and power design, storage sizing for the required retention, and design documents for Kenya Power approval."
+  },
+  {
+   "name": "IP-CCTV system",
+   "scope": "Supply, installation and configuration of IP cameras, network video recorder or video management software, storage, monitors and control room equipment as specified.",
+   "brands": "[per specification, e.g. Hikvision / Dahua / Axis / Hanwha]"
+  },
+  {
+   "name": "Biometric access control",
+   "scope": "Supply, installation and configuration of biometric readers, controllers, locks, exit buttons and the access control management software, with enrolment of users.",
+   "brands": "[per specification, e.g. ZKTeco / Suprema / HID]"
+  },
+  {
+   "name": "Integration, testing, commissioning and training",
+   "scope": "Integration of CCTV and access control in one management interface where specified, acceptance testing, as-built drawings, user and administrator training."
+  },
+  {
+   "name": "Service maintenance",
+   "scope": "Preventive maintenance visits, corrective maintenance within agreed response times, firmware updates and a support line for the service period.",
+   "approach": "Delivered under Vivanet Care with a named engineer and monthly reports [confirm the maintenance period in the tender]."
+  }
+ ],
+ "experience": [
+  [
+   "[Company A]",
+   "[IP-CCTV installation]",
+   "[number of cameras, sites]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company B]",
+   "[Biometric access control installation]",
+   "[number of doors]",
+   "[year]",
+   "[value]"
+  ],
+  [
+   "[Company C]",
+   "[CCTV / access control maintenance contract]",
+   "[scope]",
+   "[year]",
+   "[value]"
+  ]
+ ],
+ "price_note": "Use Kenya Power's price schedule; quote inclusive of VAT, installation and commissioning, and price the maintenance period separately if the schedule asks for it."
+}

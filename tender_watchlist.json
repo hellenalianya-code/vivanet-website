@@ -376,7 +376,28 @@
    "url": "https://asch.africa/tenders/",
    "why": "communications, web and AV tenders with closing dates, checked twice a week",
    "verified": true,
-   "last_checked": "2026-12-24"
+   "last_checked": "2026-12-27"
+  },
+  {
+   "buyer": "MyGov weekly (gaa.go.ke): government tender notices",
+   "url": "https://gaa.go.ke/mygove-issue-2026",
+   "why": "caught 10 items 5 days late on 2026-12-27 (Kenya Power CCTV/access control, alarms, telecom repair, scanning, Twende Digital roadshow; SAF website; Affordable Housing Board roadshow); first posted in MyGov 22 Dec 2026. Open the newest PDF every Tuesday/run and read the tender pages (Kenya Power, KenGen, state agencies)",
+   "verified": true,
+   "last_checked": "2026-12-27"
+  },
+  {
+   "buyer": "tenderskenya.co.ke: audio-visual industry listing",
+   "url": "https://www.tenderskenya.co.ke/industry/audio-visual-av",
+   "why": "agroforestry documentary and photography tender caught 5 days late on 2026-12-27; first posted on tenderskenya.co.ke (22 Dec 2026); listing shows open and close dates",
+   "verified": true,
+   "last_checked": "2026-12-27"
+  },
+  {
+   "buyer": "tenderyetu.com: prequalification category",
+   "url": "https://www.tenderyetu.com/prequalification/",
+   "why": "Sacco, company and college supplier prequalifications (TAI, Yetu, Mwito, Bandari DT Sacco) with posted dates",
+   "verified": true,
+   "last_checked": "2026-12-27"
   }
  ]
 }
